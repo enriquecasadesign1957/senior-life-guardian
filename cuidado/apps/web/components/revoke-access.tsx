@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatClp, PLAN_CLP } from "@/lib/prices";
 
 export function RevokeAccess({ siteId }: { siteId: string }) {
   const [confirming, setConfirming] = useState(false);
@@ -34,7 +35,7 @@ export function RevokeAccess({ siteId }: { siteId: string }) {
   return (
     <div className="rounded-2xl border border-stone-200 px-5 py-4">
       <h2 className="text-base">Desconectar este sitio</h2>
-      <p className="mt-1 text-sm text-stone-600">Con un clic dejas de compartir el sitio con Cuidado. El plan de $19 se puede retomar después.</p>
+      <p className="mt-1 text-sm text-stone-600">Con un clic dejas de compartir el sitio con Cuidado. El plan de {formatClp(PLAN_CLP)} se puede retomar después.</p>
       {confirming ? (
         <button
           type="button"

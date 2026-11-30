@@ -1,5 +1,8 @@
-export const RESCUE_AMOUNT_CENTS = 2900;
-export const RESCUE_CURRENCY = "usd";
+import { RESCUE_CLP } from "./prices";
+
+/** Stripe trata el peso chileno como moneda sin centavos: el monto es el entero en pesos. */
+export const RESCUE_AMOUNT = RESCUE_CLP;
+export const RESCUE_CURRENCY = "clp";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -35,7 +38,7 @@ export function readPaidRescue(session: RescueCheckoutFacts): PaidRescue | null 
   if (!session.id || !session.id.startsWith("cs_")) return null;
   if (session.mode !== "payment") return null;
   if (session.payment_status !== "paid") return null;
-  if (session.amount_total !== RESCUE_AMOUNT_CENTS) return null;
+  if (session.amount_total !== RESCUE_AMOUNT) return null;
   if (session.currency !== RESCUE_CURRENCY) return null;
   if (session.metadata?.purpose !== "rescue") return null;
   const siteId = session.metadata.siteId ?? "";
