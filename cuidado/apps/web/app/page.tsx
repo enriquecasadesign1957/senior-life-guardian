@@ -1,4 +1,13 @@
 import { AnalyzeForm } from "@/components/analyze-form";
+import {
+  AGENCY_10_CLP,
+  AGENCY_40_CLP,
+  formatClp,
+  IMAGE_PACK_CLP,
+  PLAN_CLP,
+  RESCUE_CLP,
+  RESCUE_COMMISSION_CLP,
+} from "@/lib/prices";
 import { BrandLogo } from "@/components/brand-logo";
 import { ConnectorPanel } from "@/components/connector-panel";
 import { Checks, Limits } from "@/components/landing/marks";
@@ -30,13 +39,13 @@ export default function HomePage() {
             </li>
             <li>
               <a href="#precios" className="font-display text-2xl text-ink">
-                $29
+                {formatClp(RESCUE_CLP)}
               </a>
               <p className="text-stone-500">una vez</p>
             </li>
             <li>
               <a href="#precios" className="font-display text-2xl text-ink">
-                $19
+                {formatClp(PLAN_CLP)}
               </a>
               <p className="text-stone-500">al mes</p>
             </li>
@@ -147,7 +156,7 @@ export default function HomePage() {
                   <li>Cuántos elementos están afectados</li>
                 </ul>
                 <p className="mt-8 text-sm text-stone-500">Rescate</p>
-                <p className="font-display text-4xl">$29</p>
+                <p className="font-display text-4xl">{formatClp(RESCUE_CLP)}</p>
                 <p className="text-sm text-stone-600">pago único</p>
                 <a href="#conector" className="mt-6 inline-block text-sm font-medium text-pine underline decoration-pine/40 underline-offset-4">
                   Ver cómo se instala el conector
@@ -210,7 +219,7 @@ export default function HomePage() {
               </div>
               <div>
                 <p className="text-sm text-stone-300">Plan Cuidado</p>
-                <p className="font-display text-5xl">$19</p>
+                <p className="font-display text-5xl">{formatClp(PLAN_CLP)}</p>
                 <p className="text-sm text-stone-300">al mes</p>
                 <a href="#analizar" className="mt-6 inline-block rounded-full bg-white px-5 py-3 text-sm font-medium text-ink">
                   Empezar por el análisis
@@ -249,7 +258,7 @@ export default function HomePage() {
               <p className="mt-2 text-stone-700">Tú conservas la relación con el cliente.</p>
               <p className="mt-6 text-sm font-medium text-stone-500">Comisiones</p>
               <ul className="mt-3 space-y-2 text-sm">
-                <li>$6 por cada Rescate vendido</li>
+                <li>{formatClp(RESCUE_COMMISSION_CLP)} por cada Rescate vendido</li>
                 <li>20% del Plan Cuidado durante 12 meses</li>
               </ul>
               <p className="mt-6 text-sm font-medium text-stone-500">Seguimiento automático</p>
@@ -280,12 +289,12 @@ export default function HomePage() {
                 <div className="rounded-2xl bg-white p-4">
                   <p className="text-sm text-stone-500">Plan Agencia 10</p>
                   <p className="mt-1 text-sm">Hasta 10 sitios.</p>
-                  <p className="font-display text-3xl">$79/mes</p>
+                  <p className="font-display text-3xl">{formatClp(AGENCY_10_CLP)}/mes</p>
                 </div>
                 <div className="rounded-2xl bg-white p-4">
                   <p className="text-sm text-stone-500">Plan Agencia 40</p>
                   <p className="mt-1 text-sm">Hasta 40 sitios.</p>
-                  <p className="font-display text-3xl">$199/mes</p>
+                  <p className="font-display text-3xl">{formatClp(AGENCY_40_CLP)}/mes</p>
                 </div>
               </div>
               <p className="mt-6 text-sm font-medium text-stone-500">Incluye</p>
@@ -349,7 +358,7 @@ export default function HomePage() {
               ]}
             />
           </div>
-          <p className="mt-6 text-sm text-stone-600">Paquetes adicionales: $10 por cada 1.000 imágenes.</p>
+          <p className="mt-6 text-sm text-stone-600">Paquetes adicionales: {formatClp(IMAGE_PACK_CLP)} por cada 1.000 imágenes.</p>
         </article>
       </section>
 

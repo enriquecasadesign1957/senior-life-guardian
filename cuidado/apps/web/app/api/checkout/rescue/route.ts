@@ -4,7 +4,8 @@ import { getDb, sites } from "@cuidado/db";
 import { NextResponse } from "next/server";
 import { jsonError } from "@/lib/http";
 import { ApiError } from "@/lib/errors";
-import { RESCUE_AMOUNT_CENTS, RESCUE_CURRENCY } from "@/lib/rescue";
+import { formatClp, RESCUE_CLP } from "@/lib/prices";
+import { RESCUE_AMOUNT, RESCUE_CURRENCY } from "@/lib/rescue";
 import { requireUserId } from "@/lib/session";
 import { appOrigin, getStripe } from "@/lib/stripe";
 
@@ -25,7 +26,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       throw new ApiError("SITE_REQUIRED", "Primero conecta el sitio con el código del plugin.", 409);
     }
     if (site.plan !== "none") {
-      throw new ApiError("ALREADY_COVERED", "Este sitio ya tiene un plan. No hace falta el pago de $29.", 409);
+      throw new ApiError("ALREADY_COVERED", `Este sitio ya tiene un plan. No hace falta el pago de ${formatClp(RESCUE_CLP)}.`, 409);
     }
     const stripe = getStripe();
     if (!stripe) {
@@ -47,7 +48,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           quantity: 1,
           price_data: {
             currency: RESCUE_CURRENCY,
-            unit_amount: RESCUE_AMOUNT_CENTS,
+            unit_amount: RESCUE_AMOUNT,
             product_data: {
               name: "Rescate CuidadoWeb",
               description: "Limpieza única de la base de datos y vigilancia por 30 días.",

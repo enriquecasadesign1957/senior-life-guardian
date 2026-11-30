@@ -9,6 +9,7 @@ import { Reassurance } from "@/components/reassurance";
 import { RevokeAccess } from "@/components/revoke-access";
 import { ScoreMeter } from "@/components/score-meter";
 import { UndoBanner } from "@/components/undo-banner";
+import { formatClp, PLAN_CLP } from "@/lib/prices";
 import { optionalUserId } from "@/lib/session";
 import { isWatchActive, watchDaysRemaining } from "@/lib/watch";
 
@@ -77,7 +78,7 @@ export default async function InformePage({ params, searchParams }: PageProps) {
       {site?.lastProbeAt ? <IncidentNotice status={site.lastProbeStatus} streak={site.probeStreak} /> : null}
       {watchDays !== null && watchDays > 0 ? (
         <p className="text-sm text-stone-600">
-          Vigilancia activa por {watchDays} {watchDays === 1 ? "día" : "días"} más. Después puedes seguir con el plan Cuidado, a $19 al mes.
+          Vigilancia activa por {watchDays} {watchDays === 1 ? "día" : "días"} más. Después puedes seguir con el plan Cuidado, a {formatClp(PLAN_CLP)} al mes.
         </p>
       ) : null}
       {site && site.plan === "cuidado" && isWatchActive(site, now) ? (

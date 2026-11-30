@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cleanupProjection, type CleanupPreview } from "@/lib/panel";
+import { formatClp, RESCUE_CLP } from "@/lib/prices";
 import { isStripeCheckoutUrl } from "@/lib/rescue";
 
 type SimulateBody = {
@@ -78,9 +79,9 @@ export function CleanupPanel({ siteId }: { siteId: string | null }) {
         window.location.assign(body.url);
         return;
       }
-      setMessage(body?.error?.message ?? "El cobro de $29 no se abrió. No se ha cobrado nada.");
+      setMessage(body?.error?.message ?? `El cobro de ${formatClp(RESCUE_CLP)} no se abrió. No se ha cobrado nada.`);
     } catch {
-      setMessage("El cobro de $29 todavía no está conectado. No se ha cobrado nada.");
+      setMessage(`El cobro de ${formatClp(RESCUE_CLP)} todavía no está conectado. No se ha cobrado nada.`);
     } finally {
       setPending(false);
     }
@@ -103,7 +104,7 @@ export function CleanupPanel({ siteId }: { siteId: string | null }) {
               >
                 Optimizar base de datos ahora
               </button>
-              <p className="mt-2 text-xs text-stone-500">Se puede deshacer durante 7 días. El pago único es de $29.</p>
+              <p className="mt-2 text-xs text-stone-500">Se puede deshacer durante 7 días. El pago único es de {formatClp(RESCUE_CLP)}.</p>
             </div>
           ) : (
             <p className="text-sm text-stone-600">El lote quedó descrito. La limpieza todavía no se ejecuta.</p>
