@@ -1,0 +1,57 @@
+{
+  "slug": "context-rich-voice-escalations-via-grafana-webhooks",
+  "title": "Context‑Rich Voice Escalations via Grafana Webhooks",
+  "description": "Learn how to enrich Grafana alerts with contextual data and trigger WakeUp Dev voice escalations, reducing alert fatigue while leveraging unlimited seats and pay‑per‑alert pricing.",
+  "keywords": [
+    "grafana",
+    "webhooks",
+    "on-call",
+    "voice",
+    "alert-fatigue"
+  ],
+  "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=900&q=80",
+  "dateIso": "2026-12-02",
+  "dateLabel": "December 2, 2026",
+  "author": "Enrique Drack",
+  "topic": "Context‑Rich Voice Escalations via Grafana Webhooks",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Context‑Rich Escalations"
+    },
+    {
+      "type": "p",
+      "text": "Grafana’s alerting engine can push a rich JSON payload to any HTTP endpoint. By including tags, annotations, and a custom context object, the alert contains everything the on‑call engineer needs before picking up the phone."
+    },
+    {
+      "type": "h2",
+      "text": "Implementation Details"
+    },
+    {
+      "type": "p",
+      "text": "WakeUp Dev exposes a single webhook endpoint: POST https://api.wakeupdev.com/v1/alert. The payload is forwarded to Twilio, which initiates a call to the on‑call roster. The caller hears a concise summary and can press **1** to acknowledge, automatically closing the alert in Grafana."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "title – human‑readable alert name",
+        "message – short description",
+        "severity – critical / warning / info",
+        "tags – list of relevant tags",
+        "context – arbitrary key/value pairs for deeper insight"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "curl -X POST https://api.wakeupdev.com/v1/alert \n  -H \\\"x-api-key: YOUR_API_KEY\\\" \n  -H \\\"Content-Type: application/json\\\" \n  -d '{\n    \\\"title\\\": \\\"CPU > 90% on prod-db\\\",\n    \\\"message\\\": \\\"High CPU usage detected\\\",\n    \\\"severity\\\": \\\"critical\\\",\n    \\\"tags\\\": [\\\"database\\\", \\\"production\\\"],\n    \\\"context\\\": {\n      \\\"instance\\\": \\\"prod-db-01\\\",\n      \\\"region\\\": \\\"us-east-1\\\"\n    }\n  }'"
+    },
+    {
+      "type": "p",
+      "text": "Because WakeUp Dev charges per voice alert and supports unlimited seats, teams can scale their on‑call rotations without incurring per‑seat licensing fees. The voice ACK eliminates duplicate notifications, and the contextual payload reduces the time to triage."
+    },
+    {
+      "type": "discussion",
+      "text": "What strategies have you used to enrich Grafana alerts before they reach your on‑call system?"
+    }
+  ]
+}
