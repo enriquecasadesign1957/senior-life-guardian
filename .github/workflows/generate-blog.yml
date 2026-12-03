@@ -6,7 +6,9 @@ name: Generate WakeUp Dev blog post
 # Repo settings (Settings > Actions > General > Workflow permissions):
 #   - Read and write permissions
 #   - Allow GitHub Actions to create and approve pull requests
-# Secret (exact name): GROQ_API_KEY
+# Secrets:
+#   GROQ_API_KEY (required)
+#   CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (required to publish wakeupdev.com)
 
 on:
   schedule:
@@ -25,7 +27,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-22.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write
       pull-requests: write
@@ -64,6 +66,7 @@ jobs:
           fi
 
       - name: Open pull request
+        id: blog_pr
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -75,8 +78,27 @@ jobs:
           body: |
             Weekly Groq draft for WakeUp Dev.
 
-            Review title, code samples, and the Unsplash cover URL before merge.
-            After merge, deploy `wakeup-dev/web` so `/blog/<slug>` and sitemap pick up `generated.ts`.
+            This workflow merges the draft into main and deploys wakeupdev.com.
           add-paths: |
             wakeup-dev/web/content/blog
             wakeup-dev/web/lib/blog/generated.ts
+
+      - name: Merge blog post into main
+        if: steps.blog_pr.outputs.pull-request-operation == 'created'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge ${{ steps.blog_pr.outputs.pull-request-number }} --merge --delete-branch
+
+      - name: Publish wakeupdev.com
+        if: steps.blog_pr.outputs.pull-request-operation == 'created'
+        working-directory: wakeup-dev/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "The post was merged into main, but wakeupdev.com was not deployed."
+            echo "Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npm run deploy
