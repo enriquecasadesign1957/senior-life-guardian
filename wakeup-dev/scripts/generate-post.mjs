@@ -299,6 +299,12 @@ canonical_url: ${yamlScalar(canonicalUrl)}
 `;
 }
 
+/** Groq sometimes stores \" and \n inside a fence instead of quotes and newlines. */
+function cleanCodeSample(code) {
+  if (!/\\"/.test(code) && !/\\n/.test(code) && !/\\'/.test(code)) return code;
+  return code.replace(/\\n/g, "\n").replace(/\\"/g, '"').replace(/\\'/g, "'");
+}
+
 function markdownToBlocks(markdown) {
   const lines = String(markdown ?? "")
     .replace(/\r\n/g, "\n")
@@ -317,7 +323,7 @@ function markdownToBlocks(markdown) {
         i += 1;
       }
       if (i < lines.length) i += 1;
-      const code = buf.join("\n").trim().slice(0, 4000);
+      const code = cleanCodeSample(buf.join("\n").trim().slice(0, 4000));
       if (code) blocks.push({ type: "code", code });
       continue;
     }
