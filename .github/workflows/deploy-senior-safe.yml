@@ -7,6 +7,9 @@ name: Deploy Senior Safe
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - cursor/deploy-whatsapp-bot-3b2f
 
 permissions:
   contents: read
