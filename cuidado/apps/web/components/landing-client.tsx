@@ -9,6 +9,7 @@ import { WhatHappened } from "@/components/landing/what-happened";
 import { useLanguage } from "@/components/language-provider";
 import { PayMarketToggle } from "@/components/pay-market-toggle";
 import type { MsgKey } from "@/lib/i18n";
+import { formatClp, PLAN_CLP_DEFAULT, RESCATE_CLP_DEFAULT } from "@/lib/market";
 
 const partnerMailto =
   "mailto:hola@cuidadoweb.com?subject=Programa%20de%20Reparto%20CuidadoWeb";
@@ -52,6 +53,8 @@ const soonItems: MsgKey[] = ["soon1", "soon2", "soon3", "soon4", "soon5"];
 export function LandingClient() {
   const { t, locale } = useLanguage();
   const perMonth = locale === "es" ? "mes" : "mo";
+  const rescuePrice = locale === "es" ? formatClp(RESCATE_CLP_DEFAULT) : "$29";
+  const planPrice = locale === "es" ? formatClp(PLAN_CLP_DEFAULT) : "$19";
 
   return (
     <div>
@@ -69,13 +72,13 @@ export function LandingClient() {
             </li>
             <li>
               <a href="#precios" className="font-display text-2xl text-ink">
-                $29
+                {rescuePrice}
               </a>
               <p className="text-stone-500">{t("heroOnce")}</p>
             </li>
             <li>
               <a href="#precios" className="font-display text-2xl text-ink">
-                $19
+                {planPrice}
               </a>
               <p className="text-stone-500">{t("heroMonth")}</p>
             </li>
@@ -154,7 +157,7 @@ export function LandingClient() {
                   <li>{t("stepCleanShow3")}</li>
                 </ul>
                 <p className="mt-8 text-sm text-stone-500">{t("rescueLabel")}</p>
-                <p className="font-display text-4xl">$29</p>
+                <p className="font-display text-4xl">{rescuePrice}</p>
                 <p className="text-sm text-stone-600">{t("rescueOnce")}</p>
                 <a
                   href="#conector"
@@ -207,7 +210,7 @@ export function LandingClient() {
               </div>
               <div>
                 <p className="text-sm text-stone-300">{t("planLabel")}</p>
-                <p className="font-display text-5xl">$19</p>
+                <p className="font-display text-5xl">{planPrice}</p>
                 <p className="text-sm text-stone-300">{t("heroMonth")}</p>
                 <a href="#conector" className="mt-6 inline-block rounded-full bg-white px-5 py-3 text-sm font-medium text-ink">
                   {t("planCta")}
