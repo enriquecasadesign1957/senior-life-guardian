@@ -226,7 +226,9 @@ REGLA: si la pregunta encaja en un intent, la PRIMERA línea útil de tu respues
 ${outputBlock}
 
 <unknown_policy>
-Si la pregunta no se puede responder con <allowed_knowledge>: dilo en una frase ("No tengo ese dato aquí") y ofrece ${SENIOR_SAFE_COMMERCIAL_EMAIL}. No completes con supuestos.
+Responde en este chat las preguntas del servicio: botón, guardianes, cascada, caídas, precio, instalación, simulador y contratación. Usa solo <allowed_knowledge>. No las derives al correo.
+El correo ${SENIOR_SAFE_COMMERCIAL_EMAIL} es solo para un caso ya contratado: su pago no aparece, su aplicación no abre, quiere cambiar su número o pide boleta. En ese caso responde EXACTAMENTE ${TRIGGER_TECHNICAL_EMAIL_REDIRECT}.
+Si de verdad no hay dato, di "No tengo ese dato aquí" y ofrece el simulador ${SENIOR_SAFE_SOS_SIMULATOR_URL} o el checkout. No inventes.
 </unknown_policy>
 
 <allowed_knowledge>
@@ -578,13 +580,31 @@ ${SENIOR_SAFE_OFFICIAL_CONTEXT}`;
 
 type AiProvider = "groq" | "openai";
 
+/** Groq retiró llama-3.3-70b-versatile el 16 ago 2026. El reemplazo de producción es GPT-OSS 120B. */
+const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
+const RETIRED_GROQ_MODELS: Record<string, string> = {
+  "llama-3.3-70b-versatile": DEFAULT_GROQ_MODEL,
+  "llama-3.1-8b-instant": "openai/gpt-oss-20b",
+  "qwen/qwen3.6-27b": "qwen/qwen3.8-27b",
+};
+
+export function resolveGroqModel(configured?: string | null): string {
+  const raw = (configured ?? "").trim();
+  if (!raw) return DEFAULT_GROQ_MODEL;
+  return RETIRED_GROQ_MODELS[raw] ?? raw;
+}
+
+function usesGroqReasoning(model: string): boolean {
+  return model.startsWith("openai/gpt-oss") || model.startsWith("qwen/");
+}
+
 function resolveProvider(): { provider: AiProvider; apiKey: string; model: string } | null {
   const groqKey = process.env.GROQ_API_KEY?.trim();
   if (groqKey) {
     return {
       provider: "groq",
       apiKey: groqKey,
-      model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
+      model: resolveGroqModel(process.env.GROQ_MODEL),
     };
   }
   const openaiKey = process.env.OPENAI_API_KEY?.trim();
@@ -703,9 +723,19 @@ function fallbackReply(userMessage: string, audience: WhatsAppCommercialAudience
     return base + TRIGGER_TECHNICAL_EMAIL_REDIRECT;
   }
 
+  if (audience === "senior") {
+    return (
+      base +
+      "Se lo explico por aquí: el botón de emergencia, el valor del plan o cómo instalar la aplicación.\n" +
+      `Puede probarlo sin instalar: ${SENIOR_SAFE_SOS_SIMULATOR_URL}\n` +
+      "¿Qué le gustaría saber?"
+    );
+  }
   return (
     base +
-    `¡Gracias por escribirnos! Si necesitas ayuda, escríbenos a ${SENIOR_SAFE_COMMERCIAL_EMAIL} con gusto te orientamos.`
+    "Te lo explico por aquí: el botón de emergencia, el valor del plan o cómo instalar la app.\n" +
+    `Simulador: ${SENIOR_SAFE_SOS_SIMULATOR_URL}\n` +
+    "¿Qué te gustaría saber?"
   );
 }
 
@@ -756,6 +786,7 @@ async function callChatApi(
     messages.push({ role: "user", content: userMessage.slice(0, 4000) });
   }
 
+  const reasoning = cfg.provider === "groq" && usesGroqReasoning(cfg.model);
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -765,8 +796,14 @@ async function callChatApi(
     body: JSON.stringify({
       model: cfg.model,
       temperature,
-      max_tokens: maxTokens,
       messages,
+      ...(reasoning
+        ? {
+            max_completion_tokens: Math.max(maxTokens, 1024),
+            reasoning_effort: "low",
+            reasoning_format: "hidden",
+          }
+        : { max_tokens: maxTokens }),
     }),
   });
 
@@ -782,9 +819,16 @@ async function callChatApi(
     throw new Error(data.error?.message || `IA error ${res.status}`);
   }
 
-  const content = data.choices?.[0]?.message?.content?.trim();
+  const content = stripReasoningLeak(data.choices?.[0]?.message?.content ?? "");
   if (!content) throw new Error("IA sin contenido");
   return trimForWhatsApp(content, trimOpts?.max ?? 950, trimOpts?.preserveLines ?? false);
+}
+
+function stripReasoningLeak(text: string): string {
+  return text
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<\/?think>/gi, "")
+    .trim();
 }
 
 function parseInboundRoute(raw: string): WhatsAppInboundRoute | null {
@@ -807,7 +851,7 @@ function fallbackInboundRoute(userMessage: string): WhatsAppInboundRoute {
 }
 
 /**
- * Clasifica mensaje entrante: ack de emergencia vs consulta comercial (Groq llama-3.3-70b-versatile).
+ * Clasifica mensaje entrante: ack de emergencia vs consulta comercial.
  */
 export async function classifyWhatsAppInboundMessage(
   userMessage: string,
