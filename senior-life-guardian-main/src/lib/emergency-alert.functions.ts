@@ -420,7 +420,7 @@ export const sendEmergencyAlert = createServerFn({ method: "POST" })
       : null;
 
     // Acknowledgement token (link de un solo uso, expira en 24h)
-    const ackToken = generateAckToken();
+    let ackToken = generateAckToken();
     const ackExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
 
     const locationBlock = mapsLink
