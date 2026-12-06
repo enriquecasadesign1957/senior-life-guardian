@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Play } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { buildPublicPageMeta } from "@/lib/seo";
@@ -8,6 +10,17 @@ import {
   convenioCheckoutPath,
   convenioPrecio,
 } from "@/lib/convenio-las-condes";
+
+const VIDEOS: { id: string; title: string; short: boolean }[] = [
+  { id: "LcSkaWS1c-U", title: "Promoción limitada. Primer mes $50", short: false },
+  { id: "k7cuCUbCDgo", title: "Alerta familiar: WhatsApp, SMS, GPS y llamada", short: false },
+  { id: "xSOKFh1oZnI", title: "Alarma Senior Safe", short: false },
+  { id: "ypEr2P9wEpA", title: "Mi mamá vive sola. ¿Y si se cae?", short: true },
+  { id: "NInSAR7kpDo", title: "Cuidar a quienes más queremos ahora tiene un beneficio de oro", short: true },
+  { id: "X_PHrC5GQOI", title: "Convenio Tarjeta Vecino de Las Condes y Alarma Senior Safe", short: true },
+  { id: "YCNNzUkciyY", title: "Tu mamá vive sola. Esto le puede salvar la vida", short: true },
+  { id: "Ot_AVEYvWdw", title: "Alarma Senior Safe", short: true },
+];
 
 export const Route = createFileRoute("/las-condes")({
   head: () =>
@@ -81,6 +94,7 @@ function LasCondesPage() {
           </div>
         </section>
 
+        <VideosSection />
       </main>
       <SiteFooter />
       <WhatsAppFloat />
@@ -142,6 +156,80 @@ function OfferCard({
         alarmaseniorsafe.cl{convenioCheckoutPath(code, "mensual")}
       </p>
     </article>
+  );
+}
+
+function VideosSection() {
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const wide = VIDEOS.filter((video) => !video.short);
+  const shorts = VIDEOS.filter((video) => video.short);
+
+  return (
+    <section className="max-w-6xl mx-auto px-6 py-12 md:py-16" aria-labelledby="videos-senior-safe">
+      <h2 id="videos-senior-safe" className="text-2xl md:text-3xl font-bold tracking-tight">
+        Videos de Senior Safe
+      </h2>
+      <p className="mt-3 text-muted-foreground max-w-2xl">
+        Cómo funciona la alarma en el celular y el convenio Tarjeta Vecino de Las Condes.
+      </p>
+      <div className="mt-8 grid md:grid-cols-2 gap-6">
+        {wide.map((video) => (
+          <VideoCard key={video.id} video={video} playing={playingId === video.id} onPlay={() => setPlayingId(video.id)} />
+        ))}
+      </div>
+      <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        {shorts.map((video) => (
+          <VideoCard key={video.id} video={video} playing={playingId === video.id} onPlay={() => setPlayingId(video.id)} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function VideoCard({
+  video,
+  playing,
+  onPlay,
+}: {
+  video: { id: string; title: string; short: boolean };
+  playing: boolean;
+  onPlay: () => void;
+}) {
+  return (
+    <figure className="min-w-0">
+      <div
+        className={`relative overflow-hidden rounded-3xl bg-slate-950 shadow-sm border border-border ${video.short ? "aspect-[9/16]" : "aspect-video"}`}
+      >
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1&autoplay=1`}
+            title={video.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={onPlay}
+            className="group absolute inset-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            aria-label={`Reproducir: ${video.title}`}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/20 transition-colors" />
+            <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-slate-950 shadow-lg">
+              <Play className="h-6 w-6 fill-current translate-x-0.5" aria-hidden />
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3 text-sm font-semibold leading-snug">{video.title}</figcaption>
+    </figure>
   );
 }
 
