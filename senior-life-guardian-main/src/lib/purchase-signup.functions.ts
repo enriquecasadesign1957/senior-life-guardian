@@ -155,9 +155,6 @@ export const createPurchaseSignup = createServerFn({ method: "POST" })
       if (data.firstGuardian) {
         await savePendingFirstGuardian(signup.id, data.firstGuardian as PendingFirstGuardian);
       }
-      if (!alreadyPaid) {
-        await notifyAdminOfSignup(signup.id, "checkout");
-      }
       return { signup, created: false, alreadyPaid };
     }
 

@@ -141,7 +141,17 @@ class SmtpSession {
 
   private async readResponse(expectedCodes: number[]): Promise<string> {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("SMTP timeout")), this.timeoutMs);
+      let settled = false;
+      const finish = (fn: () => void) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        this.socket.off("data", onChunk);
+        fn();
+      };
+      const timer = setTimeout(() => {
+        finish(() => reject(new Error("SMTP timeout")));
+      }, this.timeoutMs);
       const tryParse = () => {
         const lines = this.buffer.split(/\r?\n/).filter(Boolean);
         if (lines.length === 0) return;
@@ -150,15 +160,15 @@ class SmtpSession {
         if (Number.isNaN(code)) return;
         const isComplete = last.length >= 4 && last[3] === " ";
         if (!isComplete) return;
-        clearTimeout(timer);
-        this.socket.off("data", onChunk);
         const full = this.buffer;
         this.buffer = "";
-        if (!expectedCodes.includes(code)) {
-          reject(new Error(`SMTP ${code}: ${full.trim()}`));
-          return;
-        }
-        resolve(full);
+        finish(() => {
+          if (!expectedCodes.includes(code)) {
+            reject(new Error(`SMTP ${code}: ${full.trim()}`));
+            return;
+          }
+          resolve(full);
+        });
       };
       const onChunk = (d: string) => {
         this.onData(d);
@@ -189,6 +199,8 @@ class SmtpSession {
         await this.send(`RCPT TO:<${bcc}>`, [250, 251]);
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
+        const rejected = /^SMTP [45]\d\d:/.test(message);
+        if (!rejected) throw err;
         console.error(`[zoho-smtp] copia no aceptada <${bcc}>: ${message}`);
       }
     }
