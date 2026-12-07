@@ -6,6 +6,7 @@ import { buildBillingEmailHtml } from "@/lib/transactional-email-html";
 import { SENIOR_SAFE_SUPPORT_EMAIL } from "@/lib/senior-safe-ai";
 import { sendTwilioWhatsAppWithSmsFallback, SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 } from "@/lib/twilio";
 import { normalizeTwilioPhone } from "@/lib/twilio-inbound";
+import { notifyAdminOfSignup } from "@/lib/admin-signup-notify";
 import { sendBillingEmailViaZoho, SENIOR_SAFE_ADMIN_EMAIL } from "@/lib/zoho-smtp";
 
 export type PostPaymentInstallNotifyResult = {
@@ -174,6 +175,10 @@ export async function sendPostPaymentInstallNotifications(
 
   if (row.payment_status !== "paid" && row.payment_status !== "comp" && !opts?.force) {
     return { ...empty, skippedReason: "not_paid" };
+  }
+
+  if (!row.install_instructions_sent_at && row.payment_status === "paid") {
+    await notifyAdminOfSignup(signupId, "paid");
   }
 
   const email = row.email.trim().toLowerCase();

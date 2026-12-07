@@ -17,6 +17,7 @@ import {
   contractSignupPendingPayload,
   isSignupPaidAndActive,
 } from "@/lib/signups-db";
+import { notifyAdminOfSignup } from "@/lib/admin-signup-notify";
 import { RECURRING_BILLING_CONSENT_VERSION } from "@/lib/recurring-billing-consent";
 import { consultarTarjetaVecino } from "@/lib/tarjeta-vecino.server";
 import { lasCondesTier, parseChileanRut } from "@/lib/tarjeta-vecino";
@@ -164,6 +165,7 @@ export const createPurchaseSignup = createServerFn({ method: "POST" })
       await savePendingFirstGuardian(inserted.id, data.firstGuardian as PendingFirstGuardian);
     }
 
+    await notifyAdminOfSignup(inserted.id, "checkout");
     return { signup: inserted, created: true };
   });
 
