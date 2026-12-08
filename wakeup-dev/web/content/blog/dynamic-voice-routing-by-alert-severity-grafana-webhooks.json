@@ -1,0 +1,105 @@
+{
+  "slug": "dynamic-voice-routing-by-alert-severity-grafana-webhooks",
+  "title": "Dynamic Voice Routing by Alert Severity with Grafana Webhooks",
+  "description": "Learn how to route Grafana alerts to specific voice queues based on severity, leveraging WakeUp Dev's unlimited-seat model and voice ACKs to cut fatigue.",
+  "keywords": [
+    "Grafana",
+    "on-call",
+    "alert-fatigue",
+    "voice",
+    "unlimited-seats"
+  ],
+  "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=900&q=80",
+  "dateIso": "2026-12-08",
+  "dateLabel": "December 8, 2026",
+  "author": "Enrique Drack",
+  "topic": "Dynamic Voice Routing by Alert Severity with Grafana Webhooks",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Severity‑Aware Routing"
+    },
+    {
+      "type": "p",
+      "text": "When a Grafana alert fires, the payload already contains a severity field. By mapping that field to a WakeUp Dev queue you can ensure that critical incidents go straight to the most senior on‑call while lower‑level alerts land in a lighter queue. This keeps the voice channel focused and reduces the chance of a non‑critical alert drowning out a true outage."
+    },
+    {
+      "type": "h2",
+      "text": "Configuring the Grafana Webhook"
+    },
+    {
+      "type": "p",
+      "text": "Grafana’s webhook supports custom headers and a JSON body. In the alert rule you add:"
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"url\":\"https://<worker-domain>/ingest\",\n  \"httpMethod\":\"POST\",\n  \"sendPayload\":\"true\",\n  \"headers\":{\n    \"X-Alert-Source\":\"grafana\"\n  }\n}"
+    },
+    {
+      "type": "p",
+      "text": "The worker receives the payload, extracts data.severity, and forwards a minimal alert to WakeUp Dev."
+    },
+    {
+      "type": "h2",
+      "text": "Cloudflare Worker Ingestion"
+    },
+    {
+      "type": "code",
+      "code": "addEventListener('fetch', event => {\n  event.respondWith(handleRequest(event.request))\n})\n\nasync function handleRequest(request){\n  const payload = await request.json()\n  const severity = payload.data.severity || 'info'\n  const queue = mapSeverityToQueue(severity)\n  await fetch('https://api.wakeupdev.com/v1/alert', {\n    method:'POST',\n    headers:{\n      'Content-Type':'application/json',\n      'x-api-key':'YOUR_API_KEY'\n    },\n    body:JSON.stringify({\n      message:payload.data.title,\n      queue:queue,\n      metadata:{severity:severity}\n    })\n  })\n  return new Response('ok', {status:200})\n}\n\nfunction mapSeverityToQueue(sev){\n  switch(sev){\n    case 'critical': return 'oncall-critical'\n    case 'warning': return 'oncall-warning'\n    default: return 'oncall-info'\n  }\n}"
+    },
+    {
+      "type": "h2",
+      "text": "WakeUp Dev POST /v1/alert"
+    },
+    {
+      "type": "code",
+      "code": "curl -X POST https://api.wakeupdev.com/v1/alert \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key: YOUR_API_KEY' \\\n  -d '{\"message\":\"CPU usage > 90%\",\"queue\":\"oncall-critical\",\"metadata\":{\"severity\":\"critical\"}}'"
+    },
+    {
+      "type": "p",
+      "text": "The API creates a voice call that rings the queue’s phone numbers. Because WakeUp Dev supports unlimited seats, every team member can be added without extra cost, and the cost scales only with the number of voice alerts."
+    },
+    {
+      "type": "h2",
+      "text": "Voice ACK and Fatigue Reduction"
+    },
+    {
+      "type": "p",
+      "text": "When the call rings, the on‑call receives a 30‑second window to press 1 to acknowledge. The TwiML Gather looks like:"
+    },
+    {
+      "type": "code",
+      "code": "<Response>\n  <Gather numDigits=\"1\" timeout=\"30\" action=\"/ack\" method=\"POST\">\n    <Say>Alert: CPU usage > 90%. Press 1 to acknowledge.</Say>\n  </Gather>\n  <Say>We did not receive an acknowledgment. The alert will be escalated.</Say>\n  <Hangup/>\n</Response>"
+    },
+    {
+      "type": "p",
+      "text": "If 1 is pressed, WakeUp Dev marks the alert as resolved and stops escalation. If no ACK, the alert escalates to the next queue. This single‑digit ACK keeps the channel simple and eliminates the need for a call‑pickup or chat‑based acknowledgment."
+    },
+    {
+      "type": "h2",
+      "text": "Benefits"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Focused alerts**: Critical alerts go to senior staff, lower‑level ones to junior staff.",
+        "**Reduced fatigue**: One‑digit ACK, no extra chat channels.",
+        "**Cost control**: Unlimited seats, pay only for voice alerts.",
+        "**Scalable routing**: Add new queues or severities without changing Grafana."
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Map severity to queue",
+        "Ingest via Cloudflare Worker",
+        "Forward to WakeUp Dev",
+        "Handle ACK with TwiML"
+      ]
+    },
+    {
+      "type": "discussion",
+      "text": "How do you handle multi‑region routing for high‑availability on‑call teams?"
+    }
+  ]
+}
