@@ -1615,18 +1615,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLookupAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/family': {
-      id: '/api/public/family'
-      path: '/api/public/family'
-      fullPath: '/api/public/family'
-      preLoaderRoute: typeof ApiPublicFamilyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/consultar-tarjeta-vecino': {
       id: '/api/public/consultar-tarjeta-vecino'
       path: '/api/public/consultar-tarjeta-vecino'
       fullPath: '/api/public/consultar-tarjeta-vecino'
       preLoaderRoute: typeof ApiPublicConsultarTarjetaVecinoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/family': {
+      id: '/api/public/family'
+      path: '/api/public/family'
+      fullPath: '/api/public/family'
+      preLoaderRoute: typeof ApiPublicFamilyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/resend-install-instructions': {
