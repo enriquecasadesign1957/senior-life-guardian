@@ -577,6 +577,52 @@ function CheckoutPage() {
                       error={errors.name}
                       placeholder="María González"
                     />
+                    <div>
+                      <label htmlFor="codigo-promocional" className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+                        Código promocional
+                      </label>
+                      <div className="flex flex-col gap-2 sm:flex-row">
+                        <input
+                          id="codigo-promocional"
+                          name="codigo"
+                          value={discountInput}
+                          onChange={(e) => {
+                            const next = e.target.value.toUpperCase();
+                            setDiscountInput(next);
+                            const normalized = normalizeDiscountCodeInput(next);
+                            if (!appliedDiscount || normalized === appliedDiscount.code) return;
+                            setAppliedDiscount(null);
+                            setVecinoCheck(null);
+                            setVecinoError(null);
+                            setVecinoAlternateCode(null);
+                            setDiscountError(null);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key !== "Enter") return;
+                            e.preventDefault();
+                            void applyDiscountCode();
+                          }}
+                          placeholder="Ingresa tu código"
+                          autoComplete="off"
+                          autoCapitalize="characters"
+                          spellCheck={false}
+                          className="min-w-0 w-full sm:flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground text-base outline-none transition focus:border-foreground/40"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => void applyDiscountCode()}
+                          disabled={discountLoading || loading || !discountInput.trim()}
+                          className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white disabled:opacity-60"
+                          style={{ background: DEEP }}
+                        >
+                          {discountLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Tag className="w-4 h-4" />}
+                          Aplicar
+                        </button>
+                      </div>
+                      <p className="mt-1 text-[11px] text-muted-foreground">
+                        Si tienes un convenio, aplícalo antes de pagar.
+                      </p>
+                    </div>
                   </div>
                   {appliedDiscount && (
                     <div
