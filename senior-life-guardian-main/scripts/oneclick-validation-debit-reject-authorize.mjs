@@ -7,9 +7,9 @@
 import fs from "node:fs";
 import { readScriptEnv } from "./script-env.mjs";
 
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const STORE_CC = readScriptEnv("TRANSBANK_ONECLICK_STORE_CC");
-const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const STORE_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_STORE_CC");
+const API_KEY = readScriptEnv("TRANSBANK_SANDBOX_API_KEY");
 const REJECT_AMOUNT = 10_000_000;
 const HOST = "https://webpay3gint.transbank.cl";
 const BASE = "/rswebpaytransaction/api/oneclick/v1.2";

@@ -4,9 +4,9 @@
  * node scripts/oneclick-authorize-debito-rejected.mjs
  */
 import { readScriptEnv } from "./script-env.mjs";
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const STORE_CC = readScriptEnv("TRANSBANK_ONECLICK_STORE_CC");
-const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const STORE_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_STORE_CC");
+const API_KEY = readScriptEnv("TRANSBANK_SANDBOX_API_KEY");
 const REJECT_AMOUNT = 10_000_000;
 const EXPECTED_RESPONSE_CODE = -98;
 /** Integración REST — no usar https://transbank.cl (sin path API). */

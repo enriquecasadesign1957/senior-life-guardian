@@ -5,8 +5,8 @@
 import fs from "node:fs";
 import { readScriptEnv } from "./script-env.mjs";
 
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const API_KEY = readScriptEnv("TRANSBANK_SANDBOX_API_KEY");
 const RETURN_URL = "http://localhost:8082/oneclick/credit-retorno";
 
 const username = `valcredit${Date.now().toString(36)}`.slice(0, 40);

@@ -9,10 +9,10 @@ import pg from "pg";
 import { readScriptEnv } from "./script-env.mjs";
 
 const PROJECT_REF = readScriptEnv("SUPABASE_PROJECT_REF");
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const STORE_CC = readScriptEnv("TRANSBANK_ONECLICK_STORE_CC");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const STORE_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_STORE_CC");
 /** API Key integración — intenta la del formulario y cae a la sandbox pública. */
-const API_KEYS = [readScriptEnv("TRANSBANK_API_KEY")];
+const API_KEYS = [readScriptEnv("TRANSBANK_SANDBOX_API_KEY")];
 const AMOUNT = 24000;
 const INSTALLMENTS = 3;
 /** Integración REST — no usar https://transbank.cl (sin path API). */

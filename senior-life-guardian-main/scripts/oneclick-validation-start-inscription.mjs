@@ -3,8 +3,8 @@
  * node scripts/oneclick-validation-start-inscription.mjs [debit|prepago]
  */
 import { readScriptEnv } from "./script-env.mjs";
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const API_KEY = readScriptEnv("TRANSBANK_SANDBOX_API_KEY");
 const API_HOST = "https://webpay3gint.transbank.cl";
 const RETURN_URL = "http://localhost:8082/oneclick/retorno";
 

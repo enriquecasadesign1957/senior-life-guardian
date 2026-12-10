@@ -9,6 +9,14 @@ function envValue(name: string): string {
   return process.env[name]?.trim() || "";
 }
 
+export function transbankEnvFirst(...names: string[]): string {
+  for (const name of names) {
+    const value = envValue(name);
+    if (value) return value;
+  }
+  return "";
+}
+
 /** Código de comercio de integración. Vive en el entorno, no en el repositorio. */
 export function transbankSandboxCommerceCode(): string {
   return envValue("TRANSBANK_SANDBOX_CC");
@@ -127,10 +135,10 @@ export function getTransbankConfig(): TransbankConfig {
     environment,
     apiHost: isProd ? PRODUCTION_API_HOST : SANDBOX_API_HOST,
     commerceCode: localValidation
-      ? transbankSandboxCommerceCode()
+      ? transbankEnvFirst("TRANSBANK_SANDBOX_CC", "TRANSBANK_CC")
       : envValue("TRANSBANK_CC") || (isProd ? "" : transbankSandboxCommerceCode()),
     apiKey: localValidation
-      ? transbankSandboxApiKey()
+      ? transbankEnvFirst("TRANSBANK_SANDBOX_API_KEY", "TRANSBANK_API_KEY")
       : envValue("TRANSBANK_API_KEY") || (isProd ? "" : transbankSandboxApiKey()),
   };
 }

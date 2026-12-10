@@ -8,9 +8,9 @@ import pg from "pg";
 import { readScriptEnv } from "./script-env.mjs";
 
 const PROJECT_REF = readScriptEnv("SUPABASE_PROJECT_REF");
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const STORE_CC = readScriptEnv("TRANSBANK_ONECLICK_STORE_CC");
-const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const STORE_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_STORE_CC");
+const API_KEY = readScriptEnv("TRANSBANK_SANDBOX_API_KEY");
 const TOTAL_AMOUNT = 6900;
 const PARTIAL_REFUND = 1000;
 const HOST = "https://webpay3gint.transbank.cl";

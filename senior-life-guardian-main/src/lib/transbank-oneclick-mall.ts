@@ -8,7 +8,7 @@ import {
   getTransbankConfig,
   isTransbankLocalValidation,
   resolvePublicAppUrl,
-  transbankSandboxApiKey,
+  transbankEnvFirst,
   type TransbankConfig,
   type TransbankEnvironment,
 } from "@/lib/transbank-webpay";
@@ -127,15 +127,15 @@ export function getOneclickMallConfig(): OneclickMallConfig {
   const localValidation = isTransbankLocalValidation();
 
   const mallCommerceCode = localValidation
-    ? sandboxMallCode()
+    ? transbankEnvFirst("TRANSBANK_SANDBOX_ONECLICK_MALL_CC", "TRANSBANK_ONECLICK_MALL_CC")
     : process.env.TRANSBANK_ONECLICK_MALL_CC?.trim() || (isProd ? "" : sandboxMallCode());
 
   const storeCommerceCode = localValidation
-    ? sandboxStoreCode()
+    ? transbankEnvFirst("TRANSBANK_SANDBOX_ONECLICK_STORE_CC", "TRANSBANK_ONECLICK_STORE_CC")
     : process.env.TRANSBANK_ONECLICK_STORE_CC?.trim() || (isProd ? "" : sandboxStoreCode());
 
   const apiKey = localValidation
-    ? transbankSandboxApiKey()
+    ? transbankEnvFirst("TRANSBANK_SANDBOX_API_KEY", "TRANSBANK_ONECLICK_API_KEY", "TRANSBANK_API_KEY")
     : process.env.TRANSBANK_ONECLICK_API_KEY?.trim() || base.apiKey;
 
   return {

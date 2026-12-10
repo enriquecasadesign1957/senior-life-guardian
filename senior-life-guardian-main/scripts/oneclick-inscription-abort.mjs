@@ -8,8 +8,8 @@
  *   node scripts/oneclick-inscription-abort.mjs --response-url=http://localhost:8082/oneclick/retorno
  */
 import { readScriptEnv } from "./script-env.mjs";
-const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
-const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const API_KEY = readScriptEnv("TRANSBANK_SANDBOX_API_KEY");
 /** Integración REST — no usar https://transbank.cl (sin path API). */
 const API_HOST = "https://webpay3gint.transbank.cl";
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";
