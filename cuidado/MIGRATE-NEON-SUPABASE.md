@@ -92,6 +92,6 @@ DATABASE_URL="$SUPABASE_DATABASE_URL" npm run db:migrate
 
 ## Qué no hacer
 
-- No migrar al proyecto Supabase de Alarma (`mjdjfjxehnfroqyfzkyk` / prod) ni al de WakeUp.
+- No migrar al proyecto Supabase de Alarma ni al de WakeUp.
 - No pegar passwords en el chat; usa env locales o secrets del panel.
 - No apuntar Preview a producción sin querer: Preview puede seguir en Neon hasta el cutover, o usar un segundo proyecto Supabase `cuidadoweb-preview`.

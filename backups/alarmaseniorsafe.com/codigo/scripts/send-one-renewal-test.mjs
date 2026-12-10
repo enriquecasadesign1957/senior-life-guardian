@@ -28,7 +28,7 @@ function addChileDays(days) {
 
 const env = loadEnv();
 const client = new pg.Client({
-  connectionString: `postgresql://postgres.cgcnjnhifdmornedzpid:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
+  connectionString: `postgresql://postgres.redacted-supabase-ref:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
   ssl: { rejectUnauthorized: false },
 });
 

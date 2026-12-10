@@ -51,7 +51,7 @@ const CRITICAL_TABLES = [
 
 // --- Supabase ---
 const pgClient = new pg.Client({
-  connectionString: `postgresql://postgres.cgcnjnhifdmornedzpid:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
+  connectionString: `postgresql://postgres.redacted-supabase-ref:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
   ssl: { rejectUnauthorized: false },
 });
 
@@ -84,7 +84,7 @@ try {
 
 writeJson(path.join(supabaseDir, "_export-summary.json"), {
   exported_at: new Date().toISOString(),
-  project_ref: "cgcnjnhifdmornedzpid",
+  project_ref: "redacted-supabase-ref",
   tables: tableStats,
 });
 

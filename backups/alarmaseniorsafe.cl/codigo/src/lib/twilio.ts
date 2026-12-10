@@ -113,9 +113,9 @@ export function twilioWhatsappCommercialFrom(): string {
 /**
  * E.164 sin prefijo + para enlaces wa.me comerciales (solo UI).
  * También origen de WhatsApp de emergencia (ver emergency-whatsapp-send.ts).
- * SMS/voz siguen en +56229147733; la red fija no entrega WA proactivo en Meta.
+ * SMS/voz siguen en +redacted-twilio-voice; la red fija no entrega WA proactivo en Meta.
  */
-export const SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "56971404580";
+export const SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "redacted-whatsapp";
 
 export function seniorSafeWhatsAppMeUrl(text?: string): string {
   const base = `https://wa.me/${SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164}`;

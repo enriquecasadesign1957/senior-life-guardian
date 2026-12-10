@@ -8,7 +8,7 @@ import pg from "pg";
 
 const EMAIL = "edrack.lasvegas@gmail.com";
 const PHONE = "+56948454012";
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = "redacted-supabase-ref";
 const CRON_URL = "https://alarmaseniorsafe.cl/api/cron/process-subscription-renewals";
 const CHILE_TZ = "America/Santiago";
 

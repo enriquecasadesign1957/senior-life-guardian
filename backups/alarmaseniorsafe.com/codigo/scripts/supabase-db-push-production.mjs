@@ -1,11 +1,11 @@
 /**
- * supabase db push → producción (cgcnjnhifdmornedzpid) usando SUPABASE_DB_PASSWORD.
+ * supabase db push → producción (redacted-supabase-ref) usando SUPABASE_DB_PASSWORD.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = "redacted-supabase-ref";
 
 function loadEnvFile() {
   const envPath = path.resolve(process.cwd(), ".env");

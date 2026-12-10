@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
 const appRoot = process.cwd();
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
@@ -51,7 +52,7 @@ const CRITICAL_TABLES = [
 
 // --- Supabase ---
 const pgClient = new pg.Client({
-  connectionString: `postgresql://postgres.cgcnjnhifdmornedzpid:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
+  connectionString: `postgresql://postgres.${readScriptEnv("SUPABASE_PROJECT_REF")}:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
   ssl: { rejectUnauthorized: false },
 });
 
@@ -84,7 +85,7 @@ try {
 
 writeJson(path.join(supabaseDir, "_export-summary.json"), {
   exported_at: new Date().toISOString(),
-  project_ref: "cgcnjnhifdmornedzpid",
+  project_ref: readScriptEnv("SUPABASE_PROJECT_REF"),
   tables: tableStats,
 });
 

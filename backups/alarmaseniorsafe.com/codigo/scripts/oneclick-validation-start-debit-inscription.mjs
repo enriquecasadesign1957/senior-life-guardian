@@ -3,9 +3,9 @@
  */
 import fs from "node:fs";
 
-const MALL_CC = "597055555541";
+const MALL_CC = "redacted-oneclick-mall-cc";
 const API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+  "redacted-transbank-key";
 const RETURN_URL = "http://localhost:8082/oneclick/debit-retorno";
 
 const username = `valdebit${Date.now().toString(36)}`.slice(0, 40);

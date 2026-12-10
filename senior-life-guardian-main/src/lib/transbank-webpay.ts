@@ -3,17 +3,32 @@
  * @see https://www.transbankdevelopers.cl/referencia/webpay
  */
 
-/** Código de comercio integración Webpay Plus (sandbox público). */
-export const TRANSBANK_SANDBOX_COMMERCE_CODE = "597055555532";
+import { PRODUCTION_SITE_URL } from "@/lib/app-url";
 
-/** API Key secreta integración (sandbox público). */
-export const TRANSBANK_SANDBOX_API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+function envValue(name: string): string {
+  return process.env[name]?.trim() || "";
+}
+
+export function transbankEnvFirst(...names: string[]): string {
+  for (const name of names) {
+    const value = envValue(name);
+    if (value) return value;
+  }
+  return "";
+}
+
+/** Código de comercio de integración. Vive en el entorno, no en el repositorio. */
+export function transbankSandboxCommerceCode(): string {
+  return envValue("TRANSBANK_SANDBOX_CC");
+}
+
+/** API key de integración. Vive en el entorno, no en el repositorio. */
+export function transbankSandboxApiKey(): string {
+  return envValue("TRANSBANK_SANDBOX_API_KEY");
+}
 
 const SANDBOX_API_HOST = "https://webpay3gint.transbank.cl";
 const PRODUCTION_API_HOST = "https://webpay3g.transbank.cl";
-
-import { PRODUCTION_SITE_URL } from "@/lib/app-url";
 
 /** Dominio oficial — fallback si el hosting no expone URL pública o apunta a localhost. */
 export const OFFICIAL_APP_URL = PRODUCTION_SITE_URL;
@@ -120,13 +135,11 @@ export function getTransbankConfig(): TransbankConfig {
     environment,
     apiHost: isProd ? PRODUCTION_API_HOST : SANDBOX_API_HOST,
     commerceCode: localValidation
-      ? TRANSBANK_SANDBOX_COMMERCE_CODE
-      : process.env.TRANSBANK_CC?.trim() ||
-        (isProd ? "" : TRANSBANK_SANDBOX_COMMERCE_CODE),
+      ? transbankEnvFirst("TRANSBANK_SANDBOX_CC", "TRANSBANK_CC")
+      : envValue("TRANSBANK_CC") || (isProd ? "" : transbankSandboxCommerceCode()),
     apiKey: localValidation
-      ? TRANSBANK_SANDBOX_API_KEY
-      : process.env.TRANSBANK_API_KEY?.trim() ||
-        (isProd ? "" : TRANSBANK_SANDBOX_API_KEY),
+      ? transbankEnvFirst("TRANSBANK_SANDBOX_API_KEY", "TRANSBANK_API_KEY")
+      : envValue("TRANSBANK_API_KEY") || (isProd ? "" : transbankSandboxApiKey()),
   };
 }
 

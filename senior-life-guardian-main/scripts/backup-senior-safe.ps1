@@ -88,7 +88,7 @@ Migraciones SQL: $($migrations.Count) archivos en supabase/migrations/
 === PRODUCCION ===
 Sitio: https://alarmaseniorsafe.cl
 GitHub: https://github.com/enriquecasadesign1957/senior-life-guardian
-Supabase project: cgcnjnhifdmornedzpid
+Supabase project: variable SUPABASE_PROJECT_REF
 Cloudflare Worker: senior-life-guardian
 
 === WEBHOOKS ===
@@ -97,8 +97,8 @@ Twilio status: POST https://alarmaseniorsafe.cl/api/public/twilio-status-callbac
 Zoho email: POST https://alarmaseniorsafe.cl/api/public/zoho-email-webhook
 
 === NUMEROS ===
-WhatsApp alertas: +56229147733
-WhatsApp comercial: +56971404580
+WhatsApp alertas: variable TWILIO_WHATSAPP_FROM
+WhatsApp comercial: variable TWILIO_WHATSAPP_COMMERCIAL_FROM
 Email: hola@alarmaseniorsafe.cl
 
 === GIT ===

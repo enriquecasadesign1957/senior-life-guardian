@@ -1,5 +1,5 @@
 -- Bootstrap producción: Portal Familia (family_members, OTP, access log)
--- Idempotente para cgcnjnhifdmornedzpid y entornos nuevos.
+-- Idempotente para redacted-supabase-ref y entornos nuevos.
 
 CREATE TABLE IF NOT EXISTS public.family_members (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

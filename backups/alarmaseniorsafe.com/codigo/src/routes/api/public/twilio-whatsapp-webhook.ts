@@ -38,8 +38,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
  *   https://alarmaseniorsafe.cl/api/public/twilio-whatsapp-webhook
  *
  * Flujos:
- * - Inbox comercial (TWILIO_WHATSAPP_COMMERCIAL_FROM / +56971404580): IA comercial Groq
- * - Inbox alertas (+56229147733): confirmación emergencia, ACTIVAR, SOS, texto libre
+ * - Inbox comercial (TWILIO_WHATSAPP_COMMERCIAL_FROM / +redacted-whatsapp): IA comercial Groq
+ * - Inbox alertas (+redacted-twilio-voice): confirmación emergencia, ACTIVAR, SOS, texto libre
  */
 
 function isCommercialInbox(recipientClean: string, commercialClean: string): boolean {

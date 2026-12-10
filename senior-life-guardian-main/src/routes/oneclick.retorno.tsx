@@ -20,6 +20,7 @@ import { trackGoogleAdsSubscriptionConversion } from "@/lib/ga4";
 import { WhatsAppActivarCta } from "@/components/whatsapp-activar-cta";
 import { InstallNotifyBanner } from "@/components/install-notify-banner";
 import type { PostPaymentInstallNotifyResult } from "@/lib/post-payment-install-notify";
+import { seniorSafeWhatsAppMeUrl } from "@/lib/twilio";
 
 type SearchParams = {
   TBK_TOKEN?: string;
@@ -320,7 +321,7 @@ function OneclickReturnPage() {
                     Reintentar
                   </Link>
                   <a
-                    href="https://wa.me/56971404580?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago"
+                    href={seniorSafeWhatsAppMeUrl("Hola Senior Safe, tuve un problema con mi pago")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground"

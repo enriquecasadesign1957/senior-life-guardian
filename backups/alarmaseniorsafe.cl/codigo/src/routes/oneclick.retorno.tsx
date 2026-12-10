@@ -301,7 +301,7 @@ function OneclickReturnPage() {
                     Reintentar
                   </Link>
                   <a
-                    href="https://wa.me/56971404580?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago"
+                    href="https://wa.me/redacted-whatsapp?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground"

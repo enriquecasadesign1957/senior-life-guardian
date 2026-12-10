@@ -12,8 +12,8 @@ import "../_libs/srvx.mjs";
 
 
 
-const TRANSBANK_SANDBOX_COMMERCE_CODE = "597055555532";
-const TRANSBANK_SANDBOX_API_KEY = "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+const TRANSBANK_SANDBOX_COMMERCE_CODE = "redacted-webpay-cc";
+const TRANSBANK_SANDBOX_API_KEY = "redacted-transbank-key";
 const SANDBOX_API_HOST = "https://webpay3gint.transbank.cl";
 const PRODUCTION_API_HOST = "https://webpay3g.transbank.cl";
 const OFFICIAL_APP_URL = PRODUCTION_SITE_URL;
@@ -179,8 +179,8 @@ async function confirmWebpayPlusTransaction(token) {
     raw: body
   };
 }
-const ONECLICK_SANDBOX_MALL_CC = "597055555541";
-const ONECLICK_SANDBOX_STORE_CC = "597055555542";
+const ONECLICK_SANDBOX_MALL_CC = "redacted-oneclick-mall-cc";
+const ONECLICK_SANDBOX_STORE_CC = "redacted-oneclick-store-cc";
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";
 function isOneclickMallPaymentEnabled() {
   if (isTransbankLocalValidation()) {

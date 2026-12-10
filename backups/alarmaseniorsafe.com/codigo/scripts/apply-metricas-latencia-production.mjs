@@ -6,7 +6,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import pg from "pg";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = "redacted-supabase-ref";
 const MIGRATION_VERSION = "20260705180000";
 
 function loadEnvFile() {

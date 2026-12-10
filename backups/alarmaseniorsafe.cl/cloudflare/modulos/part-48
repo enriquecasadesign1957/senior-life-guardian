@@ -70,7 +70,7 @@ function twilioWhatsappFrom() {
 function twilioWhatsappCommercialFrom() {
   return process.env.TWILIO_WHATSAPP_COMMERCIAL_FROM?.trim() || SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164;
 }
-const SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "56971404580";
+const SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "redacted-whatsapp";
 function seniorSafeWhatsAppMeUrl(text) {
   const base = `https://wa.me/${SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164}`;
   if (!text?.trim()) return base;

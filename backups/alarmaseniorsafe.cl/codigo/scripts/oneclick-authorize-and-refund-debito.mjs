@@ -3,10 +3,10 @@
  *
  * node scripts/oneclick-authorize-and-refund-debito.mjs
  */
-const MALL_CC = "597055555541";
-const STORE_CC = "597055555542";
+const MALL_CC = "redacted-oneclick-mall-cc";
+const STORE_CC = "redacted-oneclick-store-cc";
 const API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+  "redacted-transbank-key";
 const AMOUNT = 5500;
 /** Integración REST — no usar https://transbank.cl (sin path API). */
 const API_HOST = "https://webpay3gint.transbank.cl";
