@@ -29738,7 +29738,7 @@ function twilioWhatsappFrom() {
 function twilioWhatsappCommercialFrom() {
   return process.env.TWILIO_WHATSAPP_COMMERCIAL_FROM?.trim() || SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164;
 }
-const SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "56971404580";
+const SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "redacted-whatsapp";
 function seniorSafeWhatsAppMeUrl(text) {
   const base = `https://wa.me/${SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164}`;
   if (!text?.trim()) return base;
@@ -99679,7 +99679,7 @@ function OneclickReturnPage() {
           }, className: "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-white font-bold shadow-xl", style: {
             background: DEEP
           }, children: "Reintentar" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "https://wa.me/56971404580?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago", target: "_blank", rel: "noopener noreferrer", className: "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "https://wa.me/redacted-whatsapp?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago", target: "_blank", rel: "noopener noreferrer", className: "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { className: "w-5 h-5", style: {
               color: "#25D366"
             } }),
@@ -106018,8 +106018,8 @@ import "../_libs/srvx.mjs";
 
 
 
-const TRANSBANK_SANDBOX_COMMERCE_CODE = "597055555532";
-const TRANSBANK_SANDBOX_API_KEY = "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+const TRANSBANK_SANDBOX_COMMERCE_CODE = "redacted-webpay-cc";
+const TRANSBANK_SANDBOX_API_KEY = "redacted-transbank-key";
 const SANDBOX_API_HOST = "https://webpay3gint.transbank.cl";
 const PRODUCTION_API_HOST = "https://webpay3g.transbank.cl";
 const OFFICIAL_APP_URL = PRODUCTION_SITE_URL;
@@ -106185,8 +106185,8 @@ async function confirmWebpayPlusTransaction(token) {
     raw: body
   };
 }
-const ONECLICK_SANDBOX_MALL_CC = "597055555541";
-const ONECLICK_SANDBOX_STORE_CC = "597055555542";
+const ONECLICK_SANDBOX_MALL_CC = "redacted-oneclick-mall-cc";
+const ONECLICK_SANDBOX_STORE_CC = "redacted-oneclick-store-cc";
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";
 function isOneclickMallPaymentEnabled() {
   if (isTransbankLocalValidation()) {
@@ -156060,7 +156060,7 @@ function WebpayReturnPage() {
           }, className: "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-white font-bold shadow-xl", style: {
             background: DEEP
           }, children: "Reintentar pago" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "https://wa.me/56971404580?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago", target: "_blank", rel: "noopener noreferrer", className: "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "https://wa.me/redacted-whatsapp?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago", target: "_blank", rel: "noopener noreferrer", className: "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { className: "w-5 h-5", style: {
               color: "#25D366"
             } }),

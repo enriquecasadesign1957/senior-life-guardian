@@ -1,8 +1,12 @@
 /** Cliente REST Webpay Plus (Transbank) v1.2 para CuidadoWeb. */
 
-export const TRANSBANK_SANDBOX_COMMERCE_CODE = "597055555532";
-export const TRANSBANK_SANDBOX_API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+function sandboxCommerceCode(): string {
+  return process.env.TRANSBANK_SANDBOX_CC?.trim() || "";
+}
+
+function sandboxApiKey(): string {
+  return process.env.TRANSBANK_SANDBOX_API_KEY?.trim() || "";
+}
 
 const SANDBOX_API_HOST = "https://webpay3gint.transbank.cl";
 const PRODUCTION_API_HOST = "https://webpay3g.transbank.cl";
@@ -48,10 +52,8 @@ export function getTransbankConfig(): TransbankConfig {
   return {
     environment,
     apiHost: isProd ? PRODUCTION_API_HOST : SANDBOX_API_HOST,
-    commerceCode:
-      process.env.TRANSBANK_CC?.trim() || (isProd ? "" : TRANSBANK_SANDBOX_COMMERCE_CODE),
-    apiKey:
-      process.env.TRANSBANK_API_KEY?.trim() || (isProd ? "" : TRANSBANK_SANDBOX_API_KEY),
+    commerceCode: process.env.TRANSBANK_CC?.trim() || (isProd ? "" : sandboxCommerceCode()),
+    apiKey: process.env.TRANSBANK_API_KEY?.trim() || (isProd ? "" : sandboxApiKey()),
   };
 }
 

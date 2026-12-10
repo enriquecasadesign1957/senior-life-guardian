@@ -9,12 +9,7 @@
 import fs from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
-const SYSTEM_PHONES = new Set([
-  "+56229147733",
-  "56229147733",
-  "+56971404580",
-  "56971404580",
-]);
+const SYSTEM_PHONES = new Set();
 
 function candidates(raw) {
   const s = String(raw).replace(/[^\d+]/g, "");
@@ -55,6 +50,17 @@ const env = {};
 for (const line of fs.readFileSync(".env", "utf8").split("\n")) {
   const m = line.match(/^([A-Z0-9_]+)="(.*)"/);
   if (m) env[m[1]] = m[2];
+}
+for (const key of [
+  "TWILIO_SMS_FROM",
+  "TWILIO_VOICE_FROM",
+  "TWILIO_WHATSAPP_FROM",
+  "TWILIO_WHATSAPP_COMMERCIAL_FROM",
+]) {
+  const digits = String(env[key] ?? "").replace(/\D/g, "");
+  if (!digits) continue;
+  SYSTEM_PHONES.add(digits);
+  SYSTEM_PHONES.add(`+${digits}`);
 }
 
 const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);

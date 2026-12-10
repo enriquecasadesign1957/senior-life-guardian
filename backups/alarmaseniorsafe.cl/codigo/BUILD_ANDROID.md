@@ -17,9 +17,9 @@ y agrega estos 3 secrets (los valores están en tu archivo `.env`):
 
 | Nombre | Valor |
 |---|---|
-| `VITE_SUPABASE_URL` | `https://mjdjfjxehnfroqyfzkyk.supabase.co` |
+| `VITE_SUPABASE_URL` | `https://redacted-supabase-ref.supabase.co` |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | (copiar del `.env`) |
-| `VITE_SUPABASE_PROJECT_ID` | `mjdjfjxehnfroqyfzkyk` |
+| `VITE_SUPABASE_PROJECT_ID` | `redacted-supabase-ref` |
 
 > Twilio y Webpay viven en el backend (Lovable Cloud), **no** se incluyen en el APK.
 

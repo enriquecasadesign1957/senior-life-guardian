@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = "redacted-supabase-ref";
 const CHILE_TZ = "America/Santiago";
 const emailArg = process.argv[2]?.trim().toLowerCase();
 

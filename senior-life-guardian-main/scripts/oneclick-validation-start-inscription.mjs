@@ -2,9 +2,9 @@
  * Oneclick Mall: token de inscripción débito/prepago (solo API Transbank).
  * node scripts/oneclick-validation-start-inscription.mjs [debit|prepago]
  */
-const MALL_CC = "597055555541";
-const API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+import { readScriptEnv } from "./script-env.mjs";
+const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
+const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
 const API_HOST = "https://webpay3gint.transbank.cl";
 const RETURN_URL = "http://localhost:8082/oneclick/retorno";
 

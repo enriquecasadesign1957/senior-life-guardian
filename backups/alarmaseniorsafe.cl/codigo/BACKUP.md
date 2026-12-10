@@ -81,8 +81,8 @@ Secretos típicos en Cloudflare (no van en Git):
 | Recurso | Dato |
 |---------|------|
 | Dashboard | https://supabase.com/dashboard |
-| Project ref | `cgcnjnhifdmornedzpid` |
-| URL API | `https://cgcnjnhifdmornedzpid.supabase.co` |
+| Project ref | `redacted-supabase-ref` |
+| URL API | `https://redacted-supabase-ref.supabase.co` |
 | Migraciones | carpeta `supabase/migrations/` |
 
 **Backup de datos (manual en Supabase):**
@@ -98,9 +98,9 @@ Tablas críticas: contrataciones, guardianes, contactos emergencia, transaccione
 | Recurso | Dato |
 |---------|------|
 | Console | https://console.twilio.com |
-| WhatsApp alertas | `+56229147733` |
-| WhatsApp comercial + IA | `+56971404580` |
-| SMS / voz alertas | `+56229147733` |
+| WhatsApp alertas | `+redacted-twilio-voice` |
+| WhatsApp comercial + IA | `+redacted-whatsapp` |
+| SMS / voz alertas | `+redacted-twilio-voice` |
 
 **Webhooks (configurados en Twilio):**
 

@@ -2,8 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = readScriptEnv("SUPABASE_PROJECT_REF");
 const CHILE_TZ = "America/Santiago";
 const emailArg = process.argv[2]?.trim().toLowerCase();
 

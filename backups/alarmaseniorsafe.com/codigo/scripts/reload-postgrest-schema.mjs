@@ -11,7 +11,7 @@ const client = new pg.Client({
   host: "aws-1-us-east-1.pooler.supabase.com",
   port: 6543,
   database: "postgres",
-  user: "postgres.cgcnjnhifdmornedzpid",
+  user: "postgres.redacted-supabase-ref",
   password: env.SUPABASE_DB_PASSWORD,
   ssl: { rejectUnauthorized: false },
 });

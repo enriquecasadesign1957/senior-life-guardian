@@ -3,10 +3,10 @@
  * node scripts/oneclick-validation-start-abandon-inscription.mjs
  */
 import fs from "node:fs";
+import { readScriptEnv } from "./script-env.mjs";
 
-const MALL_CC = "597055555541";
-const API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
+const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
 const RETURN_URL = "http://localhost:8082/oneclick/inscripcion-abandonada";
 
 const username = `valabandon${Date.now().toString(36)}`.slice(0, 40);

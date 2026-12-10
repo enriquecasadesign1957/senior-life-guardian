@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = "redacted-supabase-ref";
 
 function loadEnvFile() {
   const envPath = path.resolve(process.cwd(), ".env");

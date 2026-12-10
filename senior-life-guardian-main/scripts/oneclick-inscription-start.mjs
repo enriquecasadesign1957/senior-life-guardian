@@ -7,9 +7,9 @@
  *   node scripts/oneclick-inscription-start.mjs
  *   node scripts/oneclick-inscription-start.mjs --response-url=http://localhost:8082/oneclick/retorno
  */
-const MALL_CC = "597055555541";
-const API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
+import { readScriptEnv } from "./script-env.mjs";
+const MALL_CC = readScriptEnv("TRANSBANK_ONECLICK_MALL_CC");
+const API_KEY = readScriptEnv("TRANSBANK_API_KEY");
 /** Integración REST (no usar https://transbank.cl sin path API). */
 const API_HOST = "https://webpay3gint.transbank.cl";
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";

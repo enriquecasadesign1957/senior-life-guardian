@@ -8,16 +8,18 @@ import {
   getTransbankConfig,
   isTransbankLocalValidation,
   resolvePublicAppUrl,
-  TRANSBANK_SANDBOX_API_KEY,
+  transbankSandboxApiKey,
   type TransbankConfig,
   type TransbankEnvironment,
 } from "@/lib/transbank-webpay";
 
-/** Mall integración (sandbox público). */
-export const ONECLICK_SANDBOX_MALL_CC = "597055555541";
+function sandboxMallCode(): string {
+  return process.env.TRANSBANK_SANDBOX_ONECLICK_MALL_CC?.trim() || "";
+}
 
-/** Tienda 1 integración (sandbox público). */
-export const ONECLICK_SANDBOX_STORE_CC = "597055555542";
+function sandboxStoreCode(): string {
+  return process.env.TRANSBANK_SANDBOX_ONECLICK_STORE_CC?.trim() || "";
+}
 
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";
 
@@ -125,17 +127,15 @@ export function getOneclickMallConfig(): OneclickMallConfig {
   const localValidation = isTransbankLocalValidation();
 
   const mallCommerceCode = localValidation
-    ? ONECLICK_SANDBOX_MALL_CC
-    : process.env.TRANSBANK_ONECLICK_MALL_CC?.trim() ||
-      (isProd ? "" : ONECLICK_SANDBOX_MALL_CC);
+    ? sandboxMallCode()
+    : process.env.TRANSBANK_ONECLICK_MALL_CC?.trim() || (isProd ? "" : sandboxMallCode());
 
   const storeCommerceCode = localValidation
-    ? ONECLICK_SANDBOX_STORE_CC
-    : process.env.TRANSBANK_ONECLICK_STORE_CC?.trim() ||
-      (isProd ? "" : ONECLICK_SANDBOX_STORE_CC);
+    ? sandboxStoreCode()
+    : process.env.TRANSBANK_ONECLICK_STORE_CC?.trim() || (isProd ? "" : sandboxStoreCode());
 
   const apiKey = localValidation
-    ? TRANSBANK_SANDBOX_API_KEY
+    ? transbankSandboxApiKey()
     : process.env.TRANSBANK_ONECLICK_API_KEY?.trim() || base.apiKey;
 
   return {

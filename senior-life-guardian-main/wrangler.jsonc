@@ -13,8 +13,7 @@
   "vars": {
     "PUBLIC_APP_URL": "https://alarmaseniorsafe.cl",
     "TRANSBANK_ENVIRONMENT": "production",
-    "TRANSBANK_PAYMENT_MODE": "oneclick_mall",
-    "TWILIO_WHATSAPP_COMMERCIAL_FROM": "56971404580"
+    "TRANSBANK_PAYMENT_MODE": "oneclick_mall"
   },
   "triggers": {
     "crons": ["0 14 * * *"]
@@ -34,8 +33,7 @@
         "TRANSBANK_ENVIRONMENT": "sandbox",
         "TRANSBANK_FORCE_SANDBOX": "1",
         "TRANSBANK_PAYMENT_MODE": "oneclick_mall",
-        "TWILIO_SIMULATION": "1",
-        "TWILIO_WHATSAPP_COMMERCIAL_FROM": "56971404580"
+        "TWILIO_SIMULATION": "1"
       },
       "triggers": {
         "crons": []

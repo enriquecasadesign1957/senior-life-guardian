@@ -14,10 +14,10 @@ import {
 } from "@/lib/transbank-webpay";
 
 /** Mall integración (sandbox público). */
-export const ONECLICK_SANDBOX_MALL_CC = "597055555541";
+export const ONECLICK_SANDBOX_MALL_CC = "redacted-oneclick-mall-cc";
 
 /** Tienda 1 integración (sandbox público). */
-export const ONECLICK_SANDBOX_STORE_CC = "597055555542";
+export const ONECLICK_SANDBOX_STORE_CC = "redacted-oneclick-store-cc";
 
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";
 

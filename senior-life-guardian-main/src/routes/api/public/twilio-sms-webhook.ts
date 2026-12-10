@@ -4,7 +4,7 @@ import { processWhatsAppActivation, tryAutoActivatePaidSignup } from '@/lib/what
 
 /**
  * Webhook entrante de Twilio para SMS (número chileno +56 2 2914 7733).
- * Configurar en Twilio Console → Phone Numbers → +56229147733 → Messaging:
+ * Configurar en Twilio Console → Phone Numbers → el número de TWILIO_SMS_FROM → Messaging:
  *   A MESSAGE COMES IN → Webhook (POST):
  *   https://alarmaseniorsafe.cl/api/public/twilio-sms-webhook
  *

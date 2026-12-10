@@ -10,10 +10,10 @@ import fs from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
 const SYSTEM_PHONES = new Set([
-  "+56229147733",
-  "56229147733",
-  "+56971404580",
-  "56971404580",
+  "+redacted-twilio-voice",
+  "redacted-twilio-voice",
+  "+redacted-whatsapp",
+  "redacted-whatsapp",
 ]);
 
 function candidates(raw) {

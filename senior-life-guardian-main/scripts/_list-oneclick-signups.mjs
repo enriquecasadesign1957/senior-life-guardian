@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
 const env = {};
 for (const line of fs.readFileSync(".env", "utf8").split("\n")) {
@@ -8,7 +9,7 @@ for (const line of fs.readFileSync(".env", "utf8").split("\n")) {
 }
 
 const client = new pg.Client({
-  connectionString: `postgresql://postgres.cgcnjnhifdmornedzpid:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
+  connectionString: `postgresql://postgres.${readScriptEnv("SUPABASE_PROJECT_REF")}:${encodeURIComponent(env.SUPABASE_DB_PASSWORD)}@aws-1-us-east-1.pooler.supabase.com:6543/postgres`,
   ssl: { rejectUnauthorized: false },
 });
 await client.connect();

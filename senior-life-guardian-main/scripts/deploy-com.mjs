@@ -28,7 +28,9 @@ const config = {
   ],
   vars: {
     PUBLIC_APP_URL: "https://alarmaseniorsafe.com",
-    TWILIO_WHATSAPP_COMMERCIAL_FROM: "56971404580",
+    ...(process.env.TWILIO_WHATSAPP_COMMERCIAL_FROM?.trim()
+      ? { TWILIO_WHATSAPP_COMMERCIAL_FROM: process.env.TWILIO_WHATSAPP_COMMERCIAL_FROM.trim() }
+      : {}),
   },
   main: "index.mjs",
   assets: {
