@@ -4,6 +4,10 @@ export const INTERNATIONAL_SITE_ORIGIN = "https://alarmaseniorsafe.com";
 /** Páginas que existen en los dos dominios y se enlazan entre sí. */
 const PAIRED_PATHS = new Set([
   "/",
+  "/alarma-familiar",
+  "/planes",
+  "/como-funciona",
+  "/guia",
   "/blog/alarma-sos-para-adultos-mayores-que-si-responde",
   "/blog/como-hablar-con-padres-seguridad-sin-perder-independencia",
   "/blog/como-la-ia-salva-vidas-emergencias-domesticas",
@@ -12,7 +16,7 @@ const PAIRED_PATHS = new Set([
 
 export type HreflangLink = {
   rel: "alternate";
-  hrefLang: "es-CL" | "es";
+  hrefLang: "es-CL" | "es" | "x-default";
   href: string;
 };
 
@@ -26,13 +30,15 @@ function absolute(origin: string, pathname: string): string {
   return pathname === "/" ? `${origin}/` : `${origin}${pathname}`;
 }
 
-/** Home y los cuatro artículos editoriales listan Chile y .com. El resto, solo su dominio. */
+/** Las páginas pareadas listan Chile, .com y x-default hacia .com. El resto, solo su dominio. */
 export function hreflangLinksFor(pathname: string, international: boolean): HreflangLink[] {
   const path = normalizePublicPath(pathname);
   if (PAIRED_PATHS.has(path)) {
+    const com = absolute(INTERNATIONAL_SITE_ORIGIN, path);
     return [
       { rel: "alternate", hrefLang: "es-CL", href: absolute(CHILE_SITE_ORIGIN, path) },
-      { rel: "alternate", hrefLang: "es", href: absolute(INTERNATIONAL_SITE_ORIGIN, path) },
+      { rel: "alternate", hrefLang: "es", href: com },
+      { rel: "alternate", hrefLang: "x-default", href: com },
     ];
   }
   const origin = international ? INTERNATIONAL_SITE_ORIGIN : CHILE_SITE_ORIGIN;

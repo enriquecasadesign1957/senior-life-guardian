@@ -6,13 +6,36 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHILE_ORIGIN = "https://alarmaseniorsafe.cl";
 const COM_ORIGIN = "https://alarmaseniorsafe.com";
 
+const MAIN_LASTMOD = "2026-12-12";
+const MAIN_PATHS = new Set([
+  "/",
+  "/como-funciona",
+  "/alarma-familiar",
+  "/planes",
+  "/guia",
+  "/blog",
+  "/privacidad",
+  "/terminos",
+]);
+
+function pathnameOf(loc) {
+  if (loc === COM_ORIGIN || loc === `${COM_ORIGIN}/`) return "/";
+  if (!loc.startsWith(COM_ORIGIN)) return "";
+  return loc.slice(COM_ORIGIN.length) || "/";
+}
+
 export function rewriteInternationalSitemap(xml, archivedSlugs) {
   const archived = new Set(archivedSlugs);
   const swapped = xml.replaceAll(CHILE_ORIGIN, COM_ORIGIN);
   return swapped.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>\s*/g, (block, loc) => {
+    const pathname = pathnameOf(loc);
     const match = loc.match(/\/blog\/([^/]+)$/);
     if (match && archived.has(match[1])) return "";
+    if (pathname === "/las-condes") return "";
     if (!loc.startsWith(COM_ORIGIN)) return "";
+    if (MAIN_PATHS.has(pathname) && !block.includes("<lastmod>")) {
+      return block.replace("</loc>", `</loc>\n    <lastmod>${MAIN_LASTMOD}</lastmod>`);
+    }
     return block;
   });
 }
