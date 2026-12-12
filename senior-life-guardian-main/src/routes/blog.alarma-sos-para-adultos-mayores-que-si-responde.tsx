@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowLeft, Clock, Shield } from "lucide-react";
+import { BlogArticleEnd } from "@/components/blog-article-end";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { getBlogPost, formatBlogDate, blogPostPath } from "@/lib/blog";
 import { CASCADE_MARKETING_SUMMARY } from "@/lib/emergency-cascade-timing";
 import { PLAN, checkoutUrl, formatPlanPrice } from "@/lib/plans";
 import {
+  blogArticleJsonLd,
   buildPublicPageMeta,
   breadcrumbJsonLd,
   jsonLdHeadScript,
@@ -40,9 +42,7 @@ function techArticleJsonLd() {
   };
 }
 
-export const Route = createFileRoute(
-  "/blog/alarma-sos-para-adultos-mayores-que-si-responde",
-)({
+export const Route = createFileRoute("/blog/alarma-sos-para-adultos-mayores-que-si-responde")({
   head: () => {
     const page = buildPublicPageMeta({
       title: `${HEADLINE} — Blog Senior Safe`,
@@ -65,6 +65,7 @@ export const Route = createFileRoute(
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: POST.coverAlt },
       { name: "twitter:image", content: COVER_ABS },
+      { property: "article:published_time", content: POST.publishedAt },
     ];
 
     return {
@@ -79,6 +80,18 @@ export const Route = createFileRoute(
           ]),
         ),
         jsonLdHeadScript(techArticleJsonLd()),
+        jsonLdHeadScript(
+          blogArticleJsonLd({
+            title: HEADLINE,
+            description: TECH_DESCRIPTION,
+            pathname: PATH,
+            publishedAt: POST.publishedAt,
+            updatedAt: POST.updatedAt,
+            imageUrl: COVER_ABS,
+            imageWidth: POST.coverWidth,
+            imageHeight: POST.coverHeight,
+          }),
+        ),
       ],
     };
   },
@@ -98,9 +111,7 @@ function SectionTitle({ children }: { children: ReactNode }) {
 
 function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-5 text-lg leading-relaxed tracking-wide text-muted-foreground">
-      {children}
-    </p>
+    <p className="mt-5 text-lg leading-relaxed tracking-wide text-muted-foreground">{children}</p>
   );
 }
 
@@ -177,17 +188,17 @@ function BlogArticlePage() {
 
               <SectionTitle>Qué debe resolver una alarma SOS para adultos mayores</SectionTitle>
               <P>
-                Un botón de auxilio por sí solo puede ser útil, pero no basta si la alerta queda
-                sin respuesta, si no informa dónde está la persona o si depende de que alguien vea
-                una notificación justo en ese minuto. Una solución de cuidado bien diseñada debe
-                pensar en el escenario completo: la emergencia, la comunicación y la confirmación
-                de que alguien tomó el caso.
+                Un botón de auxilio por sí solo puede ser útil, pero no basta si la alerta queda sin
+                respuesta, si no informa dónde está la persona o si depende de que alguien vea una
+                notificación justo en ese minuto. Una solución de cuidado bien diseñada debe pensar
+                en el escenario completo: la emergencia, la comunicación y la confirmación de que
+                alguien tomó el caso.
               </P>
               <P>
-                El primer requisito es la simplicidad. En una situación de miedo, dolor o
-                confusión, la persona no debería abrir varias aplicaciones, buscar un contacto o
-                explicar lo que ocurre. El botón SOS debe ser visible, fácil de activar y
-                funcionar desde el celular que ya conoce y lleva consigo.
+                El primer requisito es la simplicidad. En una situación de miedo, dolor o confusión,
+                la persona no debería abrir varias aplicaciones, buscar un contacto o explicar lo
+                que ocurre. El botón SOS debe ser visible, fácil de activar y funcionar desde el
+                celular que ya conoce y lleva consigo.
               </P>
               <P>
                 El segundo requisito es la ubicación. Saber que tu papá necesita ayuda no sirve de
@@ -197,8 +208,8 @@ function BlogArticlePage() {
               </P>
               <P>
                 El tercero es la respuesta real. Una alerta efectiva no puede depender de una sola
-                persona. Si tú estás en una reunión, manejando o sin señal, otro familiar debe
-                poder recibir el aviso. Por eso, el sistema necesita comunicación redundante y un
+                persona. Si tú estás en una reunión, manejando o sin señal, otro familiar debe poder
+                recibir el aviso. Por eso, el sistema necesita comunicación redundante y un
                 protocolo de escalamiento que no se detenga en el primer intento.
               </P>
 
@@ -206,8 +217,8 @@ function BlogArticlePage() {
               <P>
                 La diferencia entre una función básica y un sistema de protección está en lo que
                 ocurre después de presionar el botón. Una alarma SOS para adultos mayores debe
-                iniciar una alerta en cascada: avisar por más de un canal, confirmar la recepción
-                y escalar cuando nadie responde.
+                iniciar una alerta en cascada: avisar por más de un canal, confirmar la recepción y
+                escalar cuando nadie responde.
               </P>
               <P>
                 Imagina que tu mamá activa el SOS. Senior Safe envía la alerta por SMS, WhatsApp y
@@ -215,16 +226,16 @@ function BlogArticlePage() {
                 la resiliencia: {CASCADE_MARKETING_SUMMARY}
               </P>
               <P>
-                Si el aviso no recibe respuesta, el escalamiento por voz cobra especial
-                importancia. Las llamadas telefónicas son más difíciles de ignorar que una
-                notificación silenciosa entre decenas de mensajes. Este mecanismo no reemplaza la
-                decisión de la familia, pero sí reduce el riesgo de que una emergencia quede sin
-                atención por una omisión involuntaria.
+                Si el aviso no recibe respuesta, el escalamiento por voz cobra especial importancia.
+                Las llamadas telefónicas son más difíciles de ignorar que una notificación
+                silenciosa entre decenas de mensajes. Este mecanismo no reemplaza la decisión de la
+                familia, pero sí reduce el riesgo de que una emergencia quede sin atención por una
+                omisión involuntaria.
               </P>
               <P>
-                La confirmación también es clave. Recibir una alerta no significa que alguien ya
-                se está haciendo cargo. Un buen flujo permite saber quién confirmó, quién llamó a
-                la persona protegida y si es necesario activar a otro integrante de la red. Esa
+                La confirmación también es clave. Recibir una alerta no significa que alguien ya se
+                está haciendo cargo. Un buen flujo permite saber quién confirmó, quién llamó a la
+                persona protegida y si es necesario activar a otro integrante de la red. Esa
                 visibilidad evita el clásico grupo familiar donde todos asumen que otra persona
                 reaccionó.
               </P>
@@ -232,19 +243,19 @@ function BlogArticlePage() {
               <SectionTitle>Caídas: cuando no es posible pedir ayuda</SectionTitle>
               <P>
                 Las caídas preocupan a quienes cuidan a adultos mayores, especialmente si viven
-                solos o tienen movilidad reducida. En ese contexto, esperar que la persona alcance
-                a presionar un botón puede no ser suficiente.
+                solos o tienen movilidad reducida. En ese contexto, esperar que la persona alcance a
+                presionar un botón puede no ser suficiente.
               </P>
               <P>
                 La detección de caídas usa sensores del teléfono para identificar movimientos
-                bruscos seguidos de un periodo de inmovilidad. No se trata de asumir que cada
-                golpe del celular es una emergencia: el sistema verifica una ventana de quietud
-                antes de escalar la alerta.
+                bruscos seguidos de un periodo de inmovilidad. No se trata de asumir que cada golpe
+                del celular es una emergencia: el sistema verifica una ventana de quietud antes de
+                escalar la alerta.
               </P>
               <P>
                 La mejor configuración combina ambas posibilidades. Si la persona puede actuar,
-                presiona el SOS. Si no puede hacerlo y el teléfono detecta un evento compatible
-                con una caída, el protocolo entrega una segunda oportunidad de aviso.
+                presiona el SOS. Si no puede hacerlo y el teléfono detecta un evento compatible con
+                una caída, el protocolo entrega una segunda oportunidad de aviso.
               </P>
 
               <SectionTitle>Fácil de instalar en tu celular</SectionTitle>
@@ -255,9 +266,9 @@ function BlogArticlePage() {
                 call center para iniciar la reacción.
               </P>
               <P>
-                Chile avanza hacia un envejecimiento de su población. Miles de adultos mayores
-                viven de forma independiente mientras sus familias trabajan. Frente a esa
-                realidad, Senior Safe busca un modelo accesible: Plan Único desde{" "}
+                Chile avanza hacia un envejecimiento de su población. Miles de adultos mayores viven
+                de forma independiente mientras sus familias trabajan. Frente a esa realidad, Senior
+                Safe busca un modelo accesible: Plan Único desde{" "}
                 <strong className="text-foreground font-semibold">
                   ${formatPlanPrice(PLAN.monthly)}/mes
                 </strong>
@@ -282,31 +293,29 @@ function BlogArticlePage() {
               <SectionTitle>Cómo configurar una red de cuidado que funcione</SectionTitle>
               <P>
                 La tecnología responde mejor cuando la familia acuerda reglas sencillas antes de
-                necesitarla. No basta con instalar la aplicación y asumir que todo está
-                resuelto. Definir responsables, probar el flujo y ajustar los contactos evita
-                dudas en un momento de estrés.
+                necesitarla. No basta con instalar la aplicación y asumir que todo está resuelto.
+                Definir responsables, probar el flujo y ajustar los contactos evita dudas en un
+                momento de estrés.
               </P>
               <P>
-                Primero, elige guardianes que tengan disponibilidad distinta. Por ejemplo, una
-                hija que trabaja cerca durante el día, un hijo que puede responder por teléfono y
-                una vecina o cuidador que vive a pocos minutos. La diversidad de horarios y
-                ubicaciones es más valiosa que sumar contactos que siempre están ocupados al mismo
-                tiempo.
+                Primero, elige guardianes que tengan disponibilidad distinta. Por ejemplo, una hija
+                que trabaja cerca durante el día, un hijo que puede responder por teléfono y una
+                vecina o cuidador que vive a pocos minutos. La diversidad de horarios y ubicaciones
+                es más valiosa que sumar contactos que siempre están ocupados al mismo tiempo.
               </P>
               <P>
-                Luego, acuerden qué hacer ante cada tipo de aviso. Si llega una alerta con
-                ubicación GPS y tu mamá responde una llamada diciendo que está bien, quizá basta
-                con verificar. Si no contesta, está desorientada o el punto de ubicación muestra
-                que está en la calle, alguien debe tener claridad sobre quién irá, quién llamará
-                a un vecino y cuándo se debe contactar a los servicios de emergencia.
+                Luego, acuerden qué hacer ante cada tipo de aviso. Si llega una alerta con ubicación
+                GPS y tu mamá responde una llamada diciendo que está bien, quizá basta con
+                verificar. Si no contesta, está desorientada o el punto de ubicación muestra que
+                está en la calle, alguien debe tener claridad sobre quién irá, quién llamará a un
+                vecino y cuándo se debe contactar a los servicios de emergencia.
               </P>
               <P>
                 También es recomendable hacer una prueba inicial. Activen el SOS en un momento
-                tranquilo, revisen qué mensajes recibe cada guardián, validen que la ubicación
-                sea comprensible y confirmen que las llamadas de escalamiento entren
-                correctamente. Una prueba de cinco minutos puede revelar un número mal
-                ingresado, permisos de GPS desactivados o una persona que no sabía que sería
-                contacto de emergencia.
+                tranquilo, revisen qué mensajes recibe cada guardián, validen que la ubicación sea
+                comprensible y confirmen que las llamadas de escalamiento entren correctamente. Una
+                prueba de cinco minutos puede revelar un número mal ingresado, permisos de GPS
+                desactivados o una persona que no sabía que sería contacto de emergencia.
               </P>
 
               <SectionTitle>Señales para elegir un servicio confiable</SectionTitle>
@@ -319,8 +328,8 @@ function BlogArticlePage() {
               <P>
                 La transparencia comercial también importa. Busca cobertura nacional, activación
                 clara, precio visible, medios de pago conocidos y condiciones de cancelación sin
-                letra chica. En una herramienta de cuidado familiar, no debieras quedar atrapado
-                en un contrato largo solo porque cambió la necesidad de tu padre o madre.
+                letra chica. En una herramienta de cuidado familiar, no debieras quedar atrapado en
+                un contrato largo solo porque cambió la necesidad de tu padre o madre.
               </P>
               <P>
                 Senior Safe convierte el celular en una red de protección con botón SOS, detección
@@ -354,7 +363,8 @@ function BlogArticlePage() {
                   Activa una alarma SOS que sí responde
                 </h3>
                 <p className="mt-3 text-lg leading-relaxed tracking-wide text-muted-foreground">
-                  Plan Único desde ${formatPlanPrice(PLAN.monthly)}/mes, sin permanencia. {CASCADE_MARKETING_SUMMARY}
+                  Plan Único desde ${formatPlanPrice(PLAN.monthly)}/mes, sin permanencia.{" "}
+                  {CASCADE_MARKETING_SUMMARY}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
@@ -374,6 +384,7 @@ function BlogArticlePage() {
               </div>
             </div>
           </div>
+          <BlogArticleEnd slug={SLUG} />
         </article>
       </main>
       <SiteFooter />

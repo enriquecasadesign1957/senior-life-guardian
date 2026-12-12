@@ -2,10 +2,22 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { BlogArticleEnd } from "@/components/blog-article-end";
 import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
-import { blogPostUrl, formatBlogDate } from "@/lib/blog";
+import { formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
-import { breadcrumbJsonLd, buildPublicPageMeta, jsonLdHeadScript } from "@/lib/seo";
+import {
+  SEO_OG_IMAGE,
+  SEO_OG_IMAGE_HEIGHT,
+  SEO_OG_IMAGE_WIDTH,
+  blogArticleJsonLd,
+  breadcrumbJsonLd,
+  buildPublicPageMeta,
+  jsonLdHeadScript,
+} from "@/lib/seo";
+
+const ARCHIVED_COVER_WIDTH = 1536;
+const ARCHIVED_COVER_HEIGHT = 1024;
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -30,8 +42,26 @@ export const Route = createFileRoute("/blog/$slug")({
       pathname,
       ogType: "article",
     });
+    const cover = article.image ? `${PRODUCTION_SITE_URL}${article.image}` : "";
+    const meta = cover
+      ? [
+          ...page.meta.filter(
+            (item) =>
+              !("property" in item && item.property?.startsWith("og:image")) &&
+              !("name" in item && item.name === "twitter:image"),
+          ),
+          { property: "og:image", content: cover },
+          { property: "og:image:width", content: String(ARCHIVED_COVER_WIDTH) },
+          { property: "og:image:height", content: String(ARCHIVED_COVER_HEIGHT) },
+          { property: "og:image:alt", content: article.title },
+          { name: "twitter:image", content: cover },
+        ]
+      : page.meta;
     return {
       ...page,
+      meta: article.publishedAt
+        ? [...meta, { property: "article:published_time", content: article.publishedAt }]
+        : meta,
       scripts: [
         jsonLdHeadScript(
           breadcrumbJsonLd([
@@ -49,17 +79,16 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function articleJsonLd(article: ArchivedBlogArticle) {
-  const image = article.image ? `${PRODUCTION_SITE_URL}${article.image}` : "";
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: article.title,
+  const cover = article.image ? `${PRODUCTION_SITE_URL}${article.image}` : SEO_OG_IMAGE;
+  return blogArticleJsonLd({
+    title: article.title,
     description: article.description,
-    ...(image ? { image } : {}),
-    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
-    inLanguage: "es-CL",
-    mainEntityOfPage: blogPostUrl(article.slug),
-  };
+    pathname: `/blog/${article.slug}`,
+    publishedAt: article.publishedAt,
+    imageUrl: cover,
+    imageWidth: article.image ? ARCHIVED_COVER_WIDTH : Number(SEO_OG_IMAGE_WIDTH),
+    imageHeight: article.image ? ARCHIVED_COVER_HEIGHT : Number(SEO_OG_IMAGE_HEIGHT),
+  });
 }
 
 function SoroArticleNotFound() {
@@ -116,7 +145,11 @@ function SoroArticlePage() {
             <div className="mx-auto max-w-3xl px-6">
               <img
                 src={article.image}
-                alt=""
+                alt={article.title}
+                width={ARCHIVED_COVER_WIDTH}
+                height={ARCHIVED_COVER_HEIGHT}
+                fetchPriority="high"
+                decoding="async"
                 className="mt-8 w-full rounded-3xl border border-border object-cover"
               />
             </div>
@@ -125,6 +158,7 @@ function SoroArticlePage() {
             className="mx-auto max-w-3xl px-6 py-12 md:py-16 [&_a]:underline [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6"
             dangerouslySetInnerHTML={{ __html: article.contentHtml }}
           />
+          <BlogArticleEnd slug={article.slug} />
         </article>
       </main>
       <SiteFooter />
