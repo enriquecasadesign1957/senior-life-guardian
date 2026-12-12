@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CHILE_CANONICAL_ORIGIN, redirectLegacyBlogPost } from "./blog-post-redirect.ts";
+import {
+  CHILE_CANONICAL_ORIGIN,
+  legacyBlogSlugExists,
+  redirectLegacyBlogPost,
+} from "./blog-post-redirect.ts";
 
 const published = new Set([
   "teleasistencia-adultos-mayores-chile",
@@ -71,6 +75,27 @@ test("no redirige POST ni otras rutas", () => {
     ),
     null,
   );
+});
+
+test("en el build internacional un artículo archivado no se redirige", () => {
+  const archived = "teleasistencia-adultos-mayores-chile";
+  const editorial = "alarma-sos-para-adultos-mayores-que-si-responde";
+  const options = {
+    isArchived: (slug: string) => slug === archived,
+    isEditorial: (slug: string) => slug === editorial,
+  };
+  assert.equal(legacyBlogSlugExists(archived, { ...options, international: false }), true);
+  assert.equal(legacyBlogSlugExists(archived, { ...options, international: true }), false);
+  assert.equal(legacyBlogSlugExists(editorial, { ...options, international: true }), true);
+
+  const response = redirectLegacyBlogPost(
+    new Request(`https://alarmaseniorsafe.com/blog?post=${archived}`),
+    {
+      origin: "https://alarmaseniorsafe.com",
+      slugExists: (slug) => legacyBlogSlugExists(slug, { ...options, international: true }),
+    },
+  );
+  assert.equal(response, null);
 });
 
 test("rechaza un slug que no puede ir en la ruta", () => {
