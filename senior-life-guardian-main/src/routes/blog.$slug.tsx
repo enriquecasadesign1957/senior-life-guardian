@@ -6,6 +6,7 @@ import { BlogArticleEnd } from "@/components/blog-article-end";
 import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
 import { articlePublishedTime, formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
+import { isInternational } from "@/lib/market";
 import {
   SEO_OG_IMAGE,
   SEO_OG_IMAGE_HEIGHT,
@@ -20,6 +21,14 @@ const ARCHIVED_COVER_WIDTH = 1536;
 const ARCHIVED_COVER_HEIGHT = 1024;
 
 export const Route = createFileRoute("/blog/$slug")({
+  beforeLoad: ({ params, matches }) => {
+    // Root head reads the match list from before notFound() updates the store.
+    if (isInternational || !getArchivedBlogArticle(params.slug)) {
+      const leaf = matches[matches.length - 1];
+      if (leaf) leaf.status = "notFound";
+      throw notFound();
+    }
+  },
   loader: ({ params }) => {
     const article = getArchivedBlogArticle(params.slug);
     if (!article) throw notFound();

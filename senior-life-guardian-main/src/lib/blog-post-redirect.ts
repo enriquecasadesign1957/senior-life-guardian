@@ -8,6 +8,23 @@ export const CHILE_CANONICAL_ORIGIN = "https://alarmaseniorsafe.cl";
  * Solo GET y HEAD, y solo si el slug está publicado en el sitio.
  * La dirección es absoluta, así www y http llegan en un solo salto.
  */
+/**
+ * Un slug archivado existe en Chile. En el build internacional esas páginas
+ * responden 404, así que el 301 solo puede apuntar a un artículo editorial.
+ */
+export function legacyBlogSlugExists(
+  slug: string,
+  options: {
+    international: boolean;
+    isArchived: (slug: string) => boolean;
+    isEditorial: (slug: string) => boolean;
+  },
+): boolean {
+  if (options.isEditorial(slug)) return true;
+  if (options.international) return false;
+  return options.isArchived(slug);
+}
+
 export function redirectLegacyBlogPost(
   request: Request,
   options: {

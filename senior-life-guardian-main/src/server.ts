@@ -1,11 +1,11 @@
 import "./lib/error-capture";
 import { getArchivedBlogArticle } from "./lib/archived-blog";
 import { getBlogPost } from "./lib/blog";
-import { redirectLegacyBlogPost } from "./lib/blog-post-redirect";
+import { legacyBlogSlugExists, redirectLegacyBlogPost } from "./lib/blog-post-redirect";
 import { bindWorkerExecutionContext, type WorkerExecutionContext } from "./lib/cloudflare-context";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { SITE_ORIGIN } from "./lib/market";
+import { isInternational, SITE_ORIGIN } from "./lib/market";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -75,7 +75,12 @@ export default {
     bindWorkerExecutionContext(ctx as WorkerExecutionContext);
     const legacyPost = redirectLegacyBlogPost(request, {
       origin: SITE_ORIGIN,
-      slugExists: (slug) => Boolean(getArchivedBlogArticle(slug) || getBlogPost(slug)),
+      slugExists: (slug) =>
+        legacyBlogSlugExists(slug, {
+          international: isInternational,
+          isArchived: (value) => Boolean(getArchivedBlogArticle(value)),
+          isEditorial: (value) => Boolean(getBlogPost(value)),
+        }),
     });
     if (legacyPost) return legacyPost;
     try {
