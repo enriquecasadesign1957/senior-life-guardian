@@ -1,5 +1,9 @@
 import { PLAN, formatPlanPrice } from "@/lib/plans";
-import { PRODUCTION_SITE_URL, SENIOR_SAFE_PLAY_STORE_URL, SENIOR_SAFE_ANDROID_PACKAGE_ID } from "@/lib/app-url";
+import {
+  PRODUCTION_SITE_URL,
+  SENIOR_SAFE_PLAY_STORE_URL,
+  SENIOR_SAFE_ANDROID_PACKAGE_ID,
+} from "@/lib/app-url";
 import { isInternational, SUPPORT_EMAIL } from "@/lib/market";
 
 export const SEO_SITE_NAME = "Senior Safe";
@@ -157,7 +161,7 @@ export function organizationJsonLd(): JsonLd {
       "@type": "Country",
       name: SEO_AREA_NAME,
     },
-    sameAs: [PRODUCTION_SITE_URL, SENIOR_SAFE_PLAY_STORE_URL],
+    sameAs: [SENIOR_SAFE_PLAY_STORE_URL],
   };
 }
 
@@ -416,10 +420,9 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
       {
         "@type": "TechArticle",
         "@id": GEO_IDS.techArticle,
-        headline:
-          isInternational
-            ? "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Latinoamérica"
-            : "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Chile",
+        headline: isInternational
+          ? "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Latinoamérica"
+          : "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Chile",
         alternativeHeadline: isInternational
           ? `Teleasistencia familiar móvil en Latinoamérica desde ${monthlyLabel}`
           : `Teleasistencia familiar móvil en Chile desde ${monthlyLabel}`,
@@ -443,18 +446,8 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
           },
         },
         mainEntityOfPage: ref(GEO_IDS.webpage),
-        about: [
-          ref(GEO_IDS.product),
-          ref(GEO_IDS.chile),
-          ref(GEO_IDS.offer),
-          ref(GEO_IDS.cascade),
-        ],
-        mentions: [
-          ref(GEO_IDS.whatsapp),
-          ref(GEO_IDS.sms),
-          ref(GEO_IDS.twilio),
-          ref(GEO_IDS.gps),
-        ],
+        about: [ref(GEO_IDS.product), ref(GEO_IDS.chile), ref(GEO_IDS.offer), ref(GEO_IDS.cascade)],
+        mentions: [ref(GEO_IDS.whatsapp), ref(GEO_IDS.sms), ref(GEO_IDS.twilio), ref(GEO_IDS.gps)],
         articleSection: "Teleasistencia familiar",
         keywords: [
           "Senior Safe",
@@ -520,8 +513,8 @@ export function blogArticleJsonLd(input: {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
-  authorName: string;
 }): JsonLd {
+  const pageUrl = canonicalUrl(input.pathname);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -539,8 +532,7 @@ export function blogArticleJsonLd(input: {
     dateModified: input.updatedAt ?? input.publishedAt,
     author: {
       "@type": "Organization",
-      name: input.authorName,
-      url: PRODUCTION_SITE_URL,
+      name: SEO_BRAND,
     },
     publisher: {
       "@type": "Organization",
@@ -550,14 +542,15 @@ export function blogArticleJsonLd(input: {
         url: `${PRODUCTION_SITE_URL}/senior-safe-512.webp`,
       },
     },
-    mainEntityOfPage: canonicalUrl(input.pathname),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
     inLanguage: SEO_LANGUAGE,
   };
 }
 
-export function breadcrumbJsonLd(
-  crumbs: { name: string; path: string }[],
-): JsonLd {
+export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
