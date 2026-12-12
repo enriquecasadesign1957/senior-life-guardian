@@ -24,7 +24,8 @@ export function redirectLegacyBlogPost(
     return null;
   }
 
-  if (url.pathname !== "/blog") return null;
+  const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (pathname !== "/blog") return null;
 
   const raw = url.searchParams.get("post");
   if (raw == null) return null;

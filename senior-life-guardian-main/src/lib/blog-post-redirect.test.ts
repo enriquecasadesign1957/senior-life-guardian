@@ -36,9 +36,21 @@ test("HEAD también redirige y descarta otros parámetros", () => {
   );
 });
 
+test("la barra final de /blog/ también llega al artículo", () => {
+  const response = redirect(
+    "https://www.alarmaseniorsafe.cl/blog/?post=teleasistencia-adultos-mayores-chile",
+  );
+  assert.equal(response?.status, 301);
+  assert.equal(
+    response?.headers.get("location"),
+    `${CHILE_CANONICAL_ORIGIN}/blog/teleasistencia-adultos-mayores-chile`,
+  );
+});
+
 test("no redirige un slug inexistente ni el índice sin parámetros", () => {
   assert.equal(redirect("https://alarmaseniorsafe.cl/blog?post=inexistente"), null);
   assert.equal(redirect("https://alarmaseniorsafe.cl/blog"), null);
+  assert.equal(redirect("https://alarmaseniorsafe.cl/blog/"), null);
   assert.equal(redirect("https://alarmaseniorsafe.cl/blog?tema=gps"), null);
 });
 
