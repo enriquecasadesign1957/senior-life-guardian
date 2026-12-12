@@ -191,8 +191,8 @@ function BlogArticlePage() {
                 a contratos de arriendo rígidos por un botón de pánico físico tipo collar o pulsera,
                 cobrando mensualidades que oscilan entre los{" "}
                 <strong className="font-semibold text-foreground">$30.000 y $80.000</strong> pesos.
-                Sin embargo, el verdadero problema ocurre cuando ese botón se queda sobre el
-                velador, sin batería, o cuando la central de llamadas no responde a tiempo.
+                Sin embargo, el verdadero problema ocurre cuando ese botón se queda sobre el velador,
+                sin batería, o cuando la central de llamadas no responde a tiempo.
               </p>
 
               <p>
@@ -216,12 +216,12 @@ function BlogArticlePage() {
                 </h2>
                 <p className="mb-4 text-muted-foreground">
                   Cuando el objetivo es salvar vidas, un servidor convencional que “a veces se cae”
-                  no es una opción. Un corte de hosting, una cola saturada o un centro de datos
-                  fuera de servicio en el minuto de la emergencia equivale a silencio. Por eso la
+                  no es una opción. Un corte de hosting, una cola saturada o un centro de datos fuera
+                  de servicio en el minuto de la emergencia equivale a silencio. Por eso la
                   teleasistencia de Senior Safe no corre sobre máquinas aisladas: las alertas se
                   procesan en{" "}
-                  <strong className="font-semibold text-foreground">milisegundos</strong> en el
-                  borde de la red, con{" "}
+                  <strong className="font-semibold text-foreground">milisegundos</strong> en el borde
+                  de la red, con{" "}
                   <strong className="font-semibold text-foreground">edge computing</strong> sobre{" "}
                   <strong className="font-semibold text-foreground">Cloudflare Workers</strong>, de
                   modo que la lógica de despacho se ejecuta cerca del usuario y no depende de un
@@ -241,12 +241,10 @@ function BlogArticlePage() {
                   De la alerta a una llamada interactiva que exige confirmación
                 </h3>
                 <p className="mb-4 text-muted-foreground">
-                  El mecanismo de cascada transforma una emergencia en un protocolo cerrado, no en
-                  un aviso que puede quedar sin leer. Tras SMS y WhatsApp, el sistema escala a{" "}
-                  <strong className="font-semibold text-foreground">
-                    llamada telefónica interactiva
-                  </strong>
-                  : el familiar debe{" "}
+                  El mecanismo de cascada transforma una emergencia en un protocolo cerrado, no en un
+                  aviso que puede quedar sin leer. Tras SMS y WhatsApp, el sistema escala a{" "}
+                  <strong className="font-semibold text-foreground">llamada telefónica interactiva</strong>:
+                  el familiar debe{" "}
                   <strong className="font-semibold text-foreground">presionar 1</strong> para
                   confirmar que recibió el aviso y tomó el caso. Si no hay respuesta, si la llamada
                   cae al buzón o si nadie marca la tecla, el motor{" "}
@@ -262,8 +260,8 @@ function BlogArticlePage() {
                   <WakeUpLink>cascada de guardia automatizada</WakeUpLink> que contacta a los
                   familiares secuencialmente sin errores humanos. WhatsApp y SMS entregan contexto y
                   coordenadas GPS listas para abrir en Waze o Google Maps; la llamada telefónica
-                  exige un acuse de recibo inequívoco. Infraestructura de grado crítico, pensada
-                  para el segundo en que no hay segunda oportunidad.
+                  exige un acuse de recibo inequívoco. Infraestructura de grado crítico, pensada para
+                  el segundo en que no hay segunda oportunidad.
                 </p>
               </aside>
 
@@ -283,11 +281,7 @@ function BlogArticlePage() {
                 }}
               >
                 <div className="flex items-start gap-3">
-                  <Smartphone
-                    className="mt-1 h-6 w-6 shrink-0"
-                    style={{ color: PETROL }}
-                    aria-hidden
-                  />
+                  <Smartphone className="mt-1 h-6 w-6 shrink-0" style={{ color: PETROL }} aria-hidden />
                   <div>
                     <h2 className="text-xl font-bold tracking-wide text-foreground md:text-2xl">
                       Empieza hoy la red de cuidado

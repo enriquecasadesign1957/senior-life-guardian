@@ -114,7 +114,9 @@ function SectionTitle({ children }: { children: ReactNode }) {
 
 function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-5 text-lg leading-relaxed tracking-wide text-muted-foreground">{children}</p>
+    <p className="mt-5 text-lg leading-relaxed tracking-wide text-muted-foreground">
+      {children}
+    </p>
   );
 }
 
@@ -219,9 +221,7 @@ function BlogArticlePage() {
                 invasiva.
               </P>
 
-              <SectionTitle>
-                3. Explicar el sistema como una &ldquo;Red de Guardianes&rdquo;
-              </SectionTitle>
+              <SectionTitle>3. Explicar el sistema como una &ldquo;Red de Guardianes&rdquo;</SectionTitle>
               <P>
                 Cuando les muestres cómo funciona la tecnología de Senior Safe, no hables de una
                 &ldquo;alarma de ancianos&rdquo;. Preséntaselo como una{" "}

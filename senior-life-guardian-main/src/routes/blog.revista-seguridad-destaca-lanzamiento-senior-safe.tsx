@@ -50,7 +50,9 @@ function techArticleJsonLd() {
   };
 }
 
-export const Route = createFileRoute("/blog/revista-seguridad-destaca-lanzamiento-senior-safe")({
+export const Route = createFileRoute(
+  "/blog/revista-seguridad-destaca-lanzamiento-senior-safe",
+)({
   head: () => {
     const page = buildPublicPageMeta({
       title: `${HEADLINE} — Blog Senior Safe`,
@@ -122,7 +124,9 @@ function SectionTitle({ children }: { children: ReactNode }) {
 
 function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-5 text-lg leading-relaxed tracking-wide text-muted-foreground">{children}</p>
+    <p className="mt-5 text-lg leading-relaxed tracking-wide text-muted-foreground">
+      {children}
+    </p>
   );
 }
 
@@ -222,8 +226,8 @@ function BlogArticlePage() {
               <SectionTitle>Algoritmo en cascada y alertas inteligentes</SectionTitle>
               <P>
                 La publicación detalla el funcionamiento del algoritmo de comunicación en cascada.
-                Ante emergencias (salud, caídas, delincuencia), el sistema activa alertas masivas
-                vía WhatsApp con IA, SMS y llamadas automatizadas en segundos.
+                Ante emergencias (salud, caídas, delincuencia), el sistema activa alertas masivas vía
+                WhatsApp con IA, SMS y llamadas automatizadas en segundos.
               </P>
 
               <blockquote
