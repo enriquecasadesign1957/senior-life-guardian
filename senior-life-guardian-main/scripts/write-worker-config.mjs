@@ -19,6 +19,8 @@ config.main = "server.js";
 config.assets = {
   binding: "ASSETS",
   directory: "../client",
+  // Sin esto, Cloudflare sirve sitemap.xml y robots.txt antes del worker.
+  run_worker_first: true,
 };
 
 fs.writeFileSync(path.join(serverDir, "wrangler.json"), `${JSON.stringify(config, null, 2)}\n`);

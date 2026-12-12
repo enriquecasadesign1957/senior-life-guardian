@@ -2,7 +2,7 @@ import "./lib/error-capture";
 import { getArchivedBlogArticle } from "./lib/archived-blog";
 import { getBlogPost } from "./lib/blog";
 import { legacyBlogSlugExists, redirectLegacyBlogPost } from "./lib/blog-post-redirect";
-import { hostCanonicalRedirect } from "./lib/host-redirect";
+import { hostCanonicalRedirect, staticAssetIfAny } from "./lib/host-redirect";
 import { bindWorkerExecutionContext, type WorkerExecutionContext } from "./lib/cloudflare-context";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -87,6 +87,8 @@ export default {
     const hostRedirect = hostCanonicalRedirect(request);
     if (hostRedirect) return hostRedirect;
     try {
+      const asset = await staticAssetIfAny(request, env);
+      if (asset) return asset;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

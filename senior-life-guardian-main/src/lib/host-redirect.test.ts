@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { hostCanonicalRedirect } from "./host-redirect.ts";
+import { hostCanonicalRedirect, staticAssetIfAny } from "./host-redirect.ts";
 
 function redirect(url: string, method = "GET") {
   return hostCanonicalRedirect(new Request(url, { method }));
@@ -42,6 +42,38 @@ test("el .com solo saca www y lo deja en https", () => {
 
   assert.equal(redirect("https://alarmaseniorsafe.com/"), null);
   assert.equal(redirect("http://alarmaseniorsafe.com/planes"), null);
+});
+
+test("un archivo estático en www redirige y en el apex se sirve", async () => {
+  let fetched = 0;
+  const assets = {
+    fetch: async () => {
+      fetched += 1;
+      return new Response("sitemap", { status: 200 });
+    },
+  };
+  const www = hostCanonicalRedirect(new Request("https://www.alarmaseniorsafe.cl/sitemap.xml"));
+  assert.equal(www?.status, 301);
+  assert.equal(www?.headers.get("location"), "https://alarmaseniorsafe.cl/sitemap.xml");
+  assert.equal(fetched, 0);
+
+  const file = await staticAssetIfAny(new Request("https://alarmaseniorsafe.cl/sitemap.xml"), {
+    ASSETS: assets,
+  });
+  assert.equal(file?.status, 200);
+  assert.equal(await file?.text(), "sitemap");
+  assert.equal(fetched, 1);
+
+  const page = await staticAssetIfAny(new Request("https://alarmaseniorsafe.cl/planes"), {
+    ASSETS: assets,
+  });
+  assert.equal(page, null);
+  assert.equal(fetched, 1);
+
+  const missing = await staticAssetIfAny(new Request("https://alarmaseniorsafe.cl/no-esta.txt"), {
+    ASSETS: { fetch: async () => new Response(null, { status: 404 }) },
+  });
+  assert.equal(missing, null);
 });
 
 test("no redirige POST ni las rutas de pago y de API", () => {

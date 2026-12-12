@@ -32,16 +32,40 @@ const config = {
       ? { TWILIO_WHATSAPP_COMMERCIAL_FROM: process.env.TWILIO_WHATSAPP_COMMERCIAL_FROM.trim() }
       : {}),
   },
-  main: "index.mjs",
+  main: "canonical-host.mjs",
   assets: {
     binding: "ASSETS",
     directory: "../client",
+    run_worker_first: true,
   },
   no_bundle: true,
   rules: [{ type: "ESModule", globs: ["**/*.mjs", "**/*.js"] }],
 };
 
 fs.writeFileSync(wranglerPath, `${JSON.stringify(config, null, 2)}\n`);
+
+const serverDir = path.dirname(wranglerPath);
+fs.copyFileSync(
+  path.join(root, "src/lib/host-redirect.mjs"),
+  path.join(serverDir, "host-redirect.mjs"),
+);
+fs.writeFileSync(
+  path.join(serverDir, "canonical-host.mjs"),
+  `import worker from "./index.mjs";
+import { hostCanonicalRedirect } from "./host-redirect.mjs";
+
+export default {
+  fetch(request, env, ctx) {
+    const redirect = hostCanonicalRedirect(request);
+    if (redirect) return redirect;
+    return worker.fetch(request, env, ctx);
+  },
+  scheduled(controller, env, ctx) {
+    return worker.scheduled?.(controller, env, ctx);
+  },
+};
+`,
+);
 
 fs.rmSync(path.join(root, ".wrangler"), { recursive: true, force: true });
 
