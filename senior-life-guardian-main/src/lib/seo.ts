@@ -4,6 +4,7 @@ import {
   SENIOR_SAFE_PLAY_STORE_URL,
   SENIOR_SAFE_ANDROID_PACKAGE_ID,
 } from "@/lib/app-url";
+import { hreflangLinksFor } from "@/lib/hreflang";
 import { isInternational, SUPPORT_EMAIL } from "@/lib/market";
 
 export const SEO_SITE_NAME = "Senior Safe";
@@ -42,16 +43,8 @@ export function canonicalLink(pathname: string): {
   return { rel: "canonical", href: canonicalUrl(pathname) };
 }
 
-export function hreflangLink(pathname: string): {
-  rel: "alternate";
-  hrefLang: string;
-  href: string;
-} {
-  return {
-    rel: "alternate",
-    hrefLang: SEO_LANGUAGE.toLowerCase(),
-    href: canonicalUrl(pathname),
-  };
+export function hreflangLinks(pathname: string) {
+  return hreflangLinksFor(pathname, isInternational);
 }
 
 type JsonLd = Record<string, unknown>;
@@ -610,7 +603,7 @@ export function buildPublicPageMeta(input: SeoPageMetaInput) {
       { name: "twitter:description", content: ogDescription },
       { name: "twitter:image", content: SEO_OG_IMAGE },
     ],
-    links: [canonicalLink(pathname), hreflangLink(pathname)],
+    links: [canonicalLink(pathname), ...hreflangLinks(pathname)],
   };
 }
 

@@ -18,13 +18,14 @@ import {
   SEO_DEFAULT_DESCRIPTION,
   SEO_DEFAULT_TITLE,
   SEO_LANGUAGE,
+  SEO_LOCALE,
   SEO_OG_IMAGE,
   SEO_OG_IMAGE_HEIGHT,
   SEO_OG_IMAGE_WIDTH,
   SEO_SITE_NAME,
   canonicalLink,
   globalJsonLdScripts,
-  hreflangLink,
+  hreflangLinks,
 } from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -136,6 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: ({ matches }) => {
     const leaf = matches[matches.length - 1];
     const pathname = leaf?.pathname ?? "/";
+    const notFound = matches.some((match) => match.status === "notFound" || match.globalNotFound);
 
     return {
       meta: [
@@ -144,16 +146,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: SEO_DEFAULT_TITLE },
         { name: "description", content: SEO_DEFAULT_DESCRIPTION },
         { name: "author", content: SEO_BRAND },
-        // Discover: permite previsualizaciones de imágenes grandes (≥1200px)
-        { name: "robots", content: "index, follow, max-image-preview:large" },
+        {
+          name: "robots",
+          content: notFound ? "noindex, nofollow" : "index, follow, max-image-preview:large",
+        },
         { name: "geo.region", content: "CL" },
         { name: "language", content: SEO_LANGUAGE },
         { property: "og:site_name", content: SEO_SITE_NAME },
-        { property: "og:locale", content: "es_CL" },
+        { property: "og:locale", content: SEO_LOCALE },
         { property: "og:title", content: SEO_DEFAULT_TITLE },
         { property: "og:description", content: SEO_DEFAULT_DESCRIPTION },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: canonicalLink(pathname).href },
+        ...(notFound ? [] : [{ property: "og:url", content: canonicalLink(pathname).href }]),
         { property: "og:image", content: SEO_OG_IMAGE },
         { property: "og:image:width", content: SEO_OG_IMAGE_WIDTH },
         { property: "og:image:height", content: SEO_OG_IMAGE_HEIGHT },
@@ -175,10 +179,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "manifest", href: "/manifest.json?v=2026-06-22" },
         { rel: "apple-touch-icon", href: "/senior-safe-512.webp" },
         { rel: "icon", type: "image/webp", href: "/senior-safe-512.webp" },
-        canonicalLink(pathname),
-        hreflangLink(pathname),
+        ...(notFound ? [] : [canonicalLink(pathname), ...hreflangLinks(pathname)]),
       ],
-      scripts: globalJsonLdScripts(pathname),
+      scripts: notFound ? [] : globalJsonLdScripts(pathname),
     };
   },
   shellComponent: RootShell,
@@ -189,7 +192,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL">
+    <html lang={SEO_LANGUAGE}>
       <head>
         <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`} />
         <script

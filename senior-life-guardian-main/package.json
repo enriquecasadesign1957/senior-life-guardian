@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/sync-dev-vars.mjs && cross-env NODE_OPTIONS=--use-system-ca vite dev",
-    "build": "cross-env VITE_DEMO_MODE=false vite build",
+    "build": "cross-env VITE_DEMO_MODE=false vite build && node scripts/write-international-sitemap.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "cf:build": "cross-env VITE_DEMO_MODE=false vite build",
+    "cf:build": "cross-env VITE_DEMO_MODE=false vite build && node scripts/write-international-sitemap.mjs",
     "cf:build:demo": "cross-env VITE_DEMO_MODE=true vite build",
     "cf:clean-wrangler-cache": "node scripts/clean-wrangler-cache.mjs",
     "cf:wrangler": "cross-env NODE_OPTIONS=--use-system-ca wrangler",
