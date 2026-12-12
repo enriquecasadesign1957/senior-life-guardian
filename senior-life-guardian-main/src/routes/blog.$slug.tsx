@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
 import { blogPostUrl, formatBlogDate } from "@/lib/blog";
-import { loadSoroBlogArticle, type SoroBlogArticle } from "@/lib/soro-blog.functions";
+import { PRODUCTION_SITE_URL } from "@/lib/app-url";
 import { breadcrumbJsonLd, buildPublicPageMeta, jsonLdHeadScript } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: async ({ params }) => {
-    const article = await loadSoroBlogArticle({ data: params.slug });
+  loader: ({ params }) => {
+    const article = getArchivedBlogArticle(params.slug);
     if (!article) throw notFound();
     return { article };
   },
@@ -47,13 +48,14 @@ export const Route = createFileRoute("/blog/$slug")({
   component: SoroArticlePage,
 });
 
-function articleJsonLd(article: SoroBlogArticle) {
+function articleJsonLd(article: ArchivedBlogArticle) {
+  const image = article.image ? `${PRODUCTION_SITE_URL}${article.image}` : "";
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
     description: article.description,
-    ...(article.image ? { image: article.image } : {}),
+    ...(image ? { image } : {}),
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
     inLanguage: "es-CL",
     mainEntityOfPage: blogPostUrl(article.slug),
