@@ -7,7 +7,11 @@ test("el head de teleasistencia usa el título pedido y no cambia el H1", () => 
   const head = archivedArticleHead("teleasistencia-adultos-mayores-chile");
   const article = articles.find((item) => item.slug === "teleasistencia-adultos-mayores-chile");
   assert.equal(head?.title, "Teleasistencia para adultos mayores en Chile: precios y guía");
-  assert.match(head?.description ?? "", /plan mensual o anual/);
+  assert.equal(
+    head?.description,
+    "Guía de teleasistencia para adultos mayores en Chile: alertas a la familia, ubicación GPS y precios del plan mensual o anual.",
+  );
+  assert.match(head?.description ?? "", /GPS y precios del plan mensual o anual/);
   assert.equal(article?.title, "Teleasistencia para adultos mayores en Chile");
 });
 

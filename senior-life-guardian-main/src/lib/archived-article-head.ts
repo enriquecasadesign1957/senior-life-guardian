@@ -3,7 +3,7 @@ const HEADS: Record<string, { title: string; description: string }> = {
   "teleasistencia-adultos-mayores-chile": {
     title: "Teleasistencia para adultos mayores en Chile: precios y guía",
     description:
-      "Guía de teleasistencia para adultos mayores en Chile: alertas a la familia, GPS y qué revisar en un plan mensual o anual.",
+      "Guía de teleasistencia para adultos mayores en Chile: alertas a la familia, ubicación GPS y precios del plan mensual o anual.",
   },
   "localizador-gps-adulto-mayor": {
     title: "Localizador GPS para adultos mayores en Chile",
