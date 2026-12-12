@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { isInternational } from "@/lib/market";
 import { buildPublicPageMeta } from "@/lib/seo";
 import { PLAN_KEY } from "@/lib/plans";
 import {
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/las-condes")({
       ogTitle: "Convenio Tarjeta Vecino · Las Condes",
       ogDescription:
         "Plan Único desde $5.520 al mes con Tarjeta Vecino Adulto Mayor. Aplicación en el celular, no es un aparato ni una central de monitoreo.",
+      ...(isInternational ? { robots: "noindex, nofollow" } : {}),
     }),
   component: LasCondesPage,
 });

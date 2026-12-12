@@ -47,7 +47,7 @@ fs.rmSync(path.join(root, ".wrangler"), { recursive: true, force: true });
 
 const deploy = spawnSync(
   "npx",
-  ["wrangler", "deploy", "--cwd", "dist/server", "--no-bundle"],
+  ["wrangler", "deploy", "--cwd", "dist/server", "--no-bundle", "--keep-vars"],
   {
     cwd: root,
     stdio: "inherit",
