@@ -1,8 +1,11 @@
 import "./lib/error-capture";
+import { getArchivedBlogArticle } from "./lib/archived-blog";
+import { getBlogPost } from "./lib/blog";
+import { redirectLegacyBlogPost } from "./lib/blog-post-redirect";
 import { bindWorkerExecutionContext, type WorkerExecutionContext } from "./lib/cloudflare-context";
-
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SITE_ORIGIN } from "./lib/market";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -70,6 +73,11 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     bindWorkerExecutionContext(ctx as WorkerExecutionContext);
+    const legacyPost = redirectLegacyBlogPost(request, {
+      origin: SITE_ORIGIN,
+      slugExists: (slug) => Boolean(getArchivedBlogArticle(slug) || getBlogPost(slug)),
+    });
+    if (legacyPost) return legacyPost;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
