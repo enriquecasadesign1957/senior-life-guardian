@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { BlogArticleEnd } from "@/components/blog-article-end";
 import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
-import { formatBlogDate } from "@/lib/blog";
+import { articlePublishedTime, formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
 import {
   SEO_OG_IMAGE,
@@ -60,7 +60,13 @@ export const Route = createFileRoute("/blog/$slug")({
     return {
       ...page,
       meta: article.publishedAt
-        ? [...meta, { property: "article:published_time", content: article.publishedAt }]
+        ? [
+            ...meta,
+            {
+              property: "article:published_time",
+              content: articlePublishedTime(article.publishedAt),
+            },
+          ]
         : meta,
       scripts: [
         jsonLdHeadScript(

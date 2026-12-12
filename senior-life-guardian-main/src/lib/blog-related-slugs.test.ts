@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import articles from "../content/archived-blog-articles.json" with { type: "json" };
-import { RELATED_BLOG_SLUGS } from "./blog-related-slugs.ts";
+import { relatedBlogSlugs } from "./blog-related-slugs.ts";
 
 const EDITORIAL = [
   "alarma-sos-para-adultos-mayores-que-si-responde",
@@ -10,17 +10,28 @@ const EDITORIAL = [
   "como-la-ia-salva-vidas-emergencias-domesticas",
 ];
 
-test("cada artículo publicado tiene tres relacionados que también existen", () => {
-  const published = new Set([...articles.map((article) => article.slug), ...EDITORIAL]);
-  assert.equal(published.size, 27);
-  assert.equal(Object.keys(RELATED_BLOG_SLUGS).length, 27);
+const PREFERRED = [
+  "teleasistencia-adultos-mayores-chile",
+  "deteccion-de-caidas-con-celular-para-mayores",
+  "que-hacer-si-mama-cae-y-como-pedir-ayuda",
+];
+
+test("cada artículo usa los tres relacionados indicados, sin enlazarse a sí mismo", () => {
+  const published = [...articles.map((article) => article.slug), ...EDITORIAL];
+  assert.equal(new Set(published).size, 27);
   for (const slug of published) {
-    const related = RELATED_BLOG_SLUGS[slug];
-    assert.ok(related, slug);
+    const related = relatedBlogSlugs(slug);
     assert.equal(new Set(related).size, 3, slug);
     assert.equal(related.includes(slug), false, slug);
-    for (const item of related) {
-      assert.equal(published.has(item), true, `${slug} -> ${item}`);
+    if (PREFERRED.includes(slug)) {
+      assert.deepEqual(
+        related,
+        PREFERRED.map((candidate) =>
+          candidate === slug ? "localizador-gps-adulto-mayor" : candidate,
+        ),
+      );
+    } else {
+      assert.deepEqual(related, PREFERRED);
     }
   }
 });

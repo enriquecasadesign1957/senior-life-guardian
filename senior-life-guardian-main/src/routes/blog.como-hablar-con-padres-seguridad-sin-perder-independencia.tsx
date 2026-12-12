@@ -4,7 +4,7 @@ import { ArrowLeft, Clock, HeartHandshake } from "lucide-react";
 import { BlogArticleEnd } from "@/components/blog-article-end";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { getBlogPost, formatBlogDate, blogPostPath } from "@/lib/blog";
+import { getBlogPost, formatBlogDate, blogPostPath, articlePublishedTime } from "@/lib/blog";
 import { CASCADE_MARKETING_SUMMARY } from "@/lib/emergency-cascade-timing";
 import { PLAN, checkoutUrl, formatPlanPrice } from "@/lib/plans";
 import {
@@ -68,7 +68,7 @@ export const Route = createFileRoute(
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: POST.coverAlt },
       { name: "twitter:image", content: COVER_ABS },
-      { property: "article:published_time", content: POST.publishedAt },
+      { property: "article:published_time", content: articlePublishedTime(POST.publishedAt) },
     ];
 
     return {

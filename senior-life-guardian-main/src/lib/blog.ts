@@ -128,3 +128,10 @@ export function formatBlogDate(isoDate: string): string {
     day: "numeric",
   });
 }
+
+/** article:published_time. El contenido guarda solo el día; Chile es -03:00. */
+export function articlePublishedTime(isoDate: string): string {
+  if (/[zZ]$|[+-]\d{2}:\d{2}$/.test(isoDate)) return isoDate;
+  const day = isoDate.slice(0, 10);
+  return `${day}T00:00:00-03:00`;
+}
