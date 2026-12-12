@@ -57,8 +57,14 @@ test("el .com lleva http y www al apex https en un solo salto", () => {
 test("un archivo estático en www redirige y en el apex se sirve", async () => {
   let fetched = 0;
   const assets = {
-    fetch: async () => {
+    fetch: async (request) => {
       fetched += 1;
+      const path = new URL(request.url).pathname;
+      if (path === "/planes") return new Response(null, { status: 404 });
+      if (path === "/brochure.html") {
+        return new Response(null, { status: 307, headers: { location: "/brochure" } });
+      }
+      if (path === "/brochure") return new Response("<html>brochure</html>", { status: 200 });
       return new Response("sitemap", { status: 200 });
     },
   };
@@ -78,7 +84,25 @@ test("un archivo estático en www redirige y en el apex se sirve", async () => {
     ASSETS: assets,
   });
   assert.equal(page, null);
-  assert.equal(fetched, 1);
+
+  const htmlRedirect = await staticAssetIfAny(
+    new Request("https://alarmaseniorsafe.cl/brochure.html"),
+    { ASSETS: assets },
+  );
+  assert.equal(htmlRedirect?.status, 307);
+  assert.equal(htmlRedirect?.headers.get("location"), "/brochure");
+
+  const pretty = await staticAssetIfAny(new Request("https://alarmaseniorsafe.cl/brochure"), {
+    ASSETS: assets,
+  });
+  assert.equal(pretty?.status, 200);
+  assert.equal(await pretty?.text(), "<html>brochure</html>");
+
+  const posted = await staticAssetIfAny(
+    new Request("https://alarmaseniorsafe.cl/brochure.html", { method: "POST" }),
+    { ASSETS: assets },
+  );
+  assert.equal(posted, null);
 
   const missing = await staticAssetIfAny(new Request("https://alarmaseniorsafe.cl/no-esta.txt"), {
     ASSETS: { fetch: async () => new Response(null, { status: 404 }) },

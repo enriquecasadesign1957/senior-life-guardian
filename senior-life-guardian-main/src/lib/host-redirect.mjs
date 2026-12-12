@@ -34,8 +34,13 @@ export function hostCanonicalRedirect(request) {
   });
 }
 
-/** Sirve un archivo de public/ en el host canónico. En www o http no llega aquí. */
+/**
+ * Pide el archivo en el host canónico. Cloudflare manda /pagina.html a /pagina,
+ * así que esa ruta sin extensión también se consulta. Un 404 sigue hacia la app.
+ */
 export async function staticAssetIfAny(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+
   const assets = env && typeof env === "object" ? env.ASSETS : undefined;
   if (!assets || typeof assets.fetch !== "function") return null;
 
@@ -45,7 +50,7 @@ export async function staticAssetIfAny(request, env) {
   } catch {
     return null;
   }
-  if (isExcludedPath(pathname) || !/\.[a-z0-9]+$/i.test(pathname)) return null;
+  if (isExcludedPath(pathname)) return null;
 
   const response = await assets.fetch(request);
   if (response.status === 404) return null;
