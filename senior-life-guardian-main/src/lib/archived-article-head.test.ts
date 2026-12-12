@@ -19,4 +19,12 @@ test("GPS y botón de pánico tienen título y descripción propios", () => {
   assert.equal(panic?.title, "Botón de pánico para adultos mayores en Chile");
   assert.match(panic?.description ?? "", /WhatsApp/);
   assert.equal(archivedArticleHead("otro-articulo"), undefined);
+  for (const slug of [
+    "teleasistencia-adultos-mayores-chile",
+    "localizador-gps-adulto-mayor",
+    "boton-de-panico-para-adultos-mayores",
+  ]) {
+    const length = archivedArticleHead(slug)?.description.length ?? 0;
+    assert.ok(length >= 120 && length <= 160, `${slug} ${length}`);
+  }
 });

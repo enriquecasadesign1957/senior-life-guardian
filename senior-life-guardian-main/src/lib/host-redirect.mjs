@@ -1,7 +1,7 @@
 /**
  * Un solo 301 hacia el host canónico.
  * Chile: http y www van a https://alarmaseniorsafe.cl.
- * .com: www va a https://alarmaseniorsafe.com.
+ * .com: http y www van a https://alarmaseniorsafe.com.
  * Solo GET y HEAD. /api, /webpay y /oneclick no se tocan
  * (ahí están los callbacks de pago).
  *
@@ -58,7 +58,10 @@ function canonicalHostFor(url) {
     if (url.protocol === "https:" && host === "alarmaseniorsafe.cl") return null;
     return "alarmaseniorsafe.cl";
   }
-  if (host === "www.alarmaseniorsafe.com") return "alarmaseniorsafe.com";
+  if (host === "alarmaseniorsafe.com" || host === "www.alarmaseniorsafe.com") {
+    if (url.protocol === "https:" && host === "alarmaseniorsafe.com") return null;
+    return "alarmaseniorsafe.com";
+  }
   return null;
 }
 

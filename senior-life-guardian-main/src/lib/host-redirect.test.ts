@@ -32,16 +32,26 @@ test("HEAD también redirige y el apex https de Chile se queda", () => {
   assert.equal(redirect("https://alarmaseniorsafe.cl/blog?q=1"), null);
 });
 
-test("el .com solo saca www y lo deja en https", () => {
-  const www = redirect("https://www.alarmaseniorsafe.com/planes");
-  assert.equal(www?.status, 301);
-  assert.equal(www?.headers.get("location"), "https://alarmaseniorsafe.com/planes");
-
-  const httpWww = redirect("http://www.alarmaseniorsafe.com/");
-  assert.equal(httpWww?.headers.get("location"), "https://alarmaseniorsafe.com/");
-
+test("el .com lleva http y www al apex https en un solo salto", () => {
+  const cases = [
+    ["http://alarmaseniorsafe.com/", "https://alarmaseniorsafe.com/"],
+    ["http://alarmaseniorsafe.com/planes", "https://alarmaseniorsafe.com/planes"],
+    ["http://www.alarmaseniorsafe.com/", "https://alarmaseniorsafe.com/"],
+    ["https://www.alarmaseniorsafe.com/planes", "https://alarmaseniorsafe.com/planes"],
+    [
+      "http://www.alarmaseniorsafe.cl/planes?utm_source=test",
+      "https://alarmaseniorsafe.cl/planes?utm_source=test",
+    ],
+  ] as const;
+  for (const [from, to] of cases) {
+    const response = redirect(from);
+    assert.equal(response?.status, 301, from);
+    assert.equal(response?.headers.get("location"), to, from);
+  }
   assert.equal(redirect("https://alarmaseniorsafe.com/"), null);
-  assert.equal(redirect("http://alarmaseniorsafe.com/planes"), null);
+  assert.equal(redirect("http://alarmaseniorsafe.com/webpay/retorno"), null);
+  assert.equal(redirect("http://alarmaseniorsafe.com/api/public/checkout", "POST"), null);
+  assert.equal(redirect("http://www.alarmaseniorsafe.cl/webpay/retorno", "POST"), null);
 });
 
 test("un archivo estático en www redirige y en el apex se sirve", async () => {

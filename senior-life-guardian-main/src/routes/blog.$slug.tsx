@@ -8,6 +8,7 @@ import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived
 import { articlePublishedTime, formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
 import { isInternational } from "@/lib/market";
+import { PLAN, formatPlanPrice } from "@/lib/plans";
 import {
   SEO_OG_IMAGE,
   SEO_OG_IMAGE_HEIGHT,
@@ -179,10 +180,17 @@ function SoroArticlePage() {
               />
             </div>
           ) : null}
-          <div
-            className="mx-auto max-w-3xl px-6 py-12 md:py-16 [&_a]:underline [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6"
-            dangerouslySetInnerHTML={{ __html: article.contentHtml }}
-          />
+          <div className="mx-auto max-w-3xl px-6 py-12 md:py-16 [&_a]:underline [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6">
+            <div dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+            {article.slug === "teleasistencia-adultos-mayores-chile" ? (
+              <section>
+                <h2>Precio del plan</h2>
+                <p>
+                  {`El Plan Único cuesta $${formatPlanPrice(PLAN.monthly)} al mes o $${formatPlanPrice(PLAN.yearly)} al año (${PLAN.yearlySavingsLabel.toLowerCase()}).`}
+                </p>
+              </section>
+            ) : null}
+          </div>
           <BlogArticleEnd slug={article.slug} />
         </article>
       </main>
