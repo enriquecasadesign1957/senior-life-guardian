@@ -539,7 +539,7 @@ export function blogArticleJsonLd(input: {
       name: SEO_BRAND,
       logo: {
         "@type": "ImageObject",
-        url: "https://alarmaseniorsafe.cl/senior-safe-512.webp",
+        url: `${PRODUCTION_SITE_URL}/senior-safe-512.webp`,
       },
     },
     mainEntityOfPage: {
