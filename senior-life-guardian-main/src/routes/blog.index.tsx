@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 import { BlogPostCard } from "@/components/blog-post-card";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
-import { SoroBlogEmbed } from "@/components/soro-blog-embed";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { getArchivedBlogArticles } from "@/lib/archived-blog";
 import { BLOG_POSTS, getBlogPostsNewestFirst } from "@/lib/blog";
 import { buildPublicPageMeta, breadcrumbJsonLd, jsonLdHeadScript } from "@/lib/seo";
 
@@ -72,7 +72,11 @@ function BlogIndexPage() {
                 {BLOG_POSTS.length} {BLOG_POSTS.length === 1 ? "artículo" : "artículos"} publicados
               </p>
             </div>
-            <Link to="/" className="text-sm font-semibold hover:underline" style={{ color: PETROL }}>
+            <Link
+              to="/"
+              className="text-sm font-semibold hover:underline"
+              style={{ color: PETROL }}
+            >
               Volver al inicio
             </Link>
           </div>
@@ -87,7 +91,23 @@ function BlogIndexPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-6 pb-12 md:pb-16" aria-label="Más artículos">
-          <SoroBlogEmbed />
+          <h2 className="mb-8 text-xl font-bold text-foreground md:text-2xl">Más artículos</h2>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {getArchivedBlogArticles().map((article) => (
+              <li key={article.slug}>
+                <BlogPostCard
+                  post={{
+                    slug: article.slug,
+                    title: article.title,
+                    excerpt: article.excerpt,
+                    publishedAt: article.publishedAt,
+                    coverImage: article.image,
+                    coverAlt: article.title,
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <SiteFooter />

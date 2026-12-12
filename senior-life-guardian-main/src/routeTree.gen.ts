@@ -59,6 +59,7 @@ import { Route as BlogRevistaSeguridadDestacaLanzamientoSeniorSafeRouteImport } 
 import { Route as BlogComoLaIaSalvaVidasEmergenciasDomesticasRouteImport } from './routes/blog.como-la-ia-salva-vidas-emergencias-domesticas'
 import { Route as BlogComoHablarConPadresSeguridadSinPerderIndependenciaRouteImport } from './routes/blog.como-hablar-con-padres-seguridad-sin-perder-independencia'
 import { Route as BlogAlarmaSosParaAdultosMayoresQueSiRespondeRouteImport } from './routes/blog.alarma-sos-para-adultos-mayores-que-si-responde'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminTransbankValidacionRouteImport } from './routes/admin.transbank-validacion'
 import { Route as AdminResetRouteImport } from './routes/admin.reset'
 import { Route as AdminInboxRouteImport } from './routes/admin.inbox'
@@ -349,6 +350,11 @@ const BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute =
     path: '/blog/alarma-sos-para-adultos-mayores-que-si-responde',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminTransbankValidacionRoute =
   AdminTransbankValidacionRouteImport.update({
     id: '/transbank-validacion',
@@ -564,6 +570,7 @@ export interface FileRoutesByFullPath {
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/reset': typeof AdminResetRoute
   '/admin/transbank-validacion': typeof AdminTransbankValidacionRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/alarma-sos-para-adultos-mayores-que-si-responde': typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia': typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   '/blog/como-la-ia-salva-vidas-emergencias-domesticas': typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -647,6 +654,7 @@ export interface FileRoutesByTo {
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/reset': typeof AdminResetRoute
   '/admin/transbank-validacion': typeof AdminTransbankValidacionRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/alarma-sos-para-adultos-mayores-que-si-responde': typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia': typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   '/blog/como-la-ia-salva-vidas-emergencias-domesticas': typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -733,6 +741,7 @@ export interface FileRoutesById {
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/reset': typeof AdminResetRoute
   '/admin/transbank-validacion': typeof AdminTransbankValidacionRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/alarma-sos-para-adultos-mayores-que-si-responde': typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia': typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   '/blog/como-la-ia-salva-vidas-emergencias-domesticas': typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -820,6 +829,7 @@ export interface FileRouteTypes {
     | '/admin/inbox'
     | '/admin/reset'
     | '/admin/transbank-validacion'
+    | '/blog/$slug'
     | '/blog/alarma-sos-para-adultos-mayores-que-si-responde'
     | '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia'
     | '/blog/como-la-ia-salva-vidas-emergencias-domesticas'
@@ -903,6 +913,7 @@ export interface FileRouteTypes {
     | '/admin/inbox'
     | '/admin/reset'
     | '/admin/transbank-validacion'
+    | '/blog/$slug'
     | '/blog/alarma-sos-para-adultos-mayores-que-si-responde'
     | '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia'
     | '/blog/como-la-ia-salva-vidas-emergencias-domesticas'
@@ -988,6 +999,7 @@ export interface FileRouteTypes {
     | '/admin/inbox'
     | '/admin/reset'
     | '/admin/transbank-validacion'
+    | '/blog/$slug'
     | '/blog/alarma-sos-para-adultos-mayores-que-si-responde'
     | '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia'
     | '/blog/como-la-ia-salva-vidas-emergencias-domesticas'
@@ -1069,6 +1081,7 @@ export interface RootRouteChildren {
   UbicacionRoute: typeof UbicacionRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   ATokenRoute: typeof ATokenRouteWithChildren
+  BlogSlugRoute: typeof BlogSlugRoute
   BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute: typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute: typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute: typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -1461,6 +1474,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/transbank-validacion': {
       id: '/admin/transbank-validacion'
       path: '/transbank-validacion'
@@ -1615,18 +1635,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLookupAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/consultar-tarjeta-vecino': {
-      id: '/api/public/consultar-tarjeta-vecino'
-      path: '/api/public/consultar-tarjeta-vecino'
-      fullPath: '/api/public/consultar-tarjeta-vecino'
-      preLoaderRoute: typeof ApiPublicConsultarTarjetaVecinoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/family': {
       id: '/api/public/family'
       path: '/api/public/family'
       fullPath: '/api/public/family'
       preLoaderRoute: typeof ApiPublicFamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/consultar-tarjeta-vecino': {
+      id: '/api/public/consultar-tarjeta-vecino'
+      path: '/api/public/consultar-tarjeta-vecino'
+      fullPath: '/api/public/consultar-tarjeta-vecino'
+      preLoaderRoute: typeof ApiPublicConsultarTarjetaVecinoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/resend-install-instructions': {
@@ -1795,6 +1815,7 @@ const rootRouteChildren: RootRouteChildren = {
   UbicacionRoute: UbicacionRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   ATokenRoute: ATokenRouteWithChildren,
+  BlogSlugRoute: BlogSlugRoute,
   BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute:
     BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute,
   BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute:
