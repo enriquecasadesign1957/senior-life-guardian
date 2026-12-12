@@ -2,6 +2,7 @@ import "./lib/error-capture";
 import { getArchivedBlogArticle } from "./lib/archived-blog";
 import { getBlogPost } from "./lib/blog";
 import { legacyBlogSlugExists, redirectLegacyBlogPost } from "./lib/blog-post-redirect";
+import { hostCanonicalRedirect } from "./lib/host-redirect";
 import { bindWorkerExecutionContext, type WorkerExecutionContext } from "./lib/cloudflare-context";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -83,6 +84,8 @@ export default {
         }),
     });
     if (legacyPost) return legacyPost;
+    const hostRedirect = hostCanonicalRedirect(request);
+    if (hostRedirect) return hostRedirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

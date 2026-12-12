@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { BlogArticleEnd } from "@/components/blog-article-end";
+import { archivedArticleHead } from "@/lib/archived-article-head";
 import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
 import { articlePublishedTime, formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
@@ -45,9 +46,10 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
     const pathname = `/blog/${article.slug}`;
+    const headCopy = archivedArticleHead(article.slug);
     const page = buildPublicPageMeta({
-      title: article.title,
-      description: article.description,
+      title: headCopy?.title ?? article.title,
+      description: headCopy?.description ?? article.description,
       pathname,
       ogType: "article",
     });
@@ -85,7 +87,12 @@ export const Route = createFileRoute("/blog/$slug")({
             { name: article.title, path: pathname },
           ]),
         ),
-        jsonLdHeadScript(articleJsonLd(article)),
+        jsonLdHeadScript(
+          articleJsonLd(article, {
+            title: headCopy?.title,
+            description: headCopy?.description,
+          }),
+        ),
       ],
     };
   },
@@ -93,11 +100,14 @@ export const Route = createFileRoute("/blog/$slug")({
   component: SoroArticlePage,
 });
 
-function articleJsonLd(article: ArchivedBlogArticle) {
+function articleJsonLd(
+  article: ArchivedBlogArticle,
+  headCopy?: { title?: string; description?: string },
+) {
   const cover = article.image ? `${PRODUCTION_SITE_URL}${article.image}` : SEO_OG_IMAGE;
   return blogArticleJsonLd({
-    title: article.title,
-    description: article.description,
+    title: headCopy?.title ?? article.title,
+    description: headCopy?.description ?? article.description,
     pathname: `/blog/${article.slug}`,
     publishedAt: article.publishedAt,
     imageUrl: cover,
