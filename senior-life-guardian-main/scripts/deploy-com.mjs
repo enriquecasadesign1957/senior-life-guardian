@@ -32,7 +32,10 @@ const config = {
       ? { TWILIO_WHATSAPP_COMMERCIAL_FROM: process.env.TWILIO_WHATSAPP_COMMERCIAL_FROM.trim() }
       : {}),
   },
-  main: "canonical-host.mjs",
+  // Igual que Chile: Wrangler empaqueta server.js y mete zod y el resto
+  // de node_modules. Con --no-bundle Cloudflare ve `import "zod"` y
+  // rechaza la versión (código 10021).
+  main: "server.js",
   assets: {
     binding: "ASSETS",
     directory: "../client",
@@ -40,8 +43,6 @@ const config = {
     // www y http responden 200 y no hay 301 de host.
     run_worker_first: true,
   },
-  no_bundle: true,
-  rules: [{ type: "ESModule", globs: ["**/*.mjs", "**/*.js"] }],
 };
 
 fs.writeFileSync(wranglerPath, `${JSON.stringify(config, null, 2)}\n`);
@@ -54,33 +55,11 @@ if (!fs.existsSync(workerEntry)) {
   );
   process.exit(1);
 }
-fs.copyFileSync(
-  path.join(root, "src/lib/host-redirect.mjs"),
-  path.join(serverDir, "host-redirect.mjs"),
-);
-fs.writeFileSync(
-  path.join(serverDir, "canonical-host.mjs"),
-  `import worker from "./server.js";
-import { hostCanonicalRedirect } from "./host-redirect.mjs";
-
-export default {
-  fetch(request, env, ctx) {
-    const redirect = hostCanonicalRedirect(request);
-    if (redirect) return redirect;
-    return worker.fetch(request, env, ctx);
-  },
-  scheduled(controller, env, ctx) {
-    return worker.scheduled?.(controller, env, ctx);
-  },
-};
-`,
-);
-
 fs.rmSync(path.join(root, ".wrangler"), { recursive: true, force: true });
 
 const deploy = spawnSync(
   "npx",
-  ["wrangler", "deploy", "--cwd", "dist/server", "--no-bundle", "--keep-vars"],
+  ["wrangler", "deploy", "--cwd", "dist/server", "--keep-vars"],
   {
     cwd: root,
     stdio: "inherit",
