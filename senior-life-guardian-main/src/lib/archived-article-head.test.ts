@@ -23,6 +23,16 @@ test("GPS y botón de pánico tienen título y descripción propios", () => {
   assert.equal(panic?.title, "Botón de pánico para adultos mayores en Chile");
   assert.match(panic?.description ?? "", /WhatsApp/);
   assert.equal(archivedArticleHead("otro-articulo"), undefined);
+  const install = archivedArticleHead("alarma-sos-para-adultos-mayores");
+  const installArticle = articles.find((item) => item.slug === "alarma-sos-para-adultos-mayores");
+  assert.equal(install?.title, "Cómo instalar una alarma SOS en el celular del adulto mayor");
+  assert.equal(
+    install?.description,
+    "Guía para dejar el celular de mamá o papá como alarma SOS: instalación simple, guardianes y aviso por WhatsApp, SMS y llamada si no pueden marcar.",
+  );
+  assert.equal(installArticle?.title, "Cómo instalar una alarma SOS en el celular");
+  assert.equal(install?.description.length, 146);
+  assert.equal(install?.title.length, 59);
   for (const slug of [
     "teleasistencia-adultos-mayores-chile",
     "localizador-gps-adulto-mayor",

@@ -14,6 +14,7 @@ import {
   jsonLdHeadScript,
 } from "@/lib/seo";
 import { PRODUCTION_SITE_URL, SENIOR_SAFE_PLAY_STORE_URL } from "@/lib/app-url";
+import { isInternational } from "@/lib/market";
 
 const SLUG = "alarma-sos-para-adultos-mayores-que-si-responde";
 const POST = getBlogPost(SLUG)!;
@@ -292,6 +293,19 @@ function BlogArticlePage() {
                   Google Play
                 </a>{" "}
                 o instalarla en iPhone vía Safari.
+              </P>
+              <P>
+                <a
+                  href={
+                    isInternational
+                      ? "https://alarmaseniorsafe.cl/blog/alarma-sos-para-adultos-mayores"
+                      : "/blog/alarma-sos-para-adultos-mayores"
+                  }
+                  className="font-semibold underline-offset-2 hover:underline"
+                  style={{ color: PETROL }}
+                >
+                  ¿Quieres dejarlo funcionando en el celular de tu familiar? Mira cómo instalarlo paso a paso
+                </a>
               </P>
 
               <SectionTitle>Cómo configurar una red de cuidado que funcione</SectionTitle>
