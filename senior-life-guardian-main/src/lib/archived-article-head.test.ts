@@ -36,7 +36,8 @@ test("GPS y botón de pánico tienen título y descripción propios", () => {
   assert.match(installArticle?.contentHtml ?? "", /\{\{WHATSAPP_COMMERCIAL\}\}/);
   assert.doesNotMatch(installArticle?.contentHtml ?? "", /56971404580/);
   assert.match(installArticle?.contentHtml ?? "", /ambulancias 131, Bomberos 132 y Carabineros 133/);
-  assert.equal((installArticle?.contentHtml ?? "").match(/\[VERIFICAR/g)?.length, 2);
+  assert.match(installArticle?.contentHtml ?? "", /escribe ACTIVAR al WhatsApp de Senior Safe/);
+  assert.doesNotMatch(installArticle?.contentHtml ?? "", /\[VERIFICAR/);
   assert.doesNotMatch(installArticle?.contentHtml ?? "", /permitir siempre/i);
   assert.doesNotMatch(installArticle?.contentHtml ?? "", /una sola vez/);
   for (const slug of [
