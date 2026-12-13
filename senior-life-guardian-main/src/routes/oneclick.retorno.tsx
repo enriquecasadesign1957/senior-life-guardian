@@ -20,6 +20,7 @@ import { trackGoogleAdsSubscriptionConversion } from "@/lib/ga4";
 import { WhatsAppActivarCta } from "@/components/whatsapp-activar-cta";
 import { InstallNotifyBanner } from "@/components/install-notify-banner";
 import type { PostPaymentInstallNotifyResult } from "@/lib/post-payment-install-notify";
+import { maskPaymentToken } from "@/lib/payment-log";
 import { seniorSafeWhatsAppMeUrl } from "@/lib/twilio";
 
 type SearchParams = {
@@ -36,7 +37,7 @@ function logOneclickToken(token: string | undefined | null) {
   if (!token) return;
   console.log(
     "\n===== TOKEN ONECLICK INSCRIPCIÓN (TBK_TOKEN) =====\n",
-    token,
+    maskPaymentToken(token),
     "\n==================================================\n",
   );
 }

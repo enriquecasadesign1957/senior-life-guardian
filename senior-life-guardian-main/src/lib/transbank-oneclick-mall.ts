@@ -3,6 +3,7 @@
  * @see https://www.transbankdevelopers.cl/referencia/oneclick
  */
 
+import { maskPaymentToken, maskPaymentUrl, redactPaymentSecrets } from "@/lib/payment-log";
 import {
   generateWebpayBuyOrder,
   getTransbankConfig,
@@ -246,7 +247,7 @@ export async function startOneclickMallInscription(
   const body = parseJsonBody(text);
 
   if (!res.ok) {
-    console.error("[oneclick] start inscription failed", res.status, body);
+    console.error("[oneclick] start inscription failed", res.status, redactPaymentSecrets(body));
     const msg =
       (typeof body.error_message === "string" && body.error_message) ||
       (typeof body.message === "string" && body.message) ||
@@ -263,9 +264,9 @@ export async function startOneclickMallInscription(
 
   console.log(
     "\n===== TOKEN ONECLICK INSCRIPCIÓN (TBK_TOKEN) =====\n",
-    token,
+    maskPaymentToken(token),
     "\n===== URL INSCRIPCIÓN =====\n",
-    urlWebpay,
+    maskPaymentUrl(urlWebpay),
     "\n=================================================\n",
   );
 
@@ -280,7 +281,7 @@ export async function finishOneclickMallInscription(
 
   console.log(
     "\n===== TOKEN ONECLICK CONFIRMAR INSCRIPCIÓN =====\n",
-    token,
+    maskPaymentToken(token),
     "\n===============================================\n",
   );
 
