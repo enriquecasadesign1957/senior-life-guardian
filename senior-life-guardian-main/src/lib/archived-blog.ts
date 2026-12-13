@@ -8,6 +8,7 @@ export type ArchivedBlogArticle = {
   description: string;
   contentHtml: string;
   publishedAt: string;
+  updatedAt?: string;
   image: string;
 };
 

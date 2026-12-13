@@ -15,6 +15,11 @@ const HEADS: Record<string, { title: string; description: string }> = {
     description:
       "El botón de pánico para adultos mayores avisa a la familia desde el celular, con ubicación, WhatsApp, SMS y llamada si nadie responde.",
   },
+  "alarma-sos-para-adultos-mayores": {
+    title: "Cómo instalar una alarma SOS en el celular del adulto mayor",
+    description:
+      "Guía para dejar el celular de mamá o papá como alarma SOS: instalación simple, guardianes y aviso por WhatsApp, SMS y llamada si no pueden marcar.",
+  },
 };
 
 export function archivedArticleHead(
