@@ -3,10 +3,12 @@ import { ArrowLeft } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { BlogArticleEnd } from "@/components/blog-article-end";
+import { archivedArticleHead } from "@/lib/archived-article-head";
 import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
 import { articlePublishedTime, formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
 import { isInternational } from "@/lib/market";
+import { PLAN, formatPlanPrice } from "@/lib/plans";
 import {
   SEO_OG_IMAGE,
   SEO_OG_IMAGE_HEIGHT,
@@ -45,9 +47,10 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
     const pathname = `/blog/${article.slug}`;
+    const headCopy = archivedArticleHead(article.slug);
     const page = buildPublicPageMeta({
-      title: article.title,
-      description: article.description,
+      title: headCopy?.title ?? article.title,
+      description: headCopy?.description ?? article.description,
       pathname,
       ogType: "article",
     });
@@ -85,7 +88,12 @@ export const Route = createFileRoute("/blog/$slug")({
             { name: article.title, path: pathname },
           ]),
         ),
-        jsonLdHeadScript(articleJsonLd(article)),
+        jsonLdHeadScript(
+          articleJsonLd(article, {
+            title: headCopy?.title,
+            description: headCopy?.description,
+          }),
+        ),
       ],
     };
   },
@@ -93,11 +101,14 @@ export const Route = createFileRoute("/blog/$slug")({
   component: SoroArticlePage,
 });
 
-function articleJsonLd(article: ArchivedBlogArticle) {
+function articleJsonLd(
+  article: ArchivedBlogArticle,
+  headCopy?: { title?: string; description?: string },
+) {
   const cover = article.image ? `${PRODUCTION_SITE_URL}${article.image}` : SEO_OG_IMAGE;
   return blogArticleJsonLd({
-    title: article.title,
-    description: article.description,
+    title: headCopy?.title ?? article.title,
+    description: headCopy?.description ?? article.description,
     pathname: `/blog/${article.slug}`,
     publishedAt: article.publishedAt,
     imageUrl: cover,
@@ -169,10 +180,17 @@ function SoroArticlePage() {
               />
             </div>
           ) : null}
-          <div
-            className="mx-auto max-w-3xl px-6 py-12 md:py-16 [&_a]:underline [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6"
-            dangerouslySetInnerHTML={{ __html: article.contentHtml }}
-          />
+          <div className="mx-auto max-w-3xl px-6 py-12 md:py-16 [&_a]:underline [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6">
+            <div dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+            {article.slug === "teleasistencia-adultos-mayores-chile" ? (
+              <section>
+                <h2>Precio del plan</h2>
+                <p>
+                  {`El Plan Único cuesta $${formatPlanPrice(PLAN.monthly)} al mes o $${formatPlanPrice(PLAN.yearly)} al año (${PLAN.yearlySavingsLabel.toLowerCase()}).`}
+                </p>
+              </section>
+            ) : null}
+          </div>
           <BlogArticleEnd slug={article.slug} />
         </article>
       </main>
