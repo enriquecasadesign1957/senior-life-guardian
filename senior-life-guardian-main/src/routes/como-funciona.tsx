@@ -152,6 +152,75 @@ function VideoReinforcementSection() {
   );
 }
 
+function ComoFuncionaFaq() {
+  const items: { q: string; a: string }[] = [
+    {
+      q: "¿Cómo llega la alerta a la familia?",
+      a: "El SMS llega a los guardianes de inmediato. El WhatsApp les llega 15 segundos después, y la llamada, hacia el minuto, si nadie confirmó. Las llamadas se detienen si alguien confirma; el WhatsApp sale igual.",
+    },
+    {
+      q: "¿A quién avisa?",
+      a: "A hasta 3 personas que ustedes eligen: hijos, nietos, vecinos o cuidadores. Avisa a esa red, no a una central.",
+    },
+    {
+      q: "¿Cuánto tarda?",
+      a: "Hay 3 segundos para cancelar el envío. Si no se cancela, el SMS sale en ese momento. El WhatsApp, 15 segundos después. La llamada, a los 60 segundos, solo si nadie confirmó. El tiempo también depende de la conexión a internet y de la cobertura.",
+    },
+    {
+      q: "¿Qué pasa si el celular detecta una caída?",
+      a: "Si registra un golpe y 3 segundos sin movimiento, vibra y muestra una cuenta de 30 segundos. La persona puede cancelar. Si no cancela, recién ahí sale la alerta a la familia. El celular tiene que ir con la persona. Depende del sensor del teléfono y no cubre todos los casos. En iPhone funciona desde Safari y no está comprobado en segundo plano.",
+    },
+    {
+      q: "¿La ubicación va en la alerta?",
+      a: "Sí. La alerta incluye la ubicación del celular, con un enlace a Google Maps, cuando el teléfono puede obtenerla.",
+    },
+    {
+      q: "¿Puedo cancelar si fue un error?",
+      a: "En el botón rojo hay 3 segundos para cancelar antes del SMS. En una posible caída hay 30 segundos en pantalla. Si se cancela a tiempo, la familia no recibe el aviso.",
+    },
+    {
+      q: "¿La primera pulsación del botón rojo avisa a la familia?",
+      a: "No. Haz la primera pulsación durante la instalación, con tu familiar al lado. Es una práctica guiada: la app activa la ubicación y WhatsApp, y no avisa a nadie. Desde la segunda pulsación, el botón envía la alerta real.",
+    },
+    {
+      q: "¿Reemplaza llamar a emergencias?",
+      a: isInternational
+        ? "No. Senior Safe avisa a tu familia. En una emergencia llama al número de emergencias de tu país."
+        : "No. Senior Safe avisa a tu familia. En una emergencia llama al 131 (ambulancia), al 132 (Bomberos) o al 133 (Carabineros).",
+    },
+  ];
+
+  return (
+    <section
+      id="preguntas"
+      aria-labelledby="faq-como-funciona"
+      className="mt-10 md:mt-14 pt-8 md:pt-10 border-t border-slate-200"
+    >
+      <h2
+        id="faq-como-funciona"
+        className="text-lg sm:text-xl md:text-2xl font-bold text-center text-slate-900 leading-snug px-1"
+      >
+        Preguntas frecuentes
+      </h2>
+      <div className="max-w-2xl mx-auto mt-6">
+        {items.map((item) => (
+          <details key={item.q} className="border-b border-slate-200 py-3">
+            <summary className="cursor-pointer font-semibold text-slate-900 text-base leading-snug">
+              {item.q}
+            </summary>
+            <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <p className="text-center mt-6 text-sm">
+        <Link to="/" hash="faq" className="font-semibold text-slate-900 underline underline-offset-4">
+          Más respuestas en la FAQ completa
+        </Link>
+      </p>
+    </section>
+  );
+}
+
 function ComoFuncionaPage() {
   const monthlyLabel = `$${formatPlanPrice(PLAN.monthly)}/mes`;
 
@@ -195,6 +264,7 @@ function ComoFuncionaPage() {
 
         {/* 3. Video — refuerzo después del simulador */}
         <VideoReinforcementSection />
+        <ComoFuncionaFaq />
       </main>
 
       {/* 4. Testimonios */}
