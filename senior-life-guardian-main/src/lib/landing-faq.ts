@@ -9,6 +9,10 @@ import {
   CANCELLATION_POLICY_SUMMARY,
 } from "@/lib/subscription-cancellation-policy";
 
+export const FAQ_FALL_DETECTION_ANSWER = isInternational
+  ? "La detección de caídas de Senior Safe es un protocolo automático del smartphone: el acelerómetro registra un impacto, valida 3 segundos de inmovilidad y da 30 segundos para cancelar antes de alertar a la familia. El celular debe ir con la persona; no cubre todos los deslizamientos lentos ni caídas si el teléfono está en la mesita, sin batería o sin permiso de movimiento. No es un dispositivo médico ni reemplaza llamar a emergencias."
+  : "La detección de caídas de Senior Safe es un protocolo automático del smartphone: el acelerómetro registra un impacto, valida 3 segundos de inmovilidad y da 30 segundos para cancelar antes de alertar a la familia. El celular debe ir con la persona; no cubre todos los deslizamientos lentos ni caídas si el teléfono está en la mesita, sin batería o sin permiso de movimiento. No es un dispositivo médico ISP ni reemplaza llamar al 131.";
+
 export type LandingFaqItem = { q: string; a: string; highlight?: boolean };
 
 export type LandingFaqSection = {
@@ -57,8 +61,8 @@ export const LANDING_FAQ_SECTIONS: LandingFaqSection[] = [
       {
         q: "¿Cómo funciona el sistema de alerta en cascada?",
         a: isInternational
-          ? "La cascada de alertas Senior Safe (ecosystem_v3_cascade) es un protocolo de canales redundantes: SMS al instante, WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma. El GPS viaja en cada mensaje con enlace a Google Maps. Hasta tres guardianes reciben SMS y WhatsApp en paralelo; la llamada escala por prioridad solo si nadie confirma recepción. No llama a los servicios de emergencia de tu país: alerta a la red familiar."
-          : "La cascada de alertas Senior Safe (ecosystem_v3_cascade) es un protocolo de canales redundantes: SMS al instante, WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma. El GPS viaja en cada mensaje con enlace a Google Maps. Hasta tres guardianes reciben SMS y WhatsApp en paralelo; la llamada escala por prioridad solo si nadie confirma recepción. No notifica al SAMU (131) ni a Carabineros (133): alerta a la red familiar.",
+          ? "La cascada de alertas Senior Safe es un protocolo de canales redundantes: SMS al instante, WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma. El GPS viaja en cada mensaje con enlace a Google Maps. Hasta tres guardianes reciben SMS y WhatsApp en paralelo; la llamada escala por prioridad solo si nadie confirma recepción. No llama a los servicios de emergencia de tu país: alerta a la red familiar."
+          : "La cascada de alertas Senior Safe es un protocolo de canales redundantes: SMS al instante, WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma. El GPS viaja en cada mensaje con enlace a Google Maps. Hasta tres guardianes reciben SMS y WhatsApp en paralelo; la llamada escala por prioridad solo si nadie confirma recepción. No notifica al SAMU (131) ni a Carabineros (133): alerta a la red familiar.",
       },
       {
         q: "¿A quién notifica la aplicación cuando ocurre una emergencia?",
@@ -75,9 +79,7 @@ export const LANDING_FAQ_SECTIONS: LandingFaqSection[] = [
     items: [
       {
         q: "¿Cómo funciona la detección de caídas?",
-        a: isInternational
-          ? "La detección de caídas de Senior Safe es un protocolo automático del smartphone: el acelerómetro registra un impacto, valida 3 segundos de inmovilidad y da 30 segundos para cancelar antes de alertar a la familia. El celular debe ir con la persona; no cubre todos los deslizamientos lentos ni caídas si el teléfono está en la mesita, sin batería o sin permiso de movimiento. No es un dispositivo médico ni reemplaza llamar a emergencias."
-          : "La detección de caídas de Senior Safe es un protocolo automático del smartphone: el acelerómetro registra un impacto, valida 3 segundos de inmovilidad y da 30 segundos para cancelar antes de alertar a la familia. El celular debe ir con la persona; no cubre todos los deslizamientos lentos ni caídas si el teléfono está en la mesita, sin batería o sin permiso de movimiento. No es un dispositivo médico ISP ni reemplaza llamar al 131.",
+        a: FAQ_FALL_DETECTION_ANSWER,
       },
       {
         q: "¿La localización GPS funciona fuera de la casa?",

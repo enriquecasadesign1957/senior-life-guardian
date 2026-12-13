@@ -465,7 +465,7 @@ function ComunicacionRedundanteBento() {
             Cuatro pilares de resiliencia ante emergencias reales.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            El algoritmo <strong className="font-semibold text-foreground">ecosystem_v3_cascade</strong> envía SMS al instante y WhatsApp siempre a los 10 segundos; la llamada solo entra si nadie confirma ni abre el mensaje — sin depender de una sola tecnología.
+            SMS al instante y WhatsApp siempre a los 15 segundos; la llamada solo entra si nadie confirma ni abre el mensaje — sin depender de una sola tecnología.
           </p>
         </div>
 

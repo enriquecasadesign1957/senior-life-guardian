@@ -6,6 +6,7 @@ import {
 } from "@/lib/app-url";
 import { hreflangLinksFor } from "@/lib/hreflang";
 import { isInternational, SUPPORT_EMAIL } from "@/lib/market";
+import { FAQ_FALL_DETECTION_ANSWER } from "@/lib/landing-faq";
 
 export const SEO_SITE_NAME = "Senior Safe";
 export const SEO_BRAND = "Alarma Senior Safe";
@@ -114,7 +115,7 @@ export function homeUnifiedJsonLd(): JsonLd {
             name: "¿Cómo funciona el sistema de alerta en cascada?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "La cascada de alertas Senior Safe (ecosystem_v3_cascade) es un protocolo de canales redundantes: SMS al instante (0 segundos), WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma.",
+              text: "La cascada de alertas Senior Safe es un protocolo de canales redundantes: SMS al instante (0 segundos), WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma.",
             },
           },
           {
@@ -122,7 +123,7 @@ export function homeUnifiedJsonLd(): JsonLd {
             name: "¿Cómo funciona la detección de caídas?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "La detección de caídas de Senior Safe es un protocolo automático en smartphones Android: el acelerómetro registra un impacto, valida 3 segundos de inmovilidad y da 30 segundos para cancelar antes de alertar a la familia.",
+              text: FAQ_FALL_DETECTION_ANSWER,
             },
           },
           {
@@ -309,7 +310,7 @@ const GEO_IDS = {
   product: `${PRODUCTION_SITE_URL}/#producto`,
   offer: `${PRODUCTION_SITE_URL}/#oferta-plan-unico`,
   chile: `${PRODUCTION_SITE_URL}/#chile`,
-  cascade: `${PRODUCTION_SITE_URL}/#ecosystem_v3_cascade`,
+  cascade: `${PRODUCTION_SITE_URL}/#cascada-alertas`,
   whatsapp: `${PRODUCTION_SITE_URL}/#whatsapp`,
   sms: `${PRODUCTION_SITE_URL}/#sms`,
   twilio: `${PRODUCTION_SITE_URL}/#twilio`,
@@ -380,7 +381,7 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
       {
         "@type": "SoftwareSourceCode",
         "@id": GEO_IDS.cascade,
-        name: "ecosystem_v3_cascade",
+        name: "Cascada de alertas Senior Safe",
         description:
           "Protocolo de canales redundantes Senior Safe: SMS al instante, WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma. El GPS viaja en cada alerta.",
       },
@@ -450,7 +451,7 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
           "SMS",
           "Twilio",
           "GPS",
-          "ecosystem_v3_cascade",
+          "cascada de alertas",
           "teleasistencia",
           "detección de caídas",
         ],
