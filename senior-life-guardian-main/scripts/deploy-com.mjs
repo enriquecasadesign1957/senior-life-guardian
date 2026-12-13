@@ -36,6 +36,8 @@ const config = {
   assets: {
     binding: "ASSETS",
     directory: "../client",
+    // true, no una lista: si /assets o /images no pasan por el worker,
+    // www y http responden 200 y no hay 301 de host.
     run_worker_first: true,
   },
   no_bundle: true,
