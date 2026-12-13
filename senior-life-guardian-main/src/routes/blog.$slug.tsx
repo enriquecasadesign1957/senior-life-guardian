@@ -112,6 +112,7 @@ function articleJsonLd(
     description: headCopy?.description ?? article.description,
     pathname: `/blog/${article.slug}`,
     publishedAt: article.publishedAt,
+    updatedAt: article.updatedAt,
     imageUrl: cover,
     imageWidth: article.image ? ARCHIVED_COVER_WIDTH : Number(SEO_OG_IMAGE_WIDTH),
     imageHeight: article.image ? ARCHIVED_COVER_HEIGHT : Number(SEO_OG_IMAGE_HEIGHT),
