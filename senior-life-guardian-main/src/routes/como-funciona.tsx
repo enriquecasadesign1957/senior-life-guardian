@@ -242,7 +242,10 @@ function ComoFuncionaPage() {
             Alerta familiar por WhatsApp, SMS y GPS
           </h1>
           <p className="mt-2 md:mt-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-snug md:leading-relaxed max-w-2xl mx-auto px-1 line-clamp-2 md:line-clamp-none">
-            Un botón SOS y la alerta llega al instante a tu familia — con ubicación en Google Maps y llamada si nadie confirma.
+            Un botón SOS avisa en segundos a tu familia — con ubicación en Google Maps y llamada si nadie confirma.
+          </p>
+          <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto px-1">
+            Al pulsar y confirmar el envío tienes 3 segundos para cancelar. Después, Senior Safe avisa por SMS a tus guardianes de inmediato, por WhatsApp unos 15 segundos más tarde y, si nadie confirma, llama por teléfono hacia el minuto, a un guardián por vez.
           </p>
         </header>
 
@@ -259,6 +262,7 @@ function ComoFuncionaPage() {
             showIntro={false}
             showConversionTrigger
             priorityMobile
+            categoryHint="Toca una opción y avisaremos a tu familia en segundos."
           />
         </section>
 

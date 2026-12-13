@@ -66,6 +66,8 @@ type EmergencySimulatorProps = {
   showConversionTrigger?: boolean;
   /** Vista móvil compacta: S.O.S above the fold, panel cuidador tras activar. */
   priorityMobile?: boolean;
+  /** Texto bajo «¿Qué tipo de ayuda necesitas?» en la pantalla del adulto mayor. */
+  categoryHint?: string;
 };
 
 export function EmergencySimulator({
@@ -73,6 +75,7 @@ export function EmergencySimulator({
   showIntro,
   showConversionTrigger = false,
   priorityMobile = false,
+  categoryHint = "Toca una opción y avisaremos a tu familia al instante.",
 }: EmergencySimulatorProps) {
   const showPageIntro = showIntro ?? !embedded;
   const [phase, setPhase] = useState<Phase>("idle");
@@ -215,7 +218,7 @@ export function EmergencySimulator({
                       ¿Qué tipo de ayuda necesitas?
                     </h3>
                     <p className="mt-1.5 text-[10px] text-slate-500 mb-3 text-center">
-                      Toca una opción y avisaremos a tu familia al instante.
+                      {categoryHint}
                     </p>
                     <div className="space-y-1.5">
                       {EMERGENCY_CATEGORIES.map((category) => {
