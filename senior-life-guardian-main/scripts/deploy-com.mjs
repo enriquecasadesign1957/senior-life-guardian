@@ -47,13 +47,20 @@ const config = {
 fs.writeFileSync(wranglerPath, `${JSON.stringify(config, null, 2)}\n`);
 
 const serverDir = path.dirname(wranglerPath);
+const workerEntry = path.join(serverDir, "server.js");
+if (!fs.existsSync(workerEntry)) {
+  console.error(
+    "Missing dist/server/server.js. The Vite build emits server.js. index.mjs is not part of this build.",
+  );
+  process.exit(1);
+}
 fs.copyFileSync(
   path.join(root, "src/lib/host-redirect.mjs"),
   path.join(serverDir, "host-redirect.mjs"),
 );
 fs.writeFileSync(
   path.join(serverDir, "canonical-host.mjs"),
-  `import worker from "./index.mjs";
+  `import worker from "./server.js";
 import { hostCanonicalRedirect } from "./host-redirect.mjs";
 
 export default {
