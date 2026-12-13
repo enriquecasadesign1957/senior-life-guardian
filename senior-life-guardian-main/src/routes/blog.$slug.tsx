@@ -7,6 +7,7 @@ import { archivedArticleHead } from "@/lib/archived-article-head";
 import { getArchivedBlogArticle, type ArchivedBlogArticle } from "@/lib/archived-blog";
 import { articlePublishedTime, formatBlogDate } from "@/lib/blog";
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
+import { SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 } from "@/lib/twilio";
 import { isInternational } from "@/lib/market";
 import { PLAN, formatPlanPrice } from "@/lib/plans";
 import {
@@ -133,8 +134,21 @@ function SoroArticleNotFound() {
   );
 }
 
+/** Mismo formato que el correo de instalación. El número vive en twilio.ts. */
+function commercialWhatsAppLabel(): string {
+  const digits = SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164.replace(/\D/g, "");
+  if (digits.startsWith("569") && digits.length >= 11) {
+    return `+56 9 ${digits.slice(3, 7)} ${digits.slice(7)}`;
+  }
+  return digits ? `+${digits}` : "";
+}
+
 function SoroArticlePage() {
   const { article } = Route.useLoaderData();
+  const contentHtml = article.contentHtml.replaceAll(
+    "{{WHATSAPP_COMMERCIAL}}",
+    commercialWhatsAppLabel(),
+  );
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <SiteHeader />
@@ -181,7 +195,7 @@ function SoroArticlePage() {
             </div>
           ) : null}
           <div className="mx-auto max-w-3xl px-6 py-12 md:py-16 [&_a]:underline [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6">
-            <div dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+            <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
             {article.slug === "teleasistencia-adultos-mayores-chile" ? (
               <section>
                 <h2>Precio del plan</h2>

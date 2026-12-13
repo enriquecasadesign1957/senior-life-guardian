@@ -33,6 +33,10 @@ test("GPS y botón de pánico tienen título y descripción propios", () => {
   assert.equal(installArticle?.title, "Cómo instalar una alarma SOS en el celular");
   assert.equal(install?.description.length, 146);
   assert.equal(install?.title.length, 59);
+  assert.match(installArticle?.contentHtml ?? "", /\{\{WHATSAPP_COMMERCIAL\}\}/);
+  assert.doesNotMatch(installArticle?.contentHtml ?? "", /56971404580/);
+  assert.match(installArticle?.contentHtml ?? "", /131, 132 y 133/);
+  assert.match(installArticle?.contentHtml ?? "", /\[VERIFICAR\]/);
   for (const slug of [
     "teleasistencia-adultos-mayores-chile",
     "localizador-gps-adulto-mayor",

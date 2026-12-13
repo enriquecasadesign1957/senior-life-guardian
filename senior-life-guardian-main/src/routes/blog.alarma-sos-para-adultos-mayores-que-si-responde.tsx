@@ -294,19 +294,17 @@ function BlogArticlePage() {
                 </a>{" "}
                 o instalarla en iPhone vía Safari.
               </P>
-              <P>
-                <a
-                  href={
-                    isInternational
-                      ? "https://alarmaseniorsafe.cl/blog/alarma-sos-para-adultos-mayores"
-                      : "/blog/alarma-sos-para-adultos-mayores"
-                  }
-                  className="font-semibold underline-offset-2 hover:underline"
-                  style={{ color: PETROL }}
-                >
-                  ¿Quieres dejarlo funcionando en el celular de tu familiar? Mira cómo instalarlo paso a paso
-                </a>
-              </P>
+              {isInternational ? null : (
+                <P>
+                  <a
+                    href="/blog/alarma-sos-para-adultos-mayores"
+                    className="font-semibold underline-offset-2 hover:underline"
+                    style={{ color: PETROL }}
+                  >
+                    ¿Quieres dejarlo funcionando en el celular de tu familiar? Mira cómo instalarlo paso a paso
+                  </a>
+                </P>
+              )}
 
               <SectionTitle>Cómo configurar una red de cuidado que funcione</SectionTitle>
               <P>
