@@ -35,8 +35,10 @@ test("GPS y botón de pánico tienen título y descripción propios", () => {
   assert.equal(install?.title.length, 59);
   assert.match(installArticle?.contentHtml ?? "", /\{\{WHATSAPP_COMMERCIAL\}\}/);
   assert.doesNotMatch(installArticle?.contentHtml ?? "", /56971404580/);
-  assert.match(installArticle?.contentHtml ?? "", /131, 132 y 133/);
-  assert.match(installArticle?.contentHtml ?? "", /\[VERIFICAR\]/);
+  assert.match(installArticle?.contentHtml ?? "", /ambulancias 131, Bomberos 132 y Carabineros 133/);
+  assert.equal((installArticle?.contentHtml ?? "").match(/\[VERIFICAR/g)?.length, 2);
+  assert.doesNotMatch(installArticle?.contentHtml ?? "", /permitir siempre/i);
+  assert.doesNotMatch(installArticle?.contentHtml ?? "", /una sola vez/);
   for (const slug of [
     "teleasistencia-adultos-mayores-chile",
     "localizador-gps-adulto-mayor",
