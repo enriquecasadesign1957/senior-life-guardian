@@ -3,7 +3,7 @@ name: Deploy Senior Safe .com
 # Publishes the alarmaseniorsafe.com Worker.
 # Solo workflow_dispatch, y solo si la rama elegida es main.
 # No corre en push ni en pull_request. No publica alarmaseniorsafe.cl.
-# El token de Cloudflare sale del entorno short-term-api-13-12-2026,
+# El token de Cloudflare sale del entorno short-term-api-14-12-2026,
 # secreto CLOUDFLARE_API_TOKEN. El ID de cuenta sigue en el secreto
 # del repositorio CLOUDFLARE_ACCOUNT_ID.
 
@@ -16,7 +16,7 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-22.04
-    environment: short-term-api-13-12-2026
+    environment: short-term-api-14-12-2026
     timeout-minutes: 30
 
     steps:
