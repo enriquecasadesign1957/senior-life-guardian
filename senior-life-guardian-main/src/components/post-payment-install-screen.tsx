@@ -885,7 +885,7 @@ function DesktopInstallPanel({
     "Se abrirá alarmaseniorsafe.cl con tu cuenta ya activa.",
     "En Android: pulsa «Descargar Senior Safe (Android)» e instala el APK.",
     "En iPhone: sigue los pasos para agregar a la pantalla de inicio.",
-    "Abre Senior Safe desde el ícono — el botón rojo ya está listo.",
+    "Abre Senior Safe desde el ícono. Haz la primera pulsación como práctica para dejarlo listo.",
   ];
 
   const copyLink = async () => {

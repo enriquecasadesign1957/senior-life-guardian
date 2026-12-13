@@ -43,6 +43,9 @@ test("GPS y botón de pánico tienen título y descripción propios", () => {
   assert.match(installArticle?.contentHtml ?? "", /<h2>Avisos de uso<\/h2>/);
   assert.match(installArticle?.contentHtml ?? "", /ambulancias 131, Bomberos 132 y Carabineros 133/);
   assert.match(installArticle?.contentHtml ?? "", /cualquier mensaje al WhatsApp de Senior Safe/);
+  assert.match(installArticle?.contentHtml ?? "", /Es una práctica guiada/);
+  assert.doesNotMatch(installArticle?.contentHtml ?? "", /Qué puedes comprobar/);
+  assert.doesNotMatch(installArticle?.contentHtml ?? "", /ensayar/);
   assert.match(
     installArticle?.contentHtml ?? "",
     /El plan se contrata en alarmaseniorsafe\.cl; la app es para entrar con el correo de ese plan\./,
