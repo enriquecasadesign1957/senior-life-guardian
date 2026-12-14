@@ -264,6 +264,9 @@ function ComoFuncionaPage() {
             priorityMobile
             categoryHint="Toca una opción y avisaremos a tu familia en segundos."
           />
+          <p className="mt-3 text-center text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto px-1">
+            En el simulador los tiempos están abreviados. En una alerta real la llamada entra a los 60 segundos, si nadie confirma.
+          </p>
         </section>
 
         {/* 3. Video — refuerzo después del simulador */}

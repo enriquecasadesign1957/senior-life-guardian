@@ -213,7 +213,11 @@ function CascadeSection({ monthlyLabel }: { monthlyLabel: string }) {
           Comunicación en cascada por WhatsApp y SMS
         </h2>
         <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
-          Geolocalización familiar incluida. Sin call center caro ni contratos de amarre.
+          Geolocalización familiar incluida. Sin call center caro ni contratos de amarre.{" "}
+          <Link to="/como-funciona" className="font-semibold underline">
+            Cómo llega el aviso a tu familia
+          </Link>
+          .
         </p>
       </div>
 

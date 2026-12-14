@@ -77,20 +77,20 @@ const STEPS = [
   },
   {
     n: 4,
-    title: "Configura la protección (5 minutos)",
-    desc: "Dentro de la app: crea un PIN de 4 dígitos, agrega a tus familiares guardianes, activa el GPS y el sensor de caídas, y haz una prueba segura sin alerta real.",
+    title: "Configura la protección y haz la primera pulsación",
+    desc: "Dentro de la app: crea un PIN de 4 dígitos, acepta el permiso de ubicación y agrega a tus familiares guardianes. Haz la primera pulsación del botón rojo durante la instalación, con tu familiar al lado. Es una práctica guiada: la app activa la ubicación y WhatsApp, y no avisa a nadie. Desde la segunda pulsación, el botón envía la alerta real.",
     tip: `Hasta 3 guardianes. Alertas: ${CASCADE_MARKETING_SUMMARY}`,
   },
   {
     n: 5,
     title: "Activa las alertas por WhatsApp",
-    desc: 'Escribe la palabra ACTIVAR al WhatsApp comercial de Senior Safe (+56 9 7140 4580). Así vinculamos tu cuenta con las notificaciones familiares.',
+    desc: "Escribe ACTIVAR o cualquier mensaje al WhatsApp comercial de Senior Safe (+56 9 7140 4580). Así vinculamos tu cuenta con las notificaciones familiares.",
     tip: "Solo necesitas hacerlo una vez después de contratar.",
   },
   {
     n: 6,
     title: "Uso diario — ya estás protegido",
-    desc: "El adulto mayor usa el botón rojo SOS si necesita ayuda. Si hay una caída, el celular vibra y suena 30 segundos: puede cancelar si está bien; si no, la familia es avisada al instante.",
+    desc: "El adulto mayor usa el botón rojo SOS si necesita ayuda. Si el celular detecta una posible caída, muestra una cuenta de 30 segundos, vibra y suena en los últimos 15. La persona puede cancelar. Si la cuenta llega a cero, la app avisa a los guardianes.",
     tip: "Mantén el celular con batería y conexión a internet cuando sea posible.",
   },
 ];
@@ -263,8 +263,8 @@ function GuiaPage() {
                 { icon: Users, label: "Guardianes familiares", color: GREEN },
                 { icon: MapPin, label: "GPS activado", color: "#f59e0b" },
                 { icon: Shield, label: "Sensor de caídas", color: PETROL },
-                { icon: Bell, label: "Prueba segura (simulacro)", color: RED },
-                { icon: MessageCircle, label: 'Activar WhatsApp (escribe ACTIVAR)', color: "#25D366" },
+                { icon: Bell, label: "Primera pulsación: práctica guiada", color: RED },
+                { icon: MessageCircle, label: "ACTIVAR o cualquier mensaje", color: "#25D366" },
               ].map(({ icon: Icon, label, color }) => (
                 <div
                   key={label}
