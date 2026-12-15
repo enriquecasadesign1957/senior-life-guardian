@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { isInternational } from "@/lib/market";
-import { CASCADE_MARKETING_SUMMARY } from "@/lib/emergency-cascade-timing";
 import {
   ArrowRight,
   CheckCircle2,
@@ -79,7 +78,7 @@ const STEPS = [
     n: 4,
     title: "Configura la protección y haz la primera pulsación",
     desc: "Dentro de la app: crea un PIN de 4 dígitos, acepta el permiso de ubicación y agrega a tus familiares guardianes. Haz la primera pulsación del botón rojo durante la instalación, con tu familiar al lado. Es una práctica guiada: la app activa la ubicación y WhatsApp, y no avisa a nadie. Desde la segunda pulsación, el botón envía la alerta real.",
-    tip: `Hasta 3 guardianes. Alertas: ${CASCADE_MARKETING_SUMMARY}`,
+    tip: "Al pulsar y confirmar el envío tienes 3 segundos para cancelar. Después, Senior Safe avisa por SMS a tus guardianes de inmediato, por WhatsApp unos 15 segundos más tarde y, si nadie confirma, llama por teléfono hacia el minuto, a un guardián por vez.",
   },
   {
     n: 5,

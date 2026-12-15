@@ -34,8 +34,27 @@ Responda RECIBIDO si va en camino.
 Central Senior Safe · IA supervisando el caso.`;
 }
 
-export function buildSimulatorLogScript(category: EmergencyCategory): Omit<SimulatorLogEntry, "id">[] {
+export function buildSimulatorLogScript(
+  category: EmergencyCategory,
+  options?: { smsFirst?: boolean },
+): Omit<SimulatorLogEntry, "id">[] {
   const tipo = emergencyCategoryMessageLine(category);
+  const whatsapp = {
+    offsetMs: 2000,
+    clock: "00:02",
+    message: "WhatsApp enviado con éxito al Contacto 1 (Hijo/a — Carmen R.)",
+    status: "success" as const,
+    actionLabel: "Ver mensaje simulado",
+  };
+  const sms = {
+    offsetMs: 2000,
+    clock: "00:02",
+    message: options?.smsFirst
+      ? "SMS enviado con éxito al Contacto 2 (Cuidador — Pedro M.)"
+      : "SMS de respaldo enviado con éxito al Contacto 2 (Cuidador — Pedro M.)",
+    status: "success" as const,
+  };
+  const channels = options?.smsFirst ? [sms, whatsapp] : [whatsapp, sms];
   return [
   {
     offsetMs: 0,
@@ -55,19 +74,7 @@ export function buildSimulatorLogScript(category: EmergencyCategory): Omit<Simul
     message: "Alerta enviada a Central Senior Safe con Inteligencia Artificial.",
     status: "success",
   },
-  {
-    offsetMs: 2000,
-    clock: "00:02",
-    message: "WhatsApp enviado con éxito al Contacto 1 (Hijo/a — Carmen R.)",
-    status: "success",
-    actionLabel: "Ver mensaje simulado",
-  },
-  {
-    offsetMs: 2000,
-    clock: "00:02",
-    message: "SMS de respaldo enviado con éxito al Contacto 2 (Cuidador — Pedro M.)",
-    status: "success",
-  },
+  ...channels,
   {
     offsetMs: 3000,
     clock: "00:03",

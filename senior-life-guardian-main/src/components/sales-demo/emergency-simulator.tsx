@@ -68,6 +68,8 @@ type EmergencySimulatorProps = {
   priorityMobile?: boolean;
   /** Texto bajo «¿Qué tipo de ayuda necesitas?» en la pantalla del adulto mayor. */
   categoryHint?: string;
+  /** En /como-funciona el registro muestra SMS y después WhatsApp, con los mismos segundos comprimidos. */
+  smsFirst?: boolean;
 };
 
 export function EmergencySimulator({
@@ -76,6 +78,7 @@ export function EmergencySimulator({
   showConversionTrigger = false,
   priorityMobile = false,
   categoryHint = "Toca una opción y avisaremos a tu familia al instante.",
+  smsFirst = false,
 }: EmergencySimulatorProps) {
   const showPageIntro = showIntro ?? !embedded;
   const [phase, setPhase] = useState<Phase>("idle");
@@ -140,7 +143,7 @@ export function EmergencySimulator({
 
       schedule(() => {
         setPhase("running");
-        const entries: SimulatorLogEntry[] = buildSimulatorLogScript(category).map((row, index) => ({
+        const entries: SimulatorLogEntry[] = buildSimulatorLogScript(category, { smsFirst }).map((row, index) => ({
           ...row,
           id: `log-${index}`,
         }));
@@ -155,7 +158,7 @@ export function EmergencySimulator({
         }
       }, SIMULATOR_SENDING_MS);
     },
-    [clearTimers, phase, schedule],
+    [clearTimers, phase, schedule, smsFirst],
   );
 
   const sosDisabled = phase !== "idle";
