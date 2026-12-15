@@ -4,6 +4,7 @@
  */
 
 import { PRODUCTION_SITE_URL } from "@/lib/app-url";
+import { maskPaymentToken, maskPaymentUrl, redactPaymentSecrets } from "@/lib/payment-log";
 
 function envValue(name: string): string {
   return process.env[name]?.trim() || "";
@@ -221,7 +222,7 @@ export async function createWebpayPlusTransaction(
   const body = parseJsonBody(text);
 
   if (!res.ok) {
-    console.error("[transbank] create failed", res.status, body);
+    console.error("[transbank] create failed", res.status, redactPaymentSecrets(body));
     const msg =
       (typeof body.error_message === "string" && body.error_message) ||
       (typeof body.message === "string" && body.message) ||
@@ -233,15 +234,15 @@ export async function createWebpayPlusTransaction(
   const url = typeof body.url === "string" ? body.url : "";
 
   if (!token || !url) {
-    console.error("[transbank] create missing token/url", body);
+    console.error("[transbank] create missing token/url", redactPaymentSecrets(body));
     throw new Error("Transbank no devolvió token ni URL de redirección");
   }
 
   console.log(
     "\n===== TOKEN TRANSBANK (token_ws) =====\n",
-    token,
+    maskPaymentToken(token),
     "\n===== URL PASARELA WEBPAY =====\n",
-    url,
+    maskPaymentUrl(url),
     "\n====================================\n",
   );
 
@@ -268,7 +269,7 @@ export async function confirmWebpayPlusTransaction(
 
   console.log(
     "\n===== TOKEN TRANSBANK DE PRUEBA (confirm) =====\n",
-    token,
+    maskPaymentToken(token),
     "\n=============================================\n",
   );
 

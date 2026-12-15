@@ -7,6 +7,7 @@ import { confirmWebpayTransaction, mockApproveWebpay } from "@/lib/webpay.functi
 import { markRequiresPwaInstall, persistSignupHandoff } from "@/lib/post-payment";
 import { PostPaymentInstallScreen } from "@/components/post-payment-install-screen";
 import type { PostPaymentInstallNotifyResult } from "@/lib/post-payment-install-notify";
+import { maskPaymentToken } from "@/lib/payment-log";
 import { seniorSafeWhatsAppMeUrl } from "@/lib/twilio";
 
 type SearchParams = {
@@ -16,10 +17,14 @@ type SearchParams = {
   TBK_ID_SESION?: string;
 };
 
-/** Imprime token_ws en la terminal del servidor (dev) para el formulario de validación Transbank. */
+/** Imprime solo los últimos 4 caracteres del token_ws. El cobro usa el valor completo. */
 function logTransbankTestToken(token_ws: string | undefined | null) {
   if (!token_ws) return;
-  console.log("\n===== TOKEN TRANSBANK DE PRUEBA =====\n", token_ws, "\n====================================\n");
+  console.log(
+    "\n===== TOKEN TRANSBANK DE PRUEBA =====\n",
+    maskPaymentToken(token_ws),
+    "\n====================================\n",
+  );
 }
 
 export const Route = createFileRoute("/webpay/retorno")({
