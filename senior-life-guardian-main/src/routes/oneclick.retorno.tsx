@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/site-layout";
 import { finishOneclickCheckout } from "@/lib/oneclick.functions";
+import { isOneclickInscriptionAbandoned } from "@/lib/oneclick-return";
 import {
   mapOneclickCheckoutToVoucher,
   ONECLICK_VALIDATION_VOUCHER,
@@ -24,10 +25,12 @@ import { seniorSafeWhatsAppMeUrl } from "@/lib/twilio";
 
 type SearchParams = {
   TBK_TOKEN?: string;
+  TBK_ORDEN_COMPRA?: string;
+  TBK_ID_SESION?: string;
   validacion_voucher?: "1" | "0";
 };
 
-type PageState = "loading" | "success" | "failed";
+type PageState = "loading" | "success" | "failed" | "cancelled";
 
 const DEEP = "var(--brand-petrol-deep)";
 const GREEN = "#16a34a";
@@ -193,9 +196,11 @@ function OneclickReturnPage() {
 
   const isValidationPreview = search.validacion_voucher === "1";
 
-  const [pageState, setPageState] = useState<PageState>(
-    isValidationPreview ? "success" : "loading",
-  );
+  const [pageState, setPageState] = useState<PageState>(() => {
+    if (isValidationPreview) return "success";
+    if (isOneclickInscriptionAbandoned(search)) return "cancelled";
+    return "loading";
+  });
   const [voucher, setVoucher] = useState<OneclickVoucherDisplay | null>(
     isValidationPreview ? { ...ONECLICK_VALIDATION_VOUCHER } : null,
   );
@@ -210,6 +215,11 @@ function OneclickReturnPage() {
     let cancelled = false;
 
     (async () => {
+      if (isOneclickInscriptionAbandoned(search)) {
+        if (!cancelled) setPageState("cancelled");
+        return;
+      }
+
       if (!search.TBK_TOKEN) {
         if (!cancelled) setPageState("failed");
         return;
@@ -257,7 +267,7 @@ function OneclickReturnPage() {
     return () => {
       cancelled = true;
     };
-  }, [isValidationPreview, search.TBK_TOKEN, finish]);
+  }, [isValidationPreview, search.TBK_TOKEN, search.TBK_ORDEN_COMPRA, search.TBK_ID_SESION, finish]);
 
   const resolvedVoucher = useMemo(() => {
     if (isValidationPreview) return { ...ONECLICK_VALIDATION_VOUCHER };
@@ -294,6 +304,38 @@ function OneclickReturnPage() {
                 <p className="mt-2 text-muted-foreground">
                   Procesando inscripción Oneclick Mall con Transbank. No cierres esta ventana.
                 </p>
+              </>
+            )}
+
+            {pageState === "cancelled" && (
+              <>
+                <div
+                  className="w-16 h-16 mx-auto rounded-full flex items-center justify-center"
+                  style={{ background: "color-mix(in oklab, #dc2626 12%, white)" }}
+                >
+                  <XCircle className="w-10 h-10 text-destructive" />
+                </div>
+                <h1 className="mt-6 text-3xl font-bold text-foreground">
+                  Cancelaste la inscripción. Puedes volver a intentarlo cuando quieras.
+                </h1>
+                <div className="mt-7 grid sm:grid-cols-2 gap-3">
+                  <Link
+                    to="/checkout"
+                    search={{ mode: "contratar" } as never}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-white font-bold shadow-xl"
+                    style={{ background: DEEP }}
+                  >
+                    Reintentar
+                  </Link>
+                  <a
+                    href={seniorSafeWhatsAppMeUrl("Hola Senior Safe, tuve un problema con mi pago")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground"
+                  >
+                    <MessageCircle className="w-5 h-5" style={{ color: "#25D366" }} /> WhatsApp
+                  </a>
+                </div>
               </>
             )}
 
@@ -342,6 +384,8 @@ function OneclickReturnPage() {
 export const Route = createFileRoute("/oneclick/retorno")({
   validateSearch: (s: Record<string, unknown>): SearchParams => ({
     TBK_TOKEN: typeof s.TBK_TOKEN === "string" ? s.TBK_TOKEN : undefined,
+    TBK_ORDEN_COMPRA: typeof s.TBK_ORDEN_COMPRA === "string" ? s.TBK_ORDEN_COMPRA : undefined,
+    TBK_ID_SESION: typeof s.TBK_ID_SESION === "string" ? s.TBK_ID_SESION : undefined,
     validacion_voucher:
       s.validacion_voucher === "1" || s.validacion_voucher === "0"
         ? s.validacion_voucher
