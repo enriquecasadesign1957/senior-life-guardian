@@ -5,7 +5,6 @@ import { BlogArticleEnd } from "@/components/blog-article-end";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { getBlogPost, formatBlogDate, blogPostPath, articlePublishedTime } from "@/lib/blog";
-import { CASCADE_MARKETING_SUMMARY } from "@/lib/emergency-cascade-timing";
 import { PLAN, checkoutUrl, formatPlanPrice } from "@/lib/plans";
 import {
   blogArticleJsonLd,
@@ -226,9 +225,10 @@ function BlogArticlePage() {
                 y escalar cuando nadie responde.
               </P>
               <P>
-                Imagina que tu mamá activa el SOS. Senior Safe envía la alerta por SMS, WhatsApp y
-                notificación a los guardianes definidos por la familia. Usar varios canales aumenta
-                la resiliencia: {CASCADE_MARKETING_SUMMARY}
+                Imagina que tu mamá activa el SOS. Al pulsar y confirmar el envío tienes 3
+                segundos para cancelar. Después, Senior Safe avisa por SMS a tus guardianes de
+                inmediato, por WhatsApp unos 15 segundos más tarde y, si nadie confirma, llama por
+                teléfono hacia el minuto, a un guardián por vez.
               </P>
               <P>
                 Si el aviso no recibe respuesta, el escalamiento por voz cobra especial
@@ -381,7 +381,10 @@ function BlogArticlePage() {
                   Activa una alarma SOS que sí responde
                 </h3>
                 <p className="mt-3 text-lg leading-relaxed tracking-wide text-muted-foreground">
-                  Plan Único desde ${formatPlanPrice(PLAN.monthly)}/mes, sin permanencia. {CASCADE_MARKETING_SUMMARY}
+                  Plan Único desde ${formatPlanPrice(PLAN.monthly)}/mes, sin permanencia. Al pulsar y
+                  confirmar el envío tienes 3 segundos para cancelar. Después, Senior Safe avisa
+                  por SMS a tus guardianes de inmediato, por WhatsApp unos 15 segundos más tarde y,
+                  si nadie confirma, llama por teléfono hacia el minuto, a un guardián por vez.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
