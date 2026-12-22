@@ -10,6 +10,7 @@ import post_pay_per_alert_cutting_on_call_costs from "../../content/blog/pay-per
 import post_reducing_alert_fatigue_voice_ack_grafana_webhooks from "../../content/blog/reducing-alert-fatigue-voice-ack-grafana-webhooks.json";
 import post_reducing_on_call_latency_with_wakeup_dev_voice_first_alerting_from_grafana from "../../content/blog/reducing-on-call-latency-with-wakeup-dev-voice-first-alerting-from-grafana.json";
 import post_reducing_uptimerobot_alert_fatigue_with_voice_ack_and_unlimited_seat_on_call from "../../content/blog/reducing-uptimerobot-alert-fatigue-with-voice-ack-and-unlimited-seat-on-call.json";
+import post_state_change_only_voice_alerts from "../../content/blog/state-change-only-voice-alerts.json";
 import post_unifying_grafana_uptimerobot_webhooks_unlimited_seat_on_call from "../../content/blog/unifying-grafana-uptimerobot-webhooks-unlimited-seat-on-call.json";
 import post_uptimerobot_webhook_wakeupdev_voice_escalation from "../../content/blog/uptimerobot-webhook-wakeupdev-voice-escalation.json";
 import post_uptimerobot_webhooks_to_wakeup_dev_zero_downtime_alerting from "../../content/blog/uptimerobot-webhooks-to-wakeup-dev-zero-downtime-alerting.json";
@@ -28,6 +29,7 @@ export const generatedPosts: GeneratedPost[] = [
   post_reducing_alert_fatigue_voice_ack_grafana_webhooks as GeneratedPost,
   post_reducing_on_call_latency_with_wakeup_dev_voice_first_alerting_from_grafana as GeneratedPost,
   post_reducing_uptimerobot_alert_fatigue_with_voice_ack_and_unlimited_seat_on_call as GeneratedPost,
+  post_state_change_only_voice_alerts as GeneratedPost,
   post_unifying_grafana_uptimerobot_webhooks_unlimited_seat_on_call as GeneratedPost,
   post_uptimerobot_webhook_wakeupdev_voice_escalation as GeneratedPost,
   post_uptimerobot_webhooks_to_wakeup_dev_zero_downtime_alerting as GeneratedPost,
