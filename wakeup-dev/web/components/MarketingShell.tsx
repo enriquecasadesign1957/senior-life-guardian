@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { GitHubLoginButton } from "@/components/GitHubLoginButton";
+import { ToolsCafeBadge } from "@/components/ToolsCafeBadge";
 
 const FOOTER_LINKS = [
   { href: "/what-is-wakeup-dev", label: "What is WakeUp Dev" },
@@ -45,6 +46,9 @@ export function MarketingFooter() {
           <p className="mt-3 max-w-sm text-xs leading-relaxed text-zinc-500">
             WakeUp Dev — pay per alert, not per seat.
           </p>
+          <div className="mt-4">
+            <ToolsCafeBadge />
+          </div>
         </div>
         <ul className="flex flex-col gap-2 text-sm text-zinc-400">
           {FOOTER_LINKS.map((link) => (
