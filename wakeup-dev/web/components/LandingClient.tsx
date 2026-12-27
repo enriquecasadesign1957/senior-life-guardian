@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import { GitHubLoginButton } from "@/components/GitHubLoginButton";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ToolsCafeBadge } from "@/components/ToolsCafeBadge";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ProChileCheckout } from "@/components/ProChileCheckout";
 import { IntlProCheckout } from "@/components/IntlProCheckout";
@@ -706,6 +707,7 @@ export function LandingClient({
                   alt="Fazier badge"
                 />
               </a>
+              <ToolsCafeBadge />
             </div>
           </div>
           <ul className="flex flex-col gap-2 text-sm text-zinc-400">
