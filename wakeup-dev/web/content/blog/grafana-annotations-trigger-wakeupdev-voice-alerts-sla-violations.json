@@ -1,0 +1,68 @@
+{
+  "slug": "grafana-annotations-trigger-wakeupdev-voice-alerts-sla-violations",
+  "title": "Triggering WakeUp Dev Voice Alerts from Grafana Annotations for SLA Violations",
+  "description": "Use Grafana annotations to fire WakeUp Dev voice alerts when SLA thresholds are breached, reducing fatigue and keeping on‑call teams focused.",
+  "keywords": [
+    "grafana",
+    "slo",
+    "oncall",
+    "voicealert",
+    "automation"
+  ],
+  "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=900&q=80",
+  "dateIso": "2026-12-29",
+  "dateLabel": "December 29, 2026",
+  "author": "Enrique Drack",
+  "topic": "Triggering WakeUp Dev Voice Alerts from Grafana Annotations for SLA Violations",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Why Annotations Matter"
+    },
+    {
+      "type": "p",
+      "text": "Grafana annotations are lightweight, declarative markers that can be created automatically by alert rules or manually by operators. When an SLA violation occurs, the annotation can carry context—service name, region, and severity—without cluttering the dashboard. By routing only these annotations to WakeUp Dev, you keep the voice channel reserved for the most critical events."
+    },
+    {
+      "type": "h2",
+      "text": "Implementation Steps"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Create an alert rule that triggers on SLA breach and writes an annotation to the dashboard.",
+        "Configure the Grafana webhook to POST the annotation payload to a Cloudflare Worker.",
+        "The Worker validates the payload, enriches it with metadata, and forwards it to WakeUp Dev via the /v1/alert endpoint.",
+        "Twilio receives the webhook, initiates a voice cascade, and presents a digit‑1 ACK to the on‑call engineer."
+      ]
+    },
+    {
+      "type": "code",
+      "code": "curl -X POST https://api.wakeupdev.com/v1/alert \\\n-H \"Content-Type: application/json\" \\\n-H \"x-api-key: YOUR_API_KEY\" \\\n-d '{\n  \"title\": \"SLA Violation: 99.9% Uptime\",\n  \"message\": \"Service X has dropped below SLA threshold.\",\n  \"severity\": \"critical\",\n  \"metadata\": {\n    \"service\": \"X\",\n    \"region\": \"us-east-1\",\n    \"timestamp\": \"2024-12-29T12:00:00Z\"\n  }\n}'"
+    },
+    {
+      "type": "code",
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Gather numDigits=\"1\" action=\"/ack\" method=\"POST\">\n    <Say>Alert: SLA violation. Press 1 to acknowledge.</Say>\n  </Gather>\n  <Say>We are calling back.</Say>\n  <Dial>+15551234567</Dial>\n</Response>"
+    },
+    {
+      "type": "h2",
+      "text": "Reducing Alert Fatigue"
+    },
+    {
+      "type": "p",
+      "text": "Because annotations are state‑change only, duplicate alerts are avoided. The voice channel is engaged only when the annotation is created, and the digit‑1 ACK ensures that the engineer has consciously acknowledged the incident. Unlimited seats mean every team member can receive the alert without additional cost, and pay‑per‑alert pricing keeps the budget predictable."
+    },
+    {
+      "type": "h2",
+      "text": "Final Thoughts"
+    },
+    {
+      "type": "p",
+      "text": "By leveraging Grafana annotations, WakeUp Dev’s unlimited‑seat model, and Twilio’s voice cascade, you can deliver focused, actionable alerts that respect the on‑call engineer’s time. The result is a lean alerting pipeline that scales with your microservices architecture."
+    },
+    {
+      "type": "discussion",
+      "text": "*Peer question:* How do you currently filter out non‑critical annotations before they reach your on‑call system?"
+    }
+  ]
+}

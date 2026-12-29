@@ -4,6 +4,7 @@ import post_context_rich_voice_escalations_via_grafana_webhooks from "../../cont
 import post_dynamic_voice_escalation_grafana_wakeupdev from "../../content/blog/dynamic-voice-escalation-grafana-wakeupdev.json";
 import post_dynamic_voice_routing_by_alert_severity_grafana_webhooks from "../../content/blog/dynamic-voice-routing-by-alert-severity-grafana-webhooks.json";
 import post_eliminating_per_seat_costs_with_wakeup_devs_unlimited_seat_on_call from "../../content/blog/eliminating-per-seat-costs-with-wakeup-devs-unlimited-seat-on-call.json";
+import post_grafana_annotations_trigger_wakeupdev_voice_alerts_sla_violations from "../../content/blog/grafana-annotations-trigger-wakeupdev-voice-alerts-sla-violations.json";
 import post_grafana_voice_alerting_wakeupdev from "../../content/blog/grafana-voice-alerting-wakeupdev.json";
 import post_optimizing_grafana_alert_routing from "../../content/blog/optimizing-grafana-alert-routing.json";
 import post_pay_per_alert_cutting_on_call_costs from "../../content/blog/pay-per-alert-cutting-on-call-costs.json";
@@ -23,6 +24,7 @@ export const generatedPosts: GeneratedPost[] = [
   post_dynamic_voice_escalation_grafana_wakeupdev as GeneratedPost,
   post_dynamic_voice_routing_by_alert_severity_grafana_webhooks as GeneratedPost,
   post_eliminating_per_seat_costs_with_wakeup_devs_unlimited_seat_on_call as GeneratedPost,
+  post_grafana_annotations_trigger_wakeupdev_voice_alerts_sla_violations as GeneratedPost,
   post_grafana_voice_alerting_wakeupdev as GeneratedPost,
   post_optimizing_grafana_alert_routing as GeneratedPost,
   post_pay_per_alert_cutting_on_call_costs as GeneratedPost,
