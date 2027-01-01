@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   AlertTriangle,
@@ -16,6 +16,8 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { getFamilyDashboard } from "@/lib/family-portal.functions";
+import { getFamilyLocationRequest, requestFamilyLocation } from "@/lib/location-request.functions";
+import { LOCATION_REQUEST_TTL_MS } from "@/lib/location-request";
 import {
   clearFamilyPortalSession,
   readFamilyPortalSession,
@@ -40,6 +42,24 @@ function FamilyDashboard() {
   const [data, setData] = useState<Awaited<ReturnType<typeof loadDashboard>> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const requestLocation = useServerFn(requestFamilyLocation);
+  const readLocationRequest = useServerFn(getFamilyLocationRequest);
+  const [locationBusy, setLocationBusy] = useState(false);
+  const [locationNote, setLocationNote] = useState<string | null>(null);
+  const [requestedPoint, setRequestedPoint] = useState<{
+    lat: number;
+    lng: number;
+    at: string;
+    source: "fresh" | "last_known";
+  } | null>(null);
+  const locationRequestAlive = useRef(true);
+
+  useEffect(() => {
+    locationRequestAlive.current = true;
+    return () => {
+      locationRequestAlive.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     const stored = readFamilyPortalSession();
@@ -63,10 +83,7 @@ function FamilyDashboard() {
           },
         });
         if (alive) {
-          if (
-            res.contract_signup_id !== session.contract_signup_id ||
-            res.session?.token
-          ) {
+          if (res.contract_signup_id !== session.contract_signup_id || res.session?.token) {
             const next = writeFamilyPortalSession({
               ...session,
               contract_signup_id: res.contract_signup_id,
@@ -106,6 +123,84 @@ function FamilyDashboard() {
   const handleLogout = () => {
     clearFamilyPortalSession();
     navigate({ to: "/familia", search: { redirect: undefined }, replace: true });
+  };
+
+  const handleRequestLocation = async () => {
+    if (!session || locationBusy) return;
+    setLocationBusy(true);
+    setLocationNote("Pidiendo la ubicación al teléfono…");
+    setRequestedPoint(null);
+    try {
+      const started = await requestLocation({
+        data: {
+          family_member_id: session.family_member_id,
+          contract_signup_id: session.contract_signup_id,
+          session_token: session.token,
+        },
+      });
+      const deadline = Date.now() + LOCATION_REQUEST_TTL_MS;
+      let latest = started.request;
+      let lastKnown = started.lastKnown;
+      while (latest.status === "pending" && Date.now() < deadline && locationRequestAlive.current) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        if (!locationRequestAlive.current) return;
+        const polled = await readLocationRequest({
+          data: {
+            family_member_id: session.family_member_id,
+            contract_signup_id: session.contract_signup_id,
+            session_token: session.token,
+            request_id: latest.id,
+          },
+        });
+        latest = polled.request;
+        lastKnown = polled.lastKnown;
+      }
+
+      if (!locationRequestAlive.current) return;
+
+      if (
+        latest.status === "fulfilled" &&
+        latest.lat != null &&
+        latest.lng != null &&
+        latest.fulfilled_at
+      ) {
+        setRequestedPoint({
+          lat: latest.lat,
+          lng: latest.lng,
+          at: latest.fulfilled_at,
+          source: latest.source === "fresh" ? "fresh" : "last_known",
+        });
+        setLocationNote(
+          latest.source === "fresh"
+            ? `Ubicación nueva, leída a las ${formatClock(latest.fulfilled_at)}.`
+            : `El teléfono no entregó una lectura nueva. Esta es la última ubicación conocida, de las ${formatClock(latest.fulfilled_at)}.`,
+        );
+        return;
+      }
+
+      if (lastKnown) {
+        setRequestedPoint({
+          lat: lastKnown.lat,
+          lng: lastKnown.lng,
+          at: lastKnown.at,
+          source: "last_known",
+        });
+        setLocationNote(
+          `No llegó una lectura nueva. Esta es la última ubicación conocida, de hace ${timeAgo(new Date(lastKnown.at))}.`,
+        );
+        return;
+      }
+
+      setLocationNote(
+        "No pudimos obtener la ubicación. Pide al adulto mayor que abra Senior Safe y vuelve a intentarlo.",
+      );
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "No pudimos pedir la ubicación.";
+      setLocationNote(message);
+      toast.error(message);
+    } finally {
+      setLocationBusy(false);
+    }
   };
 
   if (loading && !data) {
@@ -261,11 +356,7 @@ function FamilyDashboard() {
         {/* Métricas dispositivo */}
         <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <Metric icon={Clock} label={connectionLabel} value={lastSeen ? timeAgo(lastSeen) : "—"} />
-          <Metric
-            icon={Battery}
-            label="Batería"
-            value={batteryLabel}
-          />
+          <Metric icon={Battery} label="Batería" value={batteryLabel} />
           <Metric
             icon={MapPin}
             label="GPS"
@@ -273,25 +364,75 @@ function FamilyDashboard() {
               device?.gps_enabled ? "Activo" : device?.gps_enabled === false ? "Desactivado" : "—"
             }
           />
-          <Metric
-            icon={WifiOff}
-            label="Internet"
-            value={internetLabel}
-          />
+          <Metric icon={WifiOff} label="Internet" value={internetLabel} />
         </section>
 
-        {/* Última ubicación */}
-        {device?.last_lat != null && device?.last_lng != null && (
-          <section className="bg-white rounded-2xl p-4 shadow-sm">
-            <h2 className="font-bold mb-3">Última ubicación conocida</h2>
-            <LocationMap
-              lat={device.last_lat}
-              lng={device.last_lng}
-              label={senior?.nombre ?? "Ubicación"}
-              markerColor={status === "alert" ? "#dc2626" : "#16a34a"}
-            />
-          </section>
-        )}
+        {/* Ubicación a pedido */}
+        <section className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="font-bold">Ubicación</h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Pide la ubicación cuando la necesites. El mapa muestra el punto y la hora de esa
+                lectura.
+              </p>
+            </div>
+            <Button
+              size="sm"
+              className="shrink-0 self-start"
+              onClick={() => void handleRequestLocation()}
+              disabled={locationBusy || !session}
+            >
+              {locationBusy ? (
+                <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+              ) : (
+                <MapPin className="w-4 h-4 mr-1" />
+              )}
+              Ver ubicación ahora
+            </Button>
+          </div>
+          {locationNote && <p className="text-sm text-foreground">{locationNote}</p>}
+          {requestedPoint ? (
+            <>
+              <LocationMap
+                lat={requestedPoint.lat}
+                lng={requestedPoint.lng}
+                label={senior?.nombre ?? "Ubicación"}
+                markerColor={requestedPoint.source === "fresh" ? "#16a34a" : "#64748b"}
+              />
+              <a
+                href={locationShareUrl(
+                  requestedPoint.lat,
+                  requestedPoint.lng,
+                  senior?.nombre ?? undefined,
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs text-primary underline"
+              >
+                Abrir en el mapa del teléfono
+              </a>
+            </>
+          ) : device?.last_lat != null && device?.last_lng != null ? (
+            <>
+              <p className="text-xs text-muted-foreground">
+                Última ubicación conocida
+                {device.updated_at ? `, de hace ${timeAgo(new Date(device.updated_at))}` : ""}.
+              </p>
+              <LocationMap
+                lat={device.last_lat}
+                lng={device.last_lng}
+                label={senior?.nombre ?? "Ubicación"}
+                markerColor={status === "alert" ? "#dc2626" : "#16a34a"}
+              />
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Todavía no hay una ubicación guardada. Cuando la app del adulto mayor reporte GPS,
+              podrás pedirla aquí.
+            </p>
+          )}
+        </section>
 
         {/* Historial */}
         <section className="bg-white rounded-2xl p-4 shadow-sm">
@@ -376,6 +517,14 @@ function eventLabel(e: string) {
     default:
       return e;
   }
+}
+
+function formatClock(iso: string): string {
+  return new Date(iso).toLocaleTimeString("es-CL", {
+    timeZone: "America/Santiago",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 function timeAgo(d: Date): string {
