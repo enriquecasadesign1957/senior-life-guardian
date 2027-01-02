@@ -13,6 +13,7 @@ export type DeviceStatusRow = {
   app_version: string | null;
   last_lat: number | null;
   last_lng: number | null;
+  last_location_at?: string | null;
   updated_at?: string | null;
 };
 
@@ -22,7 +23,13 @@ export type AlertActivityRow = {
   gps_lng: number | null;
 };
 
-export type FamilyVisualStatus = "alert" | "disconnected" | "no_gps" | "ok" | "no_data" | "inactive";
+export type FamilyVisualStatus =
+  | "alert"
+  | "disconnected"
+  | "no_gps"
+  | "ok"
+  | "no_data"
+  | "inactive";
 
 export type FamilyDeviceView = {
   device: DeviceStatusRow | null;
@@ -78,6 +85,8 @@ export function buildFamilyDeviceView(
       app_version: null,
       last_lat: lastAlert.gps_lat ?? null,
       last_lng: lastAlert.gps_lng ?? null,
+      last_location_at:
+        lastAlert.gps_lat != null && lastAlert.gps_lng != null ? lastAlert.created_at : null,
     };
   } else if (device && lastActivityAt && device.last_seen_at !== lastActivityAt) {
     device = {
@@ -88,6 +97,9 @@ export function buildFamilyDeviceView(
         (lastAlert?.gps_lat != null && lastAlert?.gps_lng != null ? true : null),
       last_lat: device.last_lat ?? lastAlert?.gps_lat ?? null,
       last_lng: device.last_lng ?? lastAlert?.gps_lng ?? null,
+      last_location_at:
+        device.last_location_at ??
+        (device.last_lat == null && lastAlert?.gps_lat != null ? lastAlert.created_at : null),
     };
   }
 

@@ -495,7 +495,7 @@ function AppHome() {
     appVersion: "pwa-1.0",
     enabled: !!userId,
   });
-  useLocationRequestResponder(userId);
+  useLocationRequestResponder(userId, setLastCoords);
 
   const liveBatteryLevel = useLiveBatteryLevel(!!userId);
 

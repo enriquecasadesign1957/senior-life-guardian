@@ -444,7 +444,7 @@ export const getFamilyDashboard = createServerFn({ method: "POST" })
       supabaseAdmin
         .from("device_status")
         .select(
-          "last_seen_at, battery_level, gps_enabled, internet_connected, app_version, last_lat, last_lng, updated_at",
+          "last_seen_at, battery_level, gps_enabled, internet_connected, app_version, last_lat, last_lng, last_location_at, updated_at",
         )
         .eq("contract_signup_id", signupId)
         .maybeSingle(),
@@ -477,11 +477,12 @@ export const getFamilyDashboard = createServerFn({ method: "POST" })
           last_lat: lastAlert.gps_lat ?? null,
           last_lng: lastAlert.gps_lng ?? null,
           internet_connected: true,
+          locationWrite: lastAlert.gps_lat != null && lastAlert.gps_lng != null,
         });
         const { data: refreshed } = await supabaseAdmin
           .from("device_status")
           .select(
-            "last_seen_at, battery_level, gps_enabled, internet_connected, app_version, last_lat, last_lng, updated_at",
+            "last_seen_at, battery_level, gps_enabled, internet_connected, app_version, last_lat, last_lng, last_location_at, updated_at",
           )
           .eq("contract_signup_id", signupId)
           .maybeSingle();

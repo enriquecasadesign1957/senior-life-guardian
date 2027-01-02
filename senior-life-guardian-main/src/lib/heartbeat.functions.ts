@@ -26,8 +26,9 @@ export const upsertHeartbeat = createServerFn({ method: "POST" })
       // Si el ping llegó al servidor, hay conexión a internet.
       internet_connected: data.internet_connected ?? true,
       app_version: data.app_version ?? null,
-      last_lat: data.last_lat ?? null,
-      last_lng: data.last_lng ?? null,
+      ...(typeof data.last_lat === "number" && typeof data.last_lng === "number"
+        ? { last_lat: data.last_lat, last_lng: data.last_lng }
+        : {}),
     });
     return result;
   });

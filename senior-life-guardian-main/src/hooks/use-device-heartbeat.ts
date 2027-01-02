@@ -92,8 +92,9 @@ export function useDeviceHeartbeat({
             gps_enabled: gpsRef.current,
             internet_connected: readInternetConnected(),
             app_version: appVersionRef.current,
-            last_lat: coordsRef.current?.lat ?? null,
-            last_lng: coordsRef.current?.lng ?? null,
+            ...(coordsRef.current
+              ? { last_lat: coordsRef.current.lat, last_lng: coordsRef.current.lng }
+              : {}),
           },
         });
       } catch (err) {

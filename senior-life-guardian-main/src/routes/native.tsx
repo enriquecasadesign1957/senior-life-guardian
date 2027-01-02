@@ -252,7 +252,7 @@ function NativeApp() {
     appVersion: "native-apk-2",
     enabled: !!userId,
   });
-  useLocationRequestResponder(userId);
+  useLocationRequestResponder(userId, setLastCoords);
 
   const liveBatteryLevel = useLiveBatteryLevel(!!userId);
 

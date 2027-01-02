@@ -411,6 +411,7 @@ export const sendEmergencyAlert = createServerFn({ method: "POST" })
         last_lat: resolvedGps?.lat ?? null,
         last_lng: resolvedGps?.lng ?? null,
         internet_connected: true,
+        locationWrite: resolvedGps != null,
       });
     } catch (e) {
       console.error("[emergency] device_status sync failed:", e);
