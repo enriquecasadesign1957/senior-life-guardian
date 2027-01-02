@@ -10,7 +10,7 @@ export type DeviceStatusPatch = {
   app_version?: string | null;
   last_lat?: number | null;
   last_lng?: number | null;
-  /** La lectura pedida por el guardián sí reemplaza el punto guardado. */
+  /** Solo la lectura pedida por el guardián reemplaza un punto reciente. */
   locationWrite?: boolean;
 };
 
@@ -27,6 +27,9 @@ type DeviceStatusRow = {
 /** Tras una lectura pedida, un latido con coordenadas viejas no la reemplaza. */
 const FRESH_LOCATION_HOLD_MS = 20_000;
 
+const DEVICE_STATUS_COLUMNS =
+  "battery_level, gps_enabled, internet_connected, app_version, last_lat, last_lng, last_location_at";
+
 function coordsChanged(
   prevLat: number | null,
   prevLng: number | null,
@@ -40,19 +43,23 @@ function pickField<T>(patchValue: T | undefined, existingValue: T | null | undef
   return patchValue !== undefined ? patchValue : (existingValue ?? null);
 }
 
-/** Una fila por adulto mayor. Solo actualiza campos enviados (no borra batería/internet al sincronizar GPS). */
-export async function syncDeviceStatus(patch: DeviceStatusPatch) {
-  const now = patch.last_seen_at ?? new Date().toISOString();
-
-  const { data: existing } = await supabaseAdmin
+async function readDeviceStatus(contractSignupId: string): Promise<DeviceStatusRow | null> {
+  const { data, error } = await supabaseAdmin
     .from("device_status")
-    .select(
-      "battery_level, gps_enabled, internet_connected, app_version, last_lat, last_lng, last_location_at",
-    )
-    .eq("contract_signup_id", patch.contractSignupId)
+    .select(DEVICE_STATUS_COLUMNS)
+    .eq("contract_signup_id", contractSignupId)
     .maybeSingle();
+  if (error) {
+    console.error("[device_status] read failed:", error.message);
+    throw error;
+  }
+  return (data ?? null) as DeviceStatusRow | null;
+}
 
-  const prev = (existing ?? null) as DeviceStatusRow | null;
+/** Una fila por adulto mayor. Solo actualiza campos enviados (no borra batería/internet al sincronizar GPS). */
+export async function syncDeviceStatus(patch: DeviceStatusPatch, attempt = 0) {
+  const now = patch.last_seen_at ?? new Date().toISOString();
+  const prev = await readDeviceStatus(patch.contractSignupId);
   const incomingLat = patch.last_lat;
   const incomingLng = patch.last_lng;
   const hasIncomingCoords =
@@ -86,21 +93,20 @@ export async function syncDeviceStatus(patch: DeviceStatusPatch) {
   };
 
   if (!prev) {
-    const { error } = await supabaseAdmin.from("device_status").upsert(
-      {
-        contract_signup_id: patch.contractSignupId,
-        ...telemetry,
-        last_lat: hasIncomingCoords ? incomingLat : null,
-        last_lng: hasIncomingCoords ? incomingLng : null,
-        last_location_at: hasIncomingCoords ? now : null,
-      },
-      { onConflict: "contract_signup_id" },
-    );
-    if (error) {
+    const { error } = await supabaseAdmin.from("device_status").insert({
+      contract_signup_id: patch.contractSignupId,
+      ...telemetry,
+      last_lat: hasIncomingCoords ? incomingLat : null,
+      last_lng: hasIncomingCoords ? incomingLng : null,
+      last_location_at: hasIncomingCoords ? now : null,
+    });
+    if (!error) return { ok: true as const, at: now };
+    if (error.code !== "23505" || attempt > 0) {
       console.error("[device_status] sync failed:", error.message);
       throw error;
     }
-    return { ok: true as const, at: now };
+    // Otra escritura creó la fila. Releer y actualizar sin pisar el punto guardado.
+    return syncDeviceStatus(patch, attempt + 1);
   }
 
   const { error: telemetryError } = await supabaseAdmin

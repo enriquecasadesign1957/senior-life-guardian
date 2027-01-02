@@ -104,7 +104,6 @@ export const sendWellnessNotice = createServerFn({ method: "POST" })
         last_lng: data.gps?.lng ?? null,
         internet_connected: true,
         app_version: "native-wellness",
-        locationWrite: data.gps != null,
       });
     } catch (e) {
       console.error("[wellness] device_status sync failed:", e);

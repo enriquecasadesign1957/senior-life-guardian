@@ -98,6 +98,13 @@ function NativeApp() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [gpsOk, setGpsOk] = useState(false);
   const [lastCoords, setLastCoords] = useState<{ lat: number; lng: number; accuracy?: number } | null>(null);
+  const coordsSeq = useRef(0);
+  const freshCoordsUntil = useRef(0);
+  const rememberCoords = (coords: { lat: number; lng: number; accuracy?: number }) => {
+    coordsSeq.current += 1;
+    freshCoordsUntil.current = Date.now() + 20_000;
+    setLastCoords(coords);
+  };
   const [locating, setLocating] = useState(false);
   const pendingGpsRef = useRef<Promise<{ lat: number; lng: number; accuracy?: number } | null> | null>(null);
 
@@ -200,12 +207,14 @@ function NativeApp() {
   // 2) Pedir GPS apenas haya sesión + refrescar coordenadas periódicamente
   const requestGps = async (interactive = false) => {
     // En APK pide permiso nativo primero (no depende del bridge web).
+    const seq = ++coordsSeq.current;
     await ensureGeoPermission();
     const { coords, error } = await getCurrentCoordsWithError({
       highAccuracy: true,
       timeoutMs: 15000,
       maximumAgeMs: 30000,
     });
+    if (seq !== coordsSeq.current || Date.now() < freshCoordsUntil.current) return;
     if (coords) {
       setGpsOk(true);
       setLastCoords(coords);
@@ -233,7 +242,7 @@ function NativeApp() {
     const c = await getCurrentCoords({ highAccuracy: false, timeoutMs: 8000, maximumAgeMs: 30000 });
     if (c) {
       setGpsOk(true);
-      setLastCoords(c);
+      rememberCoords(c);
     }
     return c;
   };
@@ -252,7 +261,7 @@ function NativeApp() {
     appVersion: "native-apk-2",
     enabled: !!userId,
   });
-  useLocationRequestResponder(userId, setLastCoords);
+  useLocationRequestResponder(userId, rememberCoords);
 
   const liveBatteryLevel = useLiveBatteryLevel(!!userId);
 
@@ -298,7 +307,7 @@ function NativeApp() {
   const fetchFallGps = useCallback(async () => {
     const gps = await getCurrentCoords({ highAccuracy: true, timeoutMs: 5000, maximumAgeMs: 30000 });
     if (gps) {
-      setLastCoords(gps);
+      rememberCoords(gps);
       setGpsOk(true);
     }
     return gps ?? lastCoords;
@@ -452,7 +461,7 @@ function NativeApp() {
       setLocating(false);
       if (emergencySendGenRef.current !== gen) return;
       if (freshGps) {
-        setLastCoords(freshGps);
+        rememberCoords(freshGps);
         setGpsOk(true);
       }
       const coords = freshGps ?? lastCoords;

@@ -12,3 +12,5 @@ WHERE last_location_at IS NULL
 
 ALTER TABLE public.location_requests
   ADD COLUMN IF NOT EXISTS located_at timestamptz;
+
+NOTIFY pgrst, 'reload schema';
