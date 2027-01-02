@@ -215,8 +215,9 @@ function NativeApp() {
       timeoutMs: 15000,
       maximumAgeMs: 30000,
     });
+    if (seq !== coordsSeq.current) return;
     if (coords) setGpsOk(true);
-    if (seq !== coordsSeq.current || Date.now() < freshCoordsUntil.current) return;
+    if (Date.now() < freshCoordsUntil.current) return;
     if (coords) {
       setLastCoords(coords);
       if (interactive) toast.success("Ubicación activada.");
