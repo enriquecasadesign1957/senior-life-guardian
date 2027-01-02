@@ -36,22 +36,25 @@ function Privacy() {
       <SiteHeader />
       <main className="max-w-3xl mx-auto px-6 py-16 md:py-24">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3">Política de Privacidad</h1>
-        <p className="text-muted-foreground mb-10">Última actualización: julio 2026</p>
+        <p className="text-muted-foreground mb-10">Última actualización: enero 2027</p>
 
         <div className="prose prose-neutral max-w-none space-y-8 text-foreground">
           <section>
             <h2 className="text-2xl font-bold mb-3">1. Información que recopilamos</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Recopilamos la información necesaria para prestar el servicio de Alarma Senior Safe: nombre,
-              email, teléfono, contactos familiares, ubicación GPS durante una alerta y registros de uso de la app.
+              Recopilamos la información necesaria para prestar el servicio de Alarma Senior Safe:
+              nombre, email, teléfono, contactos familiares, ubicación GPS durante una alerta, la
+              última ubicación conocida para el portal familia y registros de uso de la app. Cuando
+              un guardián autorizado pide la ubicación, registramos esa consulta.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-3">2. Uso de la información</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Usamos tus datos exclusivamente para enviar alertas de emergencia a tus contactos, mejorar el
-              servicio y comunicarnos contigo sobre tu cuenta. Nunca vendemos tus datos a terceros.
+              Usamos tus datos exclusivamente para enviar alertas de emergencia a tus contactos,
+              mostrar a los guardianes autorizados la ubicación cuando la piden, mejorar el servicio
+              y comunicarnos contigo sobre tu cuenta. Nunca vendemos tus datos a terceros.
             </p>
           </section>
 
@@ -59,8 +62,9 @@ function Privacy() {
             <h2 className="text-2xl font-bold mb-3">3. Compartir información</h2>
             <p className="text-muted-foreground leading-relaxed">
               Compartimos datos solo con los contactos familiares que tú autorices y con proveedores
-              necesarios para el envío de mensajes (WhatsApp, SMS y llamadas), bajo estrictos acuerdos de
-              confidencialidad.
+              necesarios para el envío de mensajes (WhatsApp, SMS y llamadas), bajo estrictos
+              acuerdos de confidencialidad. La ubicación pedida por un guardián se muestra solo a
+              ese guardián, dentro del portal familia.
             </p>
           </section>
 

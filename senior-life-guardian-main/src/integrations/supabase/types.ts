@@ -394,6 +394,48 @@ export type Database = {
         }
         Relationships: []
       }
+      location_requests: {
+        Row: {
+          accuracy: number | null
+          contract_signup_id: string
+          expires_at: string
+          family_member_id: string
+          fulfilled_at: string | null
+          id: string
+          lat: number | null
+          lng: number | null
+          requested_at: string
+          source: string | null
+          status: string
+        }
+        Insert: {
+          accuracy?: number | null
+          contract_signup_id: string
+          expires_at: string
+          family_member_id: string
+          fulfilled_at?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          requested_at?: string
+          source?: string | null
+          status?: string
+        }
+        Update: {
+          accuracy?: number | null
+          contract_signup_id?: string
+          expires_at?: string
+          family_member_id?: string
+          fulfilled_at?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          requested_at?: string
+          source?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string

@@ -66,6 +66,7 @@ import { useEmergencyCategoryAutoSend } from "@/hooks/use-emergency-category-aut
 import { useSosGpsPriming } from "@/hooks/use-sos-gps-priming";
 import { SosGpsPrimingUi } from "@/components/sos-gps-priming-ui";
 import { useDeviceHeartbeat } from "@/hooks/use-device-heartbeat";
+import { useLocationRequestResponder } from "@/hooks/use-location-request-responder";
 import { useLiveBatteryLevel } from "@/hooks/use-live-battery-level";
 import {
   isSubscriptionServiceAllowed,
@@ -494,6 +495,7 @@ function AppHome() {
     appVersion: "pwa-1.0",
     enabled: !!userId,
   });
+  useLocationRequestResponder(userId);
 
   const liveBatteryLevel = useLiveBatteryLevel(!!userId);
 
