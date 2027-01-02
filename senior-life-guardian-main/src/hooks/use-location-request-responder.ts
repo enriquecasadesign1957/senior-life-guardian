@@ -11,7 +11,12 @@ import { isNativeApp } from "@/lib/device";
 const POLL_MS = 8_000;
 
 /** Si un guardián pide la ubicación, la app lee el GPS y responde. */
-export function useLocationRequestResponder(signupId: string | null) {
+export function useLocationRequestResponder(
+  signupId: string | null,
+  onFreshCoords?: (coords: { lat: number; lng: number; accuracy?: number }) => void,
+) {
+  const onFreshRef = useRef(onFreshCoords);
+  onFreshRef.current = onFreshCoords;
   const claim = useServerFn(claimPendingLocationRequest);
   const fulfill = useServerFn(fulfillLocationRequest);
   const claimRef = useRef(claim);
@@ -40,7 +45,7 @@ export function useLocationRequestResponder(signupId: string | null) {
           maximumAgeMs: 0,
         });
         if (!alive) return;
-        await fulfillRef.current({
+        const saved = await fulfillRef.current({
           data: {
             signupId,
             accessToken: token,
@@ -48,6 +53,7 @@ export function useLocationRequestResponder(signupId: string | null) {
             ...(coords ? { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy } : {}),
           },
         });
+        if (saved.ok && coords) onFreshRef.current?.(coords);
       } catch (e) {
         console.warn("[location-request] responder", e);
       } finally {

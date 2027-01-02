@@ -145,6 +145,14 @@ function AppHome() {
   const [lastCoords, setLastCoords] = useState<{ lat: number; lng: number; accuracy?: number } | null>(
     null,
   );
+  const coordsSeq = useRef(0);
+  const freshCoordsUntil = useRef(0);
+  const rememberCoords = (coords: { lat: number; lng: number; accuracy?: number }) => {
+    coordsSeq.current += 1;
+    freshCoordsUntil.current = Date.now() + 20_000;
+    setLastCoords(coords);
+    setGpsAllowed(true);
+  };
   const [notificationsAllowed, setNotificationsAllowed] = useState(false);
   const [batteryChecked, setBatteryChecked] = useState(false);
 
@@ -313,15 +321,17 @@ function AppHome() {
     if (!userId) return;
     let alive = true;
     const refreshGps = async () => {
+      const seq = ++coordsSeq.current;
       const { coords } = await getCurrentCoordsWithError({
         highAccuracy: false,
         timeoutMs: 10000,
         maximumAgeMs: 120_000,
       });
-      if (!alive) return;
+      if (!alive || seq !== coordsSeq.current) return;
+      if (coords) setGpsAllowed(true);
+      if (Date.now() < freshCoordsUntil.current) return;
       if (coords) {
         setLastCoords(coords);
-        setGpsAllowed(true);
       }
     };
     void refreshGps();
@@ -495,7 +505,7 @@ function AppHome() {
     appVersion: "pwa-1.0",
     enabled: !!userId,
   });
-  useLocationRequestResponder(userId);
+  useLocationRequestResponder(userId, rememberCoords);
 
   const liveBatteryLevel = useLiveBatteryLevel(!!userId);
 
@@ -707,7 +717,7 @@ function AppHome() {
         timeoutMs: 15000,
         maximumAgeMs: 30000,
       });
-      if (coords) setLastCoords(coords);
+      if (coords) rememberCoords(coords);
       setGpsAllowed(true);
       toast.success("GPS activado.");
       return;

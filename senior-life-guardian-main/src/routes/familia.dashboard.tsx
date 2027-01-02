@@ -49,7 +49,7 @@ function FamilyDashboard() {
   const [requestedPoint, setRequestedPoint] = useState<{
     lat: number;
     lng: number;
-    at: string;
+    at: string | null;
     source: "fresh" | "last_known";
   } | null>(null);
   const locationRequestAlive = useRef(true);
@@ -164,16 +164,24 @@ function FamilyDashboard() {
         latest.lng != null &&
         latest.fulfilled_at
       ) {
+        const readAt =
+          latest.source === "fresh"
+            ? (latest.located_at ?? latest.fulfilled_at)
+            : latest.located_at;
         setRequestedPoint({
           lat: latest.lat,
           lng: latest.lng,
-          at: latest.fulfilled_at,
+          at: readAt,
           source: latest.source === "fresh" ? "fresh" : "last_known",
         });
         setLocationNote(
           latest.source === "fresh"
-            ? `Ubicación nueva, leída a las ${formatClock(latest.fulfilled_at)}.`
-            : `El teléfono no entregó una lectura nueva. Esta es la última ubicación conocida, de las ${formatClock(latest.fulfilled_at)}.`,
+            ? readAt
+              ? `Ubicación nueva, leída a las ${formatClock(readAt)}.`
+              : "Ubicación nueva."
+            : readAt
+              ? `El teléfono no entregó una lectura nueva. Esta es la última ubicación conocida, de las ${formatClock(readAt)}.`
+              : "El teléfono no entregó una lectura nueva. Esta es la última ubicación conocida.",
         );
         return;
       }
@@ -186,7 +194,9 @@ function FamilyDashboard() {
           source: "last_known",
         });
         setLocationNote(
-          `No llegó una lectura nueva. Esta es la última ubicación conocida, de hace ${timeAgo(new Date(lastKnown.at))}.`,
+          lastKnown.at
+            ? `No llegó una lectura nueva. Esta es la última ubicación conocida, de hace ${timeAgo(new Date(lastKnown.at))}.`
+            : "No llegó una lectura nueva. Esta es la última ubicación conocida.",
         );
         return;
       }
@@ -417,7 +427,10 @@ function FamilyDashboard() {
             <>
               <p className="text-xs text-muted-foreground">
                 Última ubicación conocida
-                {device.updated_at ? `, de hace ${timeAgo(new Date(device.updated_at))}` : ""}.
+                {device.last_location_at
+                  ? `, de hace ${timeAgo(new Date(device.last_location_at))}`
+                  : ""}
+                .
               </p>
               <LocationMap
                 lat={device.last_lat}

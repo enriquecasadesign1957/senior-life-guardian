@@ -39,7 +39,19 @@ type LocationRequestRow = {
   requested_at: string;
   expires_at: string;
   fulfilled_at: string | null;
+  located_at: string | null;
 };
+
+async function assertActiveFamilyMember(familyMemberId: string, contractSignupId: string) {
+  const { data } = await supabaseAdmin
+    .from("family_members")
+    .select("id, contract_signup_id, activo")
+    .eq("id", familyMemberId)
+    .maybeSingle();
+  if (!data || !data.activo || data.contract_signup_id !== contractSignupId) {
+    throw new Error("Sesión inválida. Ingresa de nuevo al Portal Familia.");
+  }
+}
 
 async function logLocationAccess(
   familyMemberId: string,
@@ -72,14 +84,14 @@ async function expireStaleRequests(signupId: string) {
 async function readLastKnown(signupId: string) {
   const { data } = await supabaseAdmin
     .from("device_status")
-    .select("last_lat, last_lng, updated_at, last_seen_at")
+    .select("last_lat, last_lng, last_location_at")
     .eq("contract_signup_id", signupId)
     .maybeSingle();
   if (!data || !isValidLocationPair(data.last_lat, data.last_lng)) return null;
   return {
     lat: data.last_lat as number,
     lng: data.last_lng as number,
-    at: data.updated_at ?? data.last_seen_at,
+    at: data.last_location_at,
   };
 }
 
@@ -94,21 +106,24 @@ function publicRequest(row: LocationRequestRow) {
     requested_at: row.requested_at,
     expires_at: row.expires_at,
     fulfilled_at: row.fulfilled_at,
+    located_at: row.located_at,
   };
 }
+
+const REQUEST_COLUMNS =
+  "id, contract_signup_id, family_member_id, status, source, lat, lng, accuracy, requested_at, expires_at, fulfilled_at, located_at";
 
 export const requestFamilyLocation = createServerFn({ method: "POST" })
   .inputValidator((input) => familySessionSchema.parse(input))
   .handler(async ({ data }) => {
     await assertFamilySession(data.family_member_id, data.contract_signup_id, data.session_token);
+    await assertActiveFamilyMember(data.family_member_id, data.contract_signup_id);
     const signupId = data.contract_signup_id;
     await expireStaleRequests(signupId);
 
     const { data: pending } = await supabaseAdmin
       .from("location_requests")
-      .select(
-        "id, contract_signup_id, family_member_id, status, source, lat, lng, accuracy, requested_at, expires_at, fulfilled_at",
-      )
+      .select(REQUEST_COLUMNS)
       .eq("contract_signup_id", signupId)
       .eq("family_member_id", data.family_member_id)
       .eq("status", "pending")
@@ -148,9 +163,7 @@ export const requestFamilyLocation = createServerFn({ method: "POST" })
         status: "pending",
         expires_at: expiresAt,
       })
-      .select(
-        "id, contract_signup_id, family_member_id, status, source, lat, lng, accuracy, requested_at, expires_at, fulfilled_at",
-      )
+      .select(REQUEST_COLUMNS)
       .single();
 
     if (error || !created) {
@@ -174,13 +187,12 @@ export const getFamilyLocationRequest = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await assertFamilySession(data.family_member_id, data.contract_signup_id, data.session_token);
+    await assertActiveFamilyMember(data.family_member_id, data.contract_signup_id);
     await expireStaleRequests(data.contract_signup_id);
 
     const { data: row } = await supabaseAdmin
       .from("location_requests")
-      .select(
-        "id, contract_signup_id, family_member_id, status, source, lat, lng, accuracy, requested_at, expires_at, fulfilled_at",
-      )
+      .select(REQUEST_COLUMNS)
       .eq("id", data.request_id)
       .eq("contract_signup_id", data.contract_signup_id)
       .eq("family_member_id", data.family_member_id)
@@ -251,16 +263,18 @@ export const fulfillLocationRequest = createServerFn({ method: "POST" })
     const lng = fresh ? (data.lng as number) : (lastKnown?.lng ?? null);
     const source: LocationRequestSource | null = fresh ? "fresh" : lastKnown ? "last_known" : null;
     const now = new Date().toISOString();
+    const locatedAt = fresh ? now : (lastKnown?.at ?? null);
 
     if (lat == null || lng == null || !source) {
       await supabaseAdmin
         .from("location_requests")
         .update({ status: "expired", fulfilled_at: now })
-        .eq("id", row.id);
+        .eq("id", row.id)
+        .eq("status", "pending");
       return { ok: false as const };
     }
 
-    await supabaseAdmin
+    const { data: saved } = await supabaseAdmin
       .from("location_requests")
       .update({
         status: "fulfilled",
@@ -269,8 +283,14 @@ export const fulfillLocationRequest = createServerFn({ method: "POST" })
         lng,
         accuracy: fresh ? (data.accuracy ?? null) : null,
         fulfilled_at: now,
+        located_at: locatedAt,
       })
-      .eq("id", row.id);
+      .eq("id", row.id)
+      .eq("status", "pending")
+      .select("id")
+      .maybeSingle();
+
+    if (!saved) return { ok: false as const };
 
     if (fresh) {
       await syncDeviceStatus({
@@ -279,6 +299,7 @@ export const fulfillLocationRequest = createServerFn({ method: "POST" })
         last_lng: lng,
         gps_enabled: true,
         internet_connected: true,
+        locationWrite: true,
       });
     }
 

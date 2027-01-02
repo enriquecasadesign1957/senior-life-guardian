@@ -31,3 +31,5 @@ CREATE POLICY "service_role manages location_requests"
   FOR ALL
   USING (auth.role() = 'service_role')
   WITH CHECK (auth.role() = 'service_role');
+
+NOTIFY pgrst, 'reload schema';

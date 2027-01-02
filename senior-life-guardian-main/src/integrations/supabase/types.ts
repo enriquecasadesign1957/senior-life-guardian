@@ -138,6 +138,7 @@ export type Database = {
           internet_connected: boolean | null
           last_lat: number | null
           last_lng: number | null
+          last_location_at: string | null
           last_seen_at: string
           contract_signup_id: string
           updated_at: string
@@ -149,6 +150,7 @@ export type Database = {
           internet_connected?: boolean | null
           last_lat?: number | null
           last_lng?: number | null
+          last_location_at?: string | null
           last_seen_at?: string
           contract_signup_id: string
           updated_at?: string
@@ -160,6 +162,7 @@ export type Database = {
           internet_connected?: boolean | null
           last_lat?: number | null
           last_lng?: number | null
+          last_location_at?: string | null
           last_seen_at?: string
           contract_signup_id?: string
           updated_at?: string
@@ -404,6 +407,7 @@ export type Database = {
           id: string
           lat: number | null
           lng: number | null
+          located_at: string | null
           requested_at: string
           source: string | null
           status: string
@@ -417,6 +421,7 @@ export type Database = {
           id?: string
           lat?: number | null
           lng?: number | null
+          located_at?: string | null
           requested_at?: string
           source?: string | null
           status?: string
@@ -430,6 +435,7 @@ export type Database = {
           id?: string
           lat?: number | null
           lng?: number | null
+          located_at?: string | null
           requested_at?: string
           source?: string | null
           status?: string
