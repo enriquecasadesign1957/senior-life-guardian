@@ -104,6 +104,7 @@ function NativeApp() {
     coordsSeq.current += 1;
     freshCoordsUntil.current = Date.now() + 20_000;
     setLastCoords(coords);
+    setGpsOk(true);
   };
   const [locating, setLocating] = useState(false);
   const pendingGpsRef = useRef<Promise<{ lat: number; lng: number; accuracy?: number } | null> | null>(null);
@@ -214,9 +215,9 @@ function NativeApp() {
       timeoutMs: 15000,
       maximumAgeMs: 30000,
     });
+    if (coords) setGpsOk(true);
     if (seq !== coordsSeq.current || Date.now() < freshCoordsUntil.current) return;
     if (coords) {
-      setGpsOk(true);
       setLastCoords(coords);
       if (interactive) toast.success("Ubicación activada.");
       return;

@@ -151,6 +151,7 @@ function AppHome() {
     coordsSeq.current += 1;
     freshCoordsUntil.current = Date.now() + 20_000;
     setLastCoords(coords);
+    setGpsAllowed(true);
   };
   const [notificationsAllowed, setNotificationsAllowed] = useState(false);
   const [batteryChecked, setBatteryChecked] = useState(false);
@@ -326,10 +327,10 @@ function AppHome() {
         timeoutMs: 10000,
         maximumAgeMs: 120_000,
       });
+      if (coords) setGpsAllowed(true);
       if (!alive || seq !== coordsSeq.current || Date.now() < freshCoordsUntil.current) return;
       if (coords) {
         setLastCoords(coords);
-        setGpsAllowed(true);
       }
     };
     void refreshGps();
