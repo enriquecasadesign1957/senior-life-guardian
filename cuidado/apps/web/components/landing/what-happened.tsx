@@ -1,4 +1,5 @@
 import { specialistAction, specialistDisclosure, specialistHref } from "@/lib/specialist-referral";
+import { formatClp, RESCUE_CLP } from "@/lib/prices";
 
 const paths: Array<{ title: string; body: string; href: string; action: string; note?: string }> = [
   {
@@ -9,7 +10,7 @@ const paths: Array<{ title: string; body: string; href: string; action: string; 
   },
   {
     title: "La base está llena",
-    body: "Copias viejas, transitorios vencidos y spam. Antes de quitar nada ves la lista. El pago único es de $29 y se puede deshacer durante 7 días.",
+    body: `Copias viejas, transitorios vencidos y spam. Antes de quitar nada ves la lista. El pago único es de ${formatClp(RESCUE_CLP)} y se puede deshacer durante 7 días.`,
     href: "#precios",
     action: "Ver el Rescate",
   },

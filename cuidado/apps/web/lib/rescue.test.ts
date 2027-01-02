@@ -10,18 +10,18 @@ function paid(overrides: Partial<RescueCheckoutFacts> = {}): RescueCheckoutFacts
     id: "cs_test_rescue",
     mode: "payment",
     payment_status: "paid",
-    amount_total: 2900,
-    currency: "usd",
+    amount_total: 29970,
+    currency: "clp",
     metadata: { purpose: "rescue", siteId, userId },
     ...overrides,
   };
 }
 
-test("solo un cobro de 2900 centavos activa el rescate", () => {
+test("solo un cobro de $29.970 activa el rescate", () => {
   assert.deepEqual(readPaidRescue(paid()), { siteId, userId, checkoutId: "cs_test_rescue" });
   assert.equal(readPaidRescue(paid({ payment_status: "unpaid" })), null);
-  assert.equal(readPaidRescue(paid({ amount_total: 1900 })), null);
-  assert.equal(readPaidRescue(paid({ currency: "clp" })), null);
+  assert.equal(readPaidRescue(paid({ amount_total: 2900 })), null);
+  assert.equal(readPaidRescue(paid({ currency: "usd" })), null);
   assert.equal(readPaidRescue(paid({ metadata: { purpose: "cuidado", siteId, userId } })), null);
   assert.equal(readPaidRescue(paid({ id: "pi_123" })), null);
 });

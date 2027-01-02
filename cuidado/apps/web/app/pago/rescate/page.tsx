@@ -1,4 +1,5 @@
 import { grantPaidRescue } from "@/lib/grant-rescue";
+import { formatClp, RESCUE_CLP } from "@/lib/prices";
 import { readPaidRescue } from "@/lib/rescue";
 import { getStripe } from "@/lib/stripe";
 
@@ -22,7 +23,7 @@ async function confirm(sessionId: string | undefined): Promise<{ title: string; 
   if (!sessionId || !sessionId.startsWith("cs_")) {
     return {
       title: "No llegó un pago",
-      body: "No se ha cobrado nada. Vuelve al informe y pulsa el botón de $29 cuando quieras.",
+      body: `No se ha cobrado nada. Vuelve al informe y pulsa el botón de ${formatClp(RESCUE_CLP)} cuando quieras.`,
     };
   }
   const stripe = getStripe();
@@ -44,7 +45,7 @@ async function confirm(sessionId: string | undefined): Promise<{ title: string; 
   if (!paid) {
     return {
       title: "El cobro no es el Rescate",
-      body: "No activamos la vigilancia porque el pago no es de $29. Escríbenos a hola@cuidadoweb.com.",
+      body: `No activamos la vigilancia porque el pago no es de ${formatClp(RESCUE_CLP)}. Escríbenos a hola@cuidadoweb.com.`,
     };
   }
   const granted = await grantPaidRescue({ ...paid, paidAt: new Date() });
