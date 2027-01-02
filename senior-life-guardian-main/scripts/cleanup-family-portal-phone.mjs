@@ -9,12 +9,7 @@
 import fs from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
-const SYSTEM_PHONES = new Set([
-  "+56229147733",
-  "56229147733",
-  "+56971404580",
-  "56971404580",
-]);
+const SYSTEM_PHONES = new Set();
 
 function candidates(raw) {
   const s = String(raw).replace(/[^\d+]/g, "");
@@ -51,11 +46,49 @@ if (!cleanAll && phoneArgs.length === 0) {
   process.exit(1);
 }
 
-const env = {};
-for (const line of fs.readFileSync(".env", "utf8").split("\n")) {
-  const m = line.match(/^([A-Z0-9_]+)="(.*)"/);
-  if (m) env[m[1]] = m[2];
+function loadEnvFile() {
+  const file = {};
+  const envPath = new URL("../.env", import.meta.url);
+  if (!fs.existsSync(envPath)) return file;
+  for (const line of fs.readFileSync(envPath, "utf8").split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq < 1) continue;
+    const key = trimmed.slice(0, eq).trim();
+    let value = trimmed.slice(eq + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    file[key] = value;
+  }
+  return file;
 }
+
+function addSystemPhone(raw) {
+  const digits = String(raw ?? "").replace(/\D/g, "");
+  if (!digits) return;
+  SYSTEM_PHONES.add(digits);
+  SYSTEM_PHONES.add(`+${digits}`);
+}
+
+const env = { ...loadEnvFile(), ...process.env };
+for (const key of [
+  "TWILIO_SMS_FROM",
+  "TWILIO_VOICE_FROM",
+  "TWILIO_WHATSAPP_FROM",
+  "TWILIO_WHATSAPP_COMMERCIAL_FROM",
+]) {
+  addSystemPhone(env[key]);
+}
+const twilioSource = fs.readFileSync(new URL("../src/lib/twilio.ts", import.meta.url), "utf8");
+const commercialFallback = twilioSource.match(
+  /SENIOR_SAFE_WHATSAPP_COMMERCIAL_E164 = "(\d+)"/,
+);
+if (commercialFallback) addSystemPhone(commercialFallback[1]);
 
 const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 

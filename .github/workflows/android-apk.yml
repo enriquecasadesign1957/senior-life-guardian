@@ -56,9 +56,9 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          bun add @capacitor/core @capacitor/cli @capacitor/android \
-                  @capacitor/splash-screen @capacitor/local-notifications \
-                  @capacitor/geolocation @capacitor/device
+          bun add @capacitor/core@8.6.3 @capacitor/cli@8.6.3 @capacitor/android@8.6.3 \
+                  @capacitor/splash-screen@8.0.2 @capacitor/local-notifications@8.3.1 \
+                  @capacitor/geolocation@8.2.6 @capacitor/device@8.0.3
 
       - name: Build web bundle
         env:

@@ -5,7 +5,7 @@ import { CONTRACT_SIGNUPS_TABLE } from '@/lib/signups-db'
 
 /**
  * Webhook entrante de Twilio para llamadas de voz (+56 2 2914 7733).
- * Configurar en Twilio Console → Phone Numbers → +56229147733 → Voice:
+ * Configurar en Twilio Console → Phone Numbers → el número de TWILIO_VOICE_FROM → Voice:
  *   A CALL COMES IN → Webhook (POST):
  *   https://alarmaseniorsafe.cl/api/public/twilio-voice-webhook
  *

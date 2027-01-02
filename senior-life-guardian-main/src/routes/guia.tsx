@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CASCADE_MARKETING_SUMMARY } from "@/lib/emergency-cascade-timing";
+import { isInternational } from "@/lib/market";
 import {
   ArrowRight,
   CheckCircle2,
@@ -26,7 +26,9 @@ export const Route = createFileRoute("/guia")({
     const page = buildPublicPageMeta({
       title: "Cómo instalar Senior Safe en el celular del abuelo — Guía paso a paso",
       description:
-        "Cómo instalar Senior Safe: Google Play en Android, guía iPhone, guardianes, WhatsApp, GPS y botón SOS. Chile.",
+        isInternational
+          ? "Cómo instalar Senior Safe: Google Play en Android, guía iPhone, guardianes, WhatsApp, GPS y botón SOS. Latinoamérica."
+          : "Cómo instalar Senior Safe: Google Play en Android, guía iPhone, guardianes, WhatsApp, GPS y botón SOS. Chile.",
       pathname: "/guia",
       ogTitle: "Instalar Senior Safe en el celular del abuelo",
     });
@@ -55,7 +57,9 @@ const STEPS = [
   {
     n: 1,
     title: "Contrata el Plan Único",
-    desc: "Entra a alarmaseniorsafe.cl, elige mensual o anual y paga con Webpay Plus. Al terminar verás un código QR o un enlace para el celular del adulto mayor.",
+    desc: isInternational
+      ? "Entra a alarmaseniorsafe.com, elige mensual o anual y paga con Lemon Squeezy. Al terminar verás un código QR o un enlace para el celular del adulto mayor."
+      : "Entra a alarmaseniorsafe.cl, elige mensual o anual y paga con Webpay Plus. Al terminar verás un código QR o un enlace para el celular del adulto mayor.",
     tip: "Guarda el comprobante de pago por si lo necesitas después.",
   },
   {
@@ -72,20 +76,20 @@ const STEPS = [
   },
   {
     n: 4,
-    title: "Configura la protección (5 minutos)",
-    desc: "Dentro de la app: crea un PIN de 4 dígitos, agrega a tus familiares guardianes, activa el GPS y el sensor de caídas, y haz una prueba segura sin alerta real.",
-    tip: `Hasta 3 guardianes. Alertas: ${CASCADE_MARKETING_SUMMARY}`,
+    title: "Configura la protección y haz la primera pulsación",
+    desc: "Dentro de la app: crea un PIN de 4 dígitos, acepta el permiso de ubicación y agrega a tus familiares guardianes. Haz la primera pulsación del botón rojo durante la instalación, con tu familiar al lado. Es una práctica guiada: la app activa la ubicación y WhatsApp, y no avisa a nadie. Desde la segunda pulsación, el botón envía la alerta real.",
+    tip: "Al pulsar y confirmar el envío tienes 3 segundos para cancelar. Después, Senior Safe avisa por SMS a tus guardianes de inmediato, por WhatsApp unos 15 segundos más tarde y, si nadie confirma, llama por teléfono hacia el minuto, a un guardián por vez.",
   },
   {
     n: 5,
     title: "Activa las alertas por WhatsApp",
-    desc: 'Escribe la palabra ACTIVAR al WhatsApp comercial de Senior Safe (+56 9 7140 4580). Así vinculamos tu cuenta con las notificaciones familiares.',
+    desc: "Escribe ACTIVAR o cualquier mensaje al WhatsApp comercial de Senior Safe (+56 9 7140 4580). Así vinculamos tu cuenta con las notificaciones familiares.",
     tip: "Solo necesitas hacerlo una vez después de contratar.",
   },
   {
     n: 6,
     title: "Uso diario — ya estás protegido",
-    desc: "El adulto mayor usa el botón rojo SOS si necesita ayuda. Si hay una caída, el celular vibra y suena 30 segundos: puede cancelar si está bien; si no, la familia es avisada al instante.",
+    desc: "El adulto mayor usa el botón rojo SOS si necesita ayuda. Si el celular detecta una posible caída, muestra una cuenta de 30 segundos, vibra y suena en los últimos 15. La persona puede cancelar. Si la cuenta llega a cero, la app avisa a los guardianes.",
     tip: "Mantén el celular con batería y conexión a internet cuando sea posible.",
   },
 ];
@@ -258,8 +262,8 @@ function GuiaPage() {
                 { icon: Users, label: "Guardianes familiares", color: GREEN },
                 { icon: MapPin, label: "GPS activado", color: "#f59e0b" },
                 { icon: Shield, label: "Sensor de caídas", color: PETROL },
-                { icon: Bell, label: "Prueba segura (simulacro)", color: RED },
-                { icon: MessageCircle, label: 'Activar WhatsApp (escribe ACTIVAR)', color: "#25D366" },
+                { icon: Bell, label: "Primera pulsación: práctica guiada", color: RED },
+                { icon: MessageCircle, label: "ACTIVAR o cualquier mensaje", color: "#25D366" },
               ].map(({ icon: Icon, label, color }) => (
                 <div
                   key={label}

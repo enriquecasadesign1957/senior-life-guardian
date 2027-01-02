@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Clock, Smartphone } from "lucide-react";
+import { BlogArticleEnd } from "@/components/blog-article-end";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { getBlogPost, formatBlogDate, blogPostPath } from "@/lib/blog";
+import { getBlogPost, formatBlogDate, blogPostPath, articlePublishedTime } from "@/lib/blog";
 import { PLAN, checkoutUrl, formatPlanPrice } from "@/lib/plans";
 import {
+  blogArticleJsonLd,
   buildPublicPageMeta,
   breadcrumbJsonLd,
   jsonLdHeadScript,
@@ -69,6 +71,7 @@ export const Route = createFileRoute("/blog/como-la-ia-salva-vidas-emergencias-d
       { property: "og:image:height", content: "675" },
       { property: "og:image:alt", content: COVER_ALT },
       { name: "twitter:image", content: COVER_ABS },
+      { property: "article:published_time", content: articlePublishedTime(POST.publishedAt) },
     ];
 
     return {
@@ -83,6 +86,18 @@ export const Route = createFileRoute("/blog/como-la-ia-salva-vidas-emergencias-d
           ]),
         ),
         jsonLdHeadScript(techArticleJsonLd()),
+        jsonLdHeadScript(
+          blogArticleJsonLd({
+            title: HEADLINE,
+            description: TECH_DESCRIPTION,
+            pathname: PATH,
+            publishedAt: POST.publishedAt,
+            updatedAt: POST.updatedAt,
+            imageUrl: COVER_ABS,
+            imageWidth: POST.coverWidth,
+            imageHeight: POST.coverHeight,
+          }),
+        ),
       ],
     };
   },
@@ -316,6 +331,7 @@ function BlogArticlePage() {
               </p>
             </div>
           </div>
+          <BlogArticleEnd slug={SLUG} />
         </article>
       </main>
       <SiteFooter />

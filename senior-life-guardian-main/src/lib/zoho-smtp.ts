@@ -2,6 +2,7 @@
  * Envío de correo vía SMTP de Zoho Mail (sin dependencias externas).
  */
 import tls from "node:tls";
+import { SITE_ORIGIN } from "@/lib/market";
 import { SENIOR_SAFE_SUPPORT_EMAIL } from "@/lib/senior-safe-ai";
 
 export const ZOHO_SUPPORT_AUDIT_BCC = "enriquecasadesign@gmail.com";
@@ -17,6 +18,8 @@ export type SendSupportEmailInput = {
   references?: string | null;
   /** BCC adicional (p. ej. copia al administrador). */
   bcc?: string | string[];
+  /** No agrega el BCC de auditoría. Útil cuando el aviso ya se envía directo a cada bandeja. */
+  omitDefaultBcc?: boolean;
   /** Cabeceras extra (p. ej. correos transaccionales de facturación). */
   extraHeaders?: Record<string, string>;
 };
@@ -58,8 +61,13 @@ function escapeHeaderValue(v: string): string {
   return v.replace(/[\r\n]/g, " ").trim();
 }
 
-function collectBccRecipients(cfg: ZohoSmtpConfig, extra?: string | string[]): string[] {
-  const list = [cfg.bcc];
+function collectBccRecipients(
+  cfg: ZohoSmtpConfig,
+  extra?: string | string[],
+  omitDefaultBcc?: boolean,
+): string[] {
+  const list: string[] = [];
+  if (!omitDefaultBcc && cfg.bcc.trim()) list.push(cfg.bcc.trim());
   if (extra) {
     const extras = Array.isArray(extra) ? extra : [extra];
     list.push(...extras.map((s) => s.trim()).filter(Boolean));
@@ -71,12 +79,12 @@ function buildMimeMessage(input: SendSupportEmailInput, cfg: ZohoSmtpConfig): st
   const boundary = `ss_${Date.now()}_${Math.random().toString(36).slice(2)}`;
   const date = new Date().toUTCString();
   const messageId = `<${Date.now()}.${Math.random().toString(36).slice(2)}@alarmaseniorsafe.cl>`;
-  const bccList = collectBccRecipients(cfg, input.bcc);
+  const bccList = collectBccRecipients(cfg, input.bcc, input.omitDefaultBcc);
 
   const headers = [
     `From: ${cfg.from}`,
     `To: ${escapeHeaderValue(input.to)}`,
-    `Bcc: ${bccList.map(escapeHeaderValue).join(", ")}`,
+    ...(bccList.length ? [`Bcc: ${bccList.map(escapeHeaderValue).join(", ")}`] : []),
     `Reply-To: ${SENIOR_SAFE_SUPPORT_EMAIL}`,
     `Subject: =?UTF-8?B?${b64(input.subject)}?=`,
     `Date: ${date}`,
@@ -133,7 +141,17 @@ class SmtpSession {
 
   private async readResponse(expectedCodes: number[]): Promise<string> {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("SMTP timeout")), this.timeoutMs);
+      let settled = false;
+      const finish = (fn: () => void) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        this.socket.off("data", onChunk);
+        fn();
+      };
+      const timer = setTimeout(() => {
+        finish(() => reject(new Error("SMTP timeout")));
+      }, this.timeoutMs);
       const tryParse = () => {
         const lines = this.buffer.split(/\r?\n/).filter(Boolean);
         if (lines.length === 0) return;
@@ -142,15 +160,15 @@ class SmtpSession {
         if (Number.isNaN(code)) return;
         const isComplete = last.length >= 4 && last[3] === " ";
         if (!isComplete) return;
-        clearTimeout(timer);
-        this.socket.off("data", onChunk);
         const full = this.buffer;
         this.buffer = "";
-        if (!expectedCodes.includes(code)) {
-          reject(new Error(`SMTP ${code}: ${full.trim()}`));
-          return;
-        }
-        resolve(full);
+        finish(() => {
+          if (!expectedCodes.includes(code)) {
+            reject(new Error(`SMTP ${code}: ${full.trim()}`));
+            return;
+          }
+          resolve(full);
+        });
       };
       const onChunk = (d: string) => {
         this.onData(d);
@@ -176,7 +194,15 @@ class SmtpSession {
     await this.send(`MAIL FROM:<${fromEmail}>`, [250]);
     await this.send(`RCPT TO:<${to}>`, [250, 251]);
     for (const bcc of bccList) {
-      await this.send(`RCPT TO:<${bcc}>`, [250, 251]);
+      if (bcc.toLowerCase() === to.toLowerCase()) continue;
+      try {
+        await this.send(`RCPT TO:<${bcc}>`, [250, 251]);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        const rejected = /^SMTP [45]\d\d:/.test(message);
+        if (!rejected) throw err;
+        console.error(`[zoho-smtp] copia no aceptada <${bcc}>: ${message}`);
+      }
     }
     await this.send("DATA", [354]);
     this.socket.write(`${mime.replace(/\r\n\./g, "\r\n..")}\r\n.\r\n`);
@@ -212,7 +238,7 @@ export async function sendSupportEmailViaZoho(input: SendSupportEmailInput): Pro
   }
 
   const mime = buildMimeMessage(input, cfg);
-  const bccList = collectBccRecipients(cfg, input.bcc);
+  const bccList = collectBccRecipients(cfg, input.bcc, input.omitDefaultBcc);
 
   await new Promise<void>((resolve, reject) => {
     const socket = cfg.secure
@@ -266,7 +292,7 @@ export function wrapSupportHtmlReply(bodyText: string, customerName?: string): s
         ${paragraphs}
         <p style="margin:20px 0 0;font-size:14px;color:#64748b;">Atentamente,<br/><strong style="color:#0f766e;">Equipo de Soporte — Senior Safe</strong><br/>
         <a href="mailto:${SENIOR_SAFE_SUPPORT_EMAIL}" style="color:#0f766e;">${SENIOR_SAFE_SUPPORT_EMAIL}</a> ·
-        <a href="https://alarmaseniorsafe.cl" style="color:#0f766e;">alarmaseniorsafe.cl</a></p>
+        <a href="${SITE_ORIGIN}" style="color:#0f766e;">${SITE_ORIGIN.replace("https://", "")}</a></p>
       </td>
     </tr>
     <tr>

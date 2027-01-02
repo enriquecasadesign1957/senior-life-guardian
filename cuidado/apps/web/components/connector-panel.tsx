@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useLanguage } from "@/components/language-provider";
+
 const TOKEN = /^[a-f0-9]{32}$/;
 
 export function ConnectorPanel() {
+  const { t } = useLanguage();
   const [url, setUrl] = useState("");
   const [pairCode, setPairCode] = useState("");
   const [message, setMessage] = useState("");
@@ -23,7 +26,7 @@ export function ConnectorPanel() {
         const body = (await response.json()) as { status?: string };
         if (cancelled || body.status !== "connected") return;
         window.clearInterval(timer);
-        setMessage("Sitio conectado. Abriendo el informe…");
+        setMessage(t("connectorConnectedOpening"));
         const diagnosed = await fetch("/api/diagnose", {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -43,7 +46,7 @@ export function ConnectorPanel() {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [awaitingSiteId, url]);
+  }, [awaitingSiteId, url, t]);
 
   async function pair(event: FormEvent) {
     event.preventDefault();
@@ -59,15 +62,12 @@ export function ConnectorPanel() {
       });
       const body = await response.json();
       if (!response.ok) {
-        setMessage(body?.error?.message ?? "No pudimos conectar el sitio.");
+        setMessage(body?.error?.message ?? t("connectorError"));
         return;
       }
       if (body.status === "awaiting_plugin") {
         setAwaitingSiteId(body.siteId);
-        setMessage(
-          body.message ??
-            "En WordPress abre Ajustes → Cuidado Conector y pulsa Completar conexión.",
-        );
+        setMessage(body.message ?? t("connectorAwaiting"));
         return;
       }
       const diagnosed = await fetch("/api/diagnose", {
@@ -77,12 +77,12 @@ export function ConnectorPanel() {
       });
       const scan = await diagnosed.json();
       if (!diagnosed.ok) {
-        setMessage("El sitio quedó conectado. El informe no pudo medirse ahora.");
+        setMessage(t("connectorConnectedNoScan"));
         return;
       }
       window.location.href = `/informe/${scan.scanId}?siteId=${body.siteId}`;
     } catch {
-      setMessage("No pudimos conectar el sitio.");
+      setMessage(t("connectorError"));
     } finally {
       setPending(false);
     }
@@ -90,42 +90,42 @@ export function ConnectorPanel() {
 
   return (
     <div>
-      <h2 className="font-display text-3xl tracking-tight text-ink">Para limpiar o vigilar, conecta el sitio</h2>
-      <p className="mt-2 text-sm text-stone-600">El diagnóstico gratis no necesita plugin. La limpieza sí.</p>
+      <h2 className="font-display text-3xl tracking-tight text-ink">{t("connectorTitle")}</h2>
+      <p className="mt-2 text-sm text-stone-600">{t("connectorLead")}</p>
       <ol className="mt-5 space-y-6">
         <li>
-          <Step n="1" title="Descarga el conector" />
+          <Step n="1" title={t("connectorStep1")} />
           <a
             href="/cuidado-conector.zip"
             className="mt-3 flex w-full items-center justify-center rounded-2xl bg-ink px-5 py-4 text-base font-medium text-white"
           >
-            Descargar Cuidado Conector
+            {t("connectorDownload")}
           </a>
         </li>
         <li>
-          <Step n="2" title="Súbelo en WordPress" />
-          <p className="mt-2 text-sm text-stone-600">Como en la imagen: Plugins, Subir plugin, Instalar ahora. Luego actívalo.</p>
+          <Step n="2" title={t("connectorStep2")} />
+          <p className="mt-2 text-sm text-stone-600">{t("connectorStep2Body")}</p>
           {uploadHref ? (
             <a className="mt-2 inline-block text-sm underline decoration-stone-400 underline-offset-2" href={uploadHref}>
-              Abrir esa pantalla en tu sitio
+              {t("connectorOpenUpload")}
             </a>
           ) : (
-            <p className="mt-2 text-sm text-stone-500">Pega la dirección abajo y te abrimos esa pantalla.</p>
+            <p className="mt-2 text-sm text-stone-500">{t("connectorPasteUrlHint")}</p>
           )}
         </li>
         <li>
-          <Step n="3" title="Pega el código de 10 minutos" />
+          <Step n="3" title={t("connectorStep3")} />
           <form onSubmit={pair} className="mt-3 space-y-3">
             <div>
               <label className="block text-sm font-medium" htmlFor="connector-url">
-                Dirección del sitio
+                {t("connectorSiteLabel")}
               </label>
               <input
                 id="connector-url"
                 name="url"
                 value={url}
                 onChange={(event) => setUrl(event.target.value)}
-                placeholder="https://tusitio.com"
+                placeholder={t("analyzePlaceholder")}
                 autoComplete="url"
                 className="mt-1 w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-base"
                 required
@@ -133,14 +133,14 @@ export function ConnectorPanel() {
             </div>
             <div>
               <label className="block text-sm font-medium" htmlFor="pair-code">
-                Código del plugin
+                {t("connectorCodeLabel")}
               </label>
               <input
                 id="pair-code"
                 name="pairCode"
                 value={pairCode}
                 onChange={(event) => setPairCode(event.target.value.toLowerCase().replace(/\s+/g, ""))}
-                placeholder="32 letras y números"
+                placeholder={t("connectorCodePlaceholder")}
                 autoComplete="one-time-code"
                 aria-invalid={tokenDirty && !tokenReady}
                 className={`mt-1 w-full rounded-2xl border px-4 py-3 font-mono text-sm ${
@@ -149,14 +149,14 @@ export function ConnectorPanel() {
                 pattern="[a-f0-9]{32}"
                 required
               />
-              {tokenReady ? <p className="mt-2 text-sm text-pine">Código con la forma correcta.</p> : null}
+              {tokenReady ? <p className="mt-2 text-sm text-pine">{t("connectorCodeOk")}</p> : null}
             </div>
             <button
               type="submit"
               disabled={pending || !tokenReady}
               className="rounded-full bg-pine px-5 py-3 text-sm font-medium text-white disabled:opacity-60"
             >
-              {pending ? "Conectando…" : "Conectar sitio"}
+              {pending ? t("connectorPending") : t("connectorSubmit")}
             </button>
           </form>
         </li>
@@ -166,9 +166,7 @@ export function ConnectorPanel() {
           {message}
         </p>
       ) : null}
-      {awaitingSiteId ? (
-        <p className="mt-2 text-sm text-stone-500">Esperando a que pulses Completar conexión en WordPress…</p>
-      ) : null}
+      {awaitingSiteId ? <p className="mt-2 text-sm text-stone-500">{t("connectorWaiting")}</p> : null}
     </div>
   );
 }

@@ -17,6 +17,7 @@ import { Route as SimuladorRouteImport } from './routes/simulador'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as PlanesRouteImport } from './routes/planes'
 import { Route as NativeRouteImport } from './routes/native'
+import { Route as LasCondesRouteImport } from './routes/las-condes'
 import { Route as InstalarAppRouteImport } from './routes/instalar-app'
 import { Route as GuiaRouteImport } from './routes/guia'
 import { Route as FlujoRouteImport } from './routes/flujo'
@@ -58,6 +59,7 @@ import { Route as BlogRevistaSeguridadDestacaLanzamientoSeniorSafeRouteImport } 
 import { Route as BlogComoLaIaSalvaVidasEmergenciasDomesticasRouteImport } from './routes/blog.como-la-ia-salva-vidas-emergencias-domesticas'
 import { Route as BlogComoHablarConPadresSeguridadSinPerderIndependenciaRouteImport } from './routes/blog.como-hablar-con-padres-seguridad-sin-perder-independencia'
 import { Route as BlogAlarmaSosParaAdultosMayoresQueSiRespondeRouteImport } from './routes/blog.alarma-sos-para-adultos-mayores-que-si-responde'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminTransbankValidacionRouteImport } from './routes/admin.transbank-validacion'
 import { Route as AdminResetRouteImport } from './routes/admin.reset'
 import { Route as AdminInboxRouteImport } from './routes/admin.inbox'
@@ -81,6 +83,7 @@ import { Route as ApiPublicPinResetVerifyRouteImport } from './routes/api/public
 import { Route as ApiPublicPinResetRequestRouteImport } from './routes/api/public/pin-reset-request'
 import { Route as ApiPublicLookupAccountRouteImport } from './routes/api/public/lookup-account'
 import { Route as ApiPublicFamilyRouteImport } from './routes/api/public/family'
+import { Route as ApiPublicConsultarTarjetaVecinoRouteImport } from './routes/api/public/consultar-tarjeta-vecino'
 import { Route as ApiCronResendInstallInstructionsRouteImport } from './routes/api/cron/resend-install-instructions'
 import { Route as ApiCronProcessSubscriptionRenewalsRouteImport } from './routes/api/cron/process-subscription-renewals'
 import { Route as ATokenCRouteImport } from './routes/a.$token.c'
@@ -129,6 +132,11 @@ const PlanesRoute = PlanesRouteImport.update({
 const NativeRoute = NativeRouteImport.update({
   id: '/native',
   path: '/native',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LasCondesRoute = LasCondesRouteImport.update({
+  id: '/las-condes',
+  path: '/las-condes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstalarAppRoute = InstalarAppRouteImport.update({
@@ -342,6 +350,11 @@ const BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute =
     path: '/blog/alarma-sos-para-adultos-mayores-que-si-responde',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminTransbankValidacionRoute =
   AdminTransbankValidacionRouteImport.update({
     id: '/transbank-validacion',
@@ -468,6 +481,12 @@ const ApiPublicFamilyRoute = ApiPublicFamilyRouteImport.update({
   path: '/api/public/family',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicConsultarTarjetaVecinoRoute =
+  ApiPublicConsultarTarjetaVecinoRouteImport.update({
+    id: '/api/public/consultar-tarjeta-vecino',
+    path: '/api/public/consultar-tarjeta-vecino',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiCronResendInstallInstructionsRoute =
   ApiCronResendInstallInstructionsRouteImport.update({
     id: '/api/cron/resend-install-instructions',
@@ -536,6 +555,7 @@ export interface FileRoutesByFullPath {
   '/flujo': typeof FlujoRoute
   '/guia': typeof GuiaRoute
   '/instalar-app': typeof InstalarAppRoute
+  '/las-condes': typeof LasCondesRoute
   '/native': typeof NativeRoute
   '/planes': typeof PlanesRoute
   '/privacidad': typeof PrivacidadRoute
@@ -550,6 +570,7 @@ export interface FileRoutesByFullPath {
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/reset': typeof AdminResetRoute
   '/admin/transbank-validacion': typeof AdminTransbankValidacionRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/alarma-sos-para-adultos-mayores-que-si-responde': typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia': typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   '/blog/como-la-ia-salva-vidas-emergencias-domesticas': typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -580,6 +601,7 @@ export interface FileRoutesByFullPath {
   '/a/$token/c': typeof ATokenCRoute
   '/api/cron/process-subscription-renewals': typeof ApiCronProcessSubscriptionRenewalsRoute
   '/api/cron/resend-install-instructions': typeof ApiCronResendInstallInstructionsRoute
+  '/api/public/consultar-tarjeta-vecino': typeof ApiPublicConsultarTarjetaVecinoRoute
   '/api/public/family': typeof ApiPublicFamilyRoute
   '/api/public/lookup-account': typeof ApiPublicLookupAccountRoute
   '/api/public/pin-reset-request': typeof ApiPublicPinResetRequestRoute
@@ -617,6 +639,7 @@ export interface FileRoutesByTo {
   '/flujo': typeof FlujoRoute
   '/guia': typeof GuiaRoute
   '/instalar-app': typeof InstalarAppRoute
+  '/las-condes': typeof LasCondesRoute
   '/native': typeof NativeRoute
   '/planes': typeof PlanesRoute
   '/privacidad': typeof PrivacidadRoute
@@ -631,6 +654,7 @@ export interface FileRoutesByTo {
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/reset': typeof AdminResetRoute
   '/admin/transbank-validacion': typeof AdminTransbankValidacionRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/alarma-sos-para-adultos-mayores-que-si-responde': typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia': typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   '/blog/como-la-ia-salva-vidas-emergencias-domesticas': typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -661,6 +685,7 @@ export interface FileRoutesByTo {
   '/a/$token/c': typeof ATokenCRoute
   '/api/cron/process-subscription-renewals': typeof ApiCronProcessSubscriptionRenewalsRoute
   '/api/cron/resend-install-instructions': typeof ApiCronResendInstallInstructionsRoute
+  '/api/public/consultar-tarjeta-vecino': typeof ApiPublicConsultarTarjetaVecinoRoute
   '/api/public/family': typeof ApiPublicFamilyRoute
   '/api/public/lookup-account': typeof ApiPublicLookupAccountRoute
   '/api/public/pin-reset-request': typeof ApiPublicPinResetRequestRoute
@@ -701,6 +726,7 @@ export interface FileRoutesById {
   '/flujo': typeof FlujoRoute
   '/guia': typeof GuiaRoute
   '/instalar-app': typeof InstalarAppRoute
+  '/las-condes': typeof LasCondesRoute
   '/native': typeof NativeRoute
   '/planes': typeof PlanesRoute
   '/privacidad': typeof PrivacidadRoute
@@ -715,6 +741,7 @@ export interface FileRoutesById {
   '/admin/inbox': typeof AdminInboxRoute
   '/admin/reset': typeof AdminResetRoute
   '/admin/transbank-validacion': typeof AdminTransbankValidacionRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/alarma-sos-para-adultos-mayores-que-si-responde': typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia': typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   '/blog/como-la-ia-salva-vidas-emergencias-domesticas': typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -745,6 +772,7 @@ export interface FileRoutesById {
   '/a/$token/c': typeof ATokenCRoute
   '/api/cron/process-subscription-renewals': typeof ApiCronProcessSubscriptionRenewalsRoute
   '/api/cron/resend-install-instructions': typeof ApiCronResendInstallInstructionsRoute
+  '/api/public/consultar-tarjeta-vecino': typeof ApiPublicConsultarTarjetaVecinoRoute
   '/api/public/family': typeof ApiPublicFamilyRoute
   '/api/public/lookup-account': typeof ApiPublicLookupAccountRoute
   '/api/public/pin-reset-request': typeof ApiPublicPinResetRequestRoute
@@ -786,6 +814,7 @@ export interface FileRouteTypes {
     | '/flujo'
     | '/guia'
     | '/instalar-app'
+    | '/las-condes'
     | '/native'
     | '/planes'
     | '/privacidad'
@@ -800,6 +829,7 @@ export interface FileRouteTypes {
     | '/admin/inbox'
     | '/admin/reset'
     | '/admin/transbank-validacion'
+    | '/blog/$slug'
     | '/blog/alarma-sos-para-adultos-mayores-que-si-responde'
     | '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia'
     | '/blog/como-la-ia-salva-vidas-emergencias-domesticas'
@@ -830,6 +860,7 @@ export interface FileRouteTypes {
     | '/a/$token/c'
     | '/api/cron/process-subscription-renewals'
     | '/api/cron/resend-install-instructions'
+    | '/api/public/consultar-tarjeta-vecino'
     | '/api/public/family'
     | '/api/public/lookup-account'
     | '/api/public/pin-reset-request'
@@ -867,6 +898,7 @@ export interface FileRouteTypes {
     | '/flujo'
     | '/guia'
     | '/instalar-app'
+    | '/las-condes'
     | '/native'
     | '/planes'
     | '/privacidad'
@@ -881,6 +913,7 @@ export interface FileRouteTypes {
     | '/admin/inbox'
     | '/admin/reset'
     | '/admin/transbank-validacion'
+    | '/blog/$slug'
     | '/blog/alarma-sos-para-adultos-mayores-que-si-responde'
     | '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia'
     | '/blog/como-la-ia-salva-vidas-emergencias-domesticas'
@@ -911,6 +944,7 @@ export interface FileRouteTypes {
     | '/a/$token/c'
     | '/api/cron/process-subscription-renewals'
     | '/api/cron/resend-install-instructions'
+    | '/api/public/consultar-tarjeta-vecino'
     | '/api/public/family'
     | '/api/public/lookup-account'
     | '/api/public/pin-reset-request'
@@ -950,6 +984,7 @@ export interface FileRouteTypes {
     | '/flujo'
     | '/guia'
     | '/instalar-app'
+    | '/las-condes'
     | '/native'
     | '/planes'
     | '/privacidad'
@@ -964,6 +999,7 @@ export interface FileRouteTypes {
     | '/admin/inbox'
     | '/admin/reset'
     | '/admin/transbank-validacion'
+    | '/blog/$slug'
     | '/blog/alarma-sos-para-adultos-mayores-que-si-responde'
     | '/blog/como-hablar-con-padres-seguridad-sin-perder-independencia'
     | '/blog/como-la-ia-salva-vidas-emergencias-domesticas'
@@ -994,6 +1030,7 @@ export interface FileRouteTypes {
     | '/a/$token/c'
     | '/api/cron/process-subscription-renewals'
     | '/api/cron/resend-install-instructions'
+    | '/api/public/consultar-tarjeta-vecino'
     | '/api/public/family'
     | '/api/public/lookup-account'
     | '/api/public/pin-reset-request'
@@ -1034,6 +1071,7 @@ export interface RootRouteChildren {
   FlujoRoute: typeof FlujoRoute
   GuiaRoute: typeof GuiaRoute
   InstalarAppRoute: typeof InstalarAppRoute
+  LasCondesRoute: typeof LasCondesRoute
   NativeRoute: typeof NativeRoute
   PlanesRoute: typeof PlanesRoute
   PrivacidadRoute: typeof PrivacidadRoute
@@ -1043,6 +1081,7 @@ export interface RootRouteChildren {
   UbicacionRoute: typeof UbicacionRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   ATokenRoute: typeof ATokenRouteWithChildren
+  BlogSlugRoute: typeof BlogSlugRoute
   BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute: typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute
   BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute: typeof BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute
   BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute: typeof BlogComoLaIaSalvaVidasEmergenciasDomesticasRoute
@@ -1059,6 +1098,7 @@ export interface RootRouteChildren {
   AAlertIdAckTokenRoute: typeof AAlertIdAckTokenRoute
   ApiCronProcessSubscriptionRenewalsRoute: typeof ApiCronProcessSubscriptionRenewalsRoute
   ApiCronResendInstallInstructionsRoute: typeof ApiCronResendInstallInstructionsRoute
+  ApiPublicConsultarTarjetaVecinoRoute: typeof ApiPublicConsultarTarjetaVecinoRoute
   ApiPublicFamilyRoute: typeof ApiPublicFamilyRoute
   ApiPublicLookupAccountRoute: typeof ApiPublicLookupAccountRoute
   ApiPublicPinResetRequestRoute: typeof ApiPublicPinResetRequestRoute
@@ -1138,6 +1178,13 @@ declare module '@tanstack/react-router' {
       path: '/native'
       fullPath: '/native'
       preLoaderRoute: typeof NativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/las-condes': {
+      id: '/las-condes'
+      path: '/las-condes'
+      fullPath: '/las-condes'
+      preLoaderRoute: typeof LasCondesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/instalar-app': {
@@ -1427,6 +1474,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogAlarmaSosParaAdultosMayoresQueSiRespondeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/transbank-validacion': {
       id: '/admin/transbank-validacion'
       path: '/transbank-validacion'
@@ -1588,6 +1642,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFamilyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/consultar-tarjeta-vecino': {
+      id: '/api/public/consultar-tarjeta-vecino'
+      path: '/api/public/consultar-tarjeta-vecino'
+      fullPath: '/api/public/consultar-tarjeta-vecino'
+      preLoaderRoute: typeof ApiPublicConsultarTarjetaVecinoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/resend-install-instructions': {
       id: '/api/cron/resend-install-instructions'
       path: '/api/cron/resend-install-instructions'
@@ -1744,6 +1805,7 @@ const rootRouteChildren: RootRouteChildren = {
   FlujoRoute: FlujoRoute,
   GuiaRoute: GuiaRoute,
   InstalarAppRoute: InstalarAppRoute,
+  LasCondesRoute: LasCondesRoute,
   NativeRoute: NativeRoute,
   PlanesRoute: PlanesRoute,
   PrivacidadRoute: PrivacidadRoute,
@@ -1753,6 +1815,7 @@ const rootRouteChildren: RootRouteChildren = {
   UbicacionRoute: UbicacionRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   ATokenRoute: ATokenRouteWithChildren,
+  BlogSlugRoute: BlogSlugRoute,
   BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute:
     BlogAlarmaSosParaAdultosMayoresQueSiRespondeRoute,
   BlogComoHablarConPadresSeguridadSinPerderIndependenciaRoute:
@@ -1774,6 +1837,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCronProcessSubscriptionRenewalsRoute:
     ApiCronProcessSubscriptionRenewalsRoute,
   ApiCronResendInstallInstructionsRoute: ApiCronResendInstallInstructionsRoute,
+  ApiPublicConsultarTarjetaVecinoRoute: ApiPublicConsultarTarjetaVecinoRoute,
   ApiPublicFamilyRoute: ApiPublicFamilyRoute,
   ApiPublicLookupAccountRoute: ApiPublicLookupAccountRoute,
   ApiPublicPinResetRequestRoute: ApiPublicPinResetRequestRoute,

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
 const env = {};
 for (const line of fs.readFileSync(".env", "utf8").split("\n")) {
@@ -11,7 +12,7 @@ const client = new pg.Client({
   host: "aws-1-us-east-1.pooler.supabase.com",
   port: 6543,
   database: "postgres",
-  user: "postgres.cgcnjnhifdmornedzpid",
+  user: `postgres.${readScriptEnv("SUPABASE_PROJECT_REF")}`,
   password: env.SUPABASE_DB_PASSWORD,
   ssl: { rejectUnauthorized: false },
 });

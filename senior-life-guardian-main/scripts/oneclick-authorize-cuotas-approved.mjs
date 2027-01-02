@@ -6,15 +6,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
-const MALL_CC = "597055555541";
-const STORE_CC = "597055555542";
+const PROJECT_REF = readScriptEnv("SUPABASE_PROJECT_REF");
+const MALL_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_MALL_CC");
+const STORE_CC = readScriptEnv("TRANSBANK_SANDBOX_ONECLICK_STORE_CC");
 /** API Key integración — intenta la del formulario y cae a la sandbox pública. */
-const API_KEYS = [
-  "579B532A7440BB0C9079DED94D31EA1615B1192594D355E2EE18F109E3436F21",
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C",
-];
+const API_KEYS = [readScriptEnv("TRANSBANK_SANDBOX_API_KEY")];
 const AMOUNT = 24000;
 const INSTALLMENTS = 3;
 /** Integración REST — no usar https://transbank.cl (sin path API). */

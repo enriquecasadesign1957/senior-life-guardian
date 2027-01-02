@@ -1,5 +1,5 @@
 -- Bootstrap producción: emergency_contacts + columnas extendidas (idempotente)
--- Proyecto: cgcnjnhifdmornedzpid
+-- Proyecto: el de SUPABASE_PROJECT_REF
 
 CREATE TABLE IF NOT EXISTS public.emergency_contacts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

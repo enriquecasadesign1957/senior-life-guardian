@@ -1,16 +1,27 @@
-import { PLAN } from "@/lib/plans";
-import { PRODUCTION_SITE_URL, SENIOR_SAFE_PLAY_STORE_URL, SENIOR_SAFE_ANDROID_PACKAGE_ID } from "@/lib/app-url";
+import { PLAN, formatPlanPrice } from "@/lib/plans";
+import {
+  PRODUCTION_SITE_URL,
+  SENIOR_SAFE_PLAY_STORE_URL,
+  SENIOR_SAFE_ANDROID_PACKAGE_ID,
+} from "@/lib/app-url";
+import { hreflangLinksFor } from "@/lib/hreflang";
+import { isInternational, SUPPORT_EMAIL } from "@/lib/market";
+import { FAQ_FALL_DETECTION_ANSWER } from "@/lib/landing-faq";
 
 export const SEO_SITE_NAME = "Senior Safe";
 export const SEO_BRAND = "Alarma Senior Safe";
-export const SEO_LOCALE = "es_CL";
-export const SEO_LANGUAGE = "es-CL";
-export const SEO_SUPPORT_EMAIL = "hola@alarmaseniorsafe.cl";
+export const SEO_LOCALE = isInternational ? "es_419" : "es_CL";
+export const SEO_LANGUAGE = isInternational ? "es" : "es-CL";
+export const SEO_SUPPORT_EMAIL = SUPPORT_EMAIL;
+const SEO_PRICE_CURRENCY = isInternational ? "USD" : "CLP";
+const SEO_AREA_NAME = isInternational ? "Latinoamérica" : "Chile";
 
-export const SEO_DEFAULT_TITLE =
-  "Senior Safe — Alarma familiar para adultos mayores en Chile";
-export const SEO_DEFAULT_DESCRIPTION =
-  "Botón SOS que alerta a tu familia por WhatsApp, SMS, GPS y llamada automática. Plan desde $6.900/mes, sin permanencia. Chile.";
+export const SEO_DEFAULT_TITLE = isInternational
+  ? "Senior Safe — Alarma familiar para adultos mayores en Latinoamérica"
+  : "Senior Safe — Alarma familiar para adultos mayores en Chile";
+export const SEO_DEFAULT_DESCRIPTION = isInternational
+  ? "Botón SOS que alerta a tu familia por WhatsApp, SMS, GPS y llamada automática. Plan desde $8.90 USD/mes, sin permanencia."
+  : "Botón SOS que alerta a tu familia por WhatsApp, SMS, GPS y llamada automática. Plan desde $6.900/mes, sin permanencia. Chile.";
 
 /** Imagen Open Graph (1200×630) limpia, sin texto — requisito Discover ≥1200px. */
 export const SEO_OG_IMAGE = `${PRODUCTION_SITE_URL}/og-senior-safe-v2.jpg`;
@@ -33,16 +44,8 @@ export function canonicalLink(pathname: string): {
   return { rel: "canonical", href: canonicalUrl(pathname) };
 }
 
-export function hreflangLink(pathname: string): {
-  rel: "alternate";
-  hrefLang: string;
-  href: string;
-} {
-  return {
-    rel: "alternate",
-    hrefLang: SEO_LANGUAGE.toLowerCase(),
-    href: canonicalUrl(pathname),
-  };
+export function hreflangLinks(pathname: string) {
+  return hreflangLinksFor(pathname, isInternational);
 }
 
 type JsonLd = Record<string, unknown>;
@@ -99,7 +102,7 @@ export function homeUnifiedJsonLd(): JsonLd {
         offers: {
           "@type": "Offer",
           price: String(PLAN.monthly),
-          priceCurrency: "CLP",
+          priceCurrency: SEO_PRICE_CURRENCY,
           availability: "https://schema.org/InStock",
         },
       },
@@ -112,7 +115,7 @@ export function homeUnifiedJsonLd(): JsonLd {
             name: "¿Cómo funciona el sistema de alerta en cascada?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "La cascada de alertas Senior Safe (ecosystem_v3_cascade) es un protocolo de canales redundantes: SMS al instante (0 segundos), WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma.",
+              text: "La cascada de alertas Senior Safe es un protocolo de canales redundantes: SMS al instante (0 segundos), WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma.",
             },
           },
           {
@@ -120,7 +123,7 @@ export function homeUnifiedJsonLd(): JsonLd {
             name: "¿Cómo funciona la detección de caídas?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "La detección de caídas de Senior Safe es un protocolo automático en smartphones Android: el acelerómetro registra un impacto, valida 3 segundos de inmovilidad y da 30 segundos para cancelar antes de alertar a la familia.",
+              text: FAQ_FALL_DETECTION_ANSWER,
             },
           },
           {
@@ -128,7 +131,9 @@ export function homeUnifiedJsonLd(): JsonLd {
             name: "¿Cuánto cuesta Senior Safe frente a una alarma médica tradicional?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Senior Safe cuesta 6.900 CLP al mes; una alarma médica tradicional con central de monitoreo, pulsera y permanencia cuesta entre 30.000 CLP y 80.000 CLP al mes.",
+              text: isInternational
+                ? "Senior Safe cuesta 8.90 USD al mes; una alarma médica tradicional con central de monitoreo, pulsera y permanencia cuesta entre 30 USD y 80 USD al mes."
+                : "Senior Safe cuesta 6.900 CLP al mes; una alarma médica tradicional con central de monitoreo, pulsera y permanencia cuesta entre 30.000 CLP y 80.000 CLP al mes.",
             },
           },
         ],
@@ -148,9 +153,9 @@ export function organizationJsonLd(): JsonLd {
     email: SEO_SUPPORT_EMAIL,
     areaServed: {
       "@type": "Country",
-      name: "Chile",
+      name: SEO_AREA_NAME,
     },
-    sameAs: [PRODUCTION_SITE_URL, SENIOR_SAFE_PLAY_STORE_URL],
+    sameAs: [SENIOR_SAFE_PLAY_STORE_URL],
   };
 }
 
@@ -183,12 +188,12 @@ export function serviceJsonLd(): JsonLd {
     },
     areaServed: {
       "@type": "Country",
-      name: "Chile",
+      name: SEO_AREA_NAME,
     },
     offers: {
       "@type": "Offer",
       price: String(PLAN.monthly),
-      priceCurrency: "CLP",
+      priceCurrency: SEO_PRICE_CURRENCY,
       url: `${PRODUCTION_SITE_URL}/planes`,
       availability: "https://schema.org/InStock",
     },
@@ -210,7 +215,7 @@ export function mobileApplicationJsonLd(): JsonLd {
     offers: {
       "@type": "Offer",
       price: String(PLAN.monthly),
-      priceCurrency: "CLP",
+      priceCurrency: SEO_PRICE_CURRENCY,
     },
     url: PRODUCTION_SITE_URL,
   };
@@ -238,7 +243,7 @@ export function discoverEducationalGraphJsonLd(): JsonLd {
           "@type": "Offer",
           name: "Plan Único",
           price: String(PLAN.monthly),
-          priceCurrency: "CLP",
+          priceCurrency: SEO_PRICE_CURRENCY,
           priceValidUntil: SEO_PRICE_VALID_UNTIL,
           availability: "https://schema.org/InStock",
           url: `${PRODUCTION_SITE_URL}/planes`,
@@ -305,7 +310,7 @@ const GEO_IDS = {
   product: `${PRODUCTION_SITE_URL}/#producto`,
   offer: `${PRODUCTION_SITE_URL}/#oferta-plan-unico`,
   chile: `${PRODUCTION_SITE_URL}/#chile`,
-  cascade: `${PRODUCTION_SITE_URL}/#ecosystem_v3_cascade`,
+  cascade: `${PRODUCTION_SITE_URL}/#cascada-alertas`,
   whatsapp: `${PRODUCTION_SITE_URL}/#whatsapp`,
   sms: `${PRODUCTION_SITE_URL}/#sms`,
   twilio: `${PRODUCTION_SITE_URL}/#twilio`,
@@ -322,7 +327,9 @@ function ref(id: string): JsonLd {
  * Sustituye un FAQPage suelto para no duplicar el tipo en la misma URL.
  */
 export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): JsonLd {
-  const monthlyLabel = `$${PLAN.monthly.toLocaleString("es-CL")}/mes`;
+  const monthlyLabel = isInternational
+    ? `$${formatPlanPrice(PLAN.monthly)} USD/mes`
+    : `$${PLAN.monthly.toLocaleString("es-CL")}/mes`;
   const questions = items.map((item, index) => ({
     "@type": "Question",
     "@id": `${PRODUCTION_SITE_URL}/#faq-q-${index + 1}`,
@@ -339,7 +346,7 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
       {
         "@type": "Country",
         "@id": GEO_IDS.chile,
-        name: "Chile",
+        name: SEO_AREA_NAME,
         alternateName: "CL",
         sameAs: "https://www.wikidata.org/wiki/Q298",
       },
@@ -374,7 +381,7 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
       {
         "@type": "SoftwareSourceCode",
         "@id": GEO_IDS.cascade,
-        name: "ecosystem_v3_cascade",
+        name: "Cascada de alertas Senior Safe",
         description:
           "Protocolo de canales redundantes Senior Safe: SMS al instante, WhatsApp a los 15 segundos y llamada de voz a los 60 segundos si ningún guardián confirma. El GPS viaja en cada alerta.",
       },
@@ -383,7 +390,7 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
         "@id": GEO_IDS.offer,
         name: "Plan Único Senior Safe",
         price: String(PLAN.monthly),
-        priceCurrency: "CLP",
+        priceCurrency: SEO_PRICE_CURRENCY,
         priceValidUntil: SEO_PRICE_VALID_UNTIL,
         availability: "https://schema.org/InStock",
         url: `${PRODUCTION_SITE_URL}/planes`,
@@ -407,9 +414,12 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
       {
         "@type": "TechArticle",
         "@id": GEO_IDS.techArticle,
-        headline:
-          "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Chile",
-        alternativeHeadline: `Teleasistencia familiar móvil en Chile desde ${monthlyLabel}`,
+        headline: isInternational
+          ? "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Latinoamérica"
+          : "Cascada de alertas Senior Safe: WhatsApp, SMS, GPS y llamada Twilio en Chile",
+        alternativeHeadline: isInternational
+          ? `Teleasistencia familiar móvil en Latinoamérica desde ${monthlyLabel}`
+          : `Teleasistencia familiar móvil en Chile desde ${monthlyLabel}`,
         description: SEO_DEFAULT_DESCRIPTION,
         inLanguage: SEO_LANGUAGE,
         url: PRODUCTION_SITE_URL,
@@ -430,18 +440,8 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
           },
         },
         mainEntityOfPage: ref(GEO_IDS.webpage),
-        about: [
-          ref(GEO_IDS.product),
-          ref(GEO_IDS.chile),
-          ref(GEO_IDS.offer),
-          ref(GEO_IDS.cascade),
-        ],
-        mentions: [
-          ref(GEO_IDS.whatsapp),
-          ref(GEO_IDS.sms),
-          ref(GEO_IDS.twilio),
-          ref(GEO_IDS.gps),
-        ],
+        about: [ref(GEO_IDS.product), ref(GEO_IDS.chile), ref(GEO_IDS.offer), ref(GEO_IDS.cascade)],
+        mentions: [ref(GEO_IDS.whatsapp), ref(GEO_IDS.sms), ref(GEO_IDS.twilio), ref(GEO_IDS.gps)],
         articleSection: "Teleasistencia familiar",
         keywords: [
           "Senior Safe",
@@ -451,7 +451,7 @@ export function techArticleFaqGraphJsonLd(items: { q: string; a: string }[]): Js
           "SMS",
           "Twilio",
           "GPS",
-          "ecosystem_v3_cascade",
+          "cascada de alertas",
           "teleasistencia",
           "detección de caídas",
         ],
@@ -507,8 +507,8 @@ export function blogArticleJsonLd(input: {
   imageUrl: string;
   imageWidth: number;
   imageHeight: number;
-  authorName: string;
 }): JsonLd {
+  const pageUrl = canonicalUrl(input.pathname);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -526,8 +526,7 @@ export function blogArticleJsonLd(input: {
     dateModified: input.updatedAt ?? input.publishedAt,
     author: {
       "@type": "Organization",
-      name: input.authorName,
-      url: PRODUCTION_SITE_URL,
+      name: SEO_BRAND,
     },
     publisher: {
       "@type": "Organization",
@@ -537,14 +536,15 @@ export function blogArticleJsonLd(input: {
         url: `${PRODUCTION_SITE_URL}/senior-safe-512.webp`,
       },
     },
-    mainEntityOfPage: canonicalUrl(input.pathname),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+    },
     inLanguage: SEO_LANGUAGE,
   };
 }
 
-export function breadcrumbJsonLd(
-  crumbs: { name: string; path: string }[],
-): JsonLd {
+export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -604,7 +604,7 @@ export function buildPublicPageMeta(input: SeoPageMetaInput) {
       { name: "twitter:description", content: ogDescription },
       { name: "twitter:image", content: SEO_OG_IMAGE },
     ],
-    links: [canonicalLink(pathname), hreflangLink(pathname)],
+    links: [canonicalLink(pathname), ...hreflangLinks(pathname)],
   };
 }
 

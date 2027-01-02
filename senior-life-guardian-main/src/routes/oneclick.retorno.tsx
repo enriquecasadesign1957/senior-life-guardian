@@ -15,6 +15,7 @@ import { trackGoogleAdsSubscriptionConversion } from "@/lib/ga4";
 import { WhatsAppActivarCta } from "@/components/whatsapp-activar-cta";
 import { InstallNotifyBanner } from "@/components/install-notify-banner";
 import type { PostPaymentInstallNotifyResult } from "@/lib/post-payment-install-notify";
+import { seniorSafeWhatsAppMeUrl } from "@/lib/twilio";
 
 type SearchParams = {
   TBK_TOKEN?: string;
@@ -80,6 +81,25 @@ function OneclickSuccessView({
       transactionId,
       signupId,
     });
+
+    if (typeof window.gtag === "function") {
+      const newAdsKey = `seniorsafe_ads_aw18237846093:${transactionId}`;
+      let alreadySent = false;
+      try {
+        alreadySent = localStorage.getItem(newAdsKey) === "1";
+        if (!alreadySent) localStorage.setItem(newAdsKey, "1");
+      } catch {
+        /* el navegador puede bloquear localStorage */
+      }
+      if (!alreadySent) {
+        window.gtag("event", "conversion", {
+          send_to: "AW-18237846093",
+          value: 6900.0,
+          currency: "CLP",
+          transaction_id: transactionId,
+        });
+      }
+    }
   }, [
     isValidationPreview,
     voucher.monto,
@@ -336,7 +356,7 @@ function OneclickReturnPage() {
                     Reintentar
                   </Link>
                   <a
-                    href="https://wa.me/56971404580?text=Hola%20Senior%20Safe%2C%20tuve%20un%20problema%20con%20mi%20pago"
+                    href={seniorSafeWhatsAppMeUrl("Hola Senior Safe, tuve un problema con mi pago")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-card border-2 border-border font-bold text-foreground"

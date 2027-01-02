@@ -5,10 +5,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
 const EMAIL = "edrack.lasvegas@gmail.com";
 const PHONE = "+56948454012";
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = readScriptEnv("SUPABASE_PROJECT_REF");
 const CRON_URL = "https://alarmaseniorsafe.cl/api/cron/process-subscription-renewals";
 const CHILE_TZ = "America/Santiago";
 

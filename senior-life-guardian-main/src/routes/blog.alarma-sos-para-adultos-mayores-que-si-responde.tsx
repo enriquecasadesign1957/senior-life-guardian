@@ -1,17 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowLeft, Clock, Shield } from "lucide-react";
+import { BlogArticleEnd } from "@/components/blog-article-end";
 import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { getBlogPost, formatBlogDate, blogPostPath } from "@/lib/blog";
-import { CASCADE_MARKETING_SUMMARY } from "@/lib/emergency-cascade-timing";
+import { getBlogPost, formatBlogDate, blogPostPath, articlePublishedTime } from "@/lib/blog";
 import { PLAN, checkoutUrl, formatPlanPrice } from "@/lib/plans";
 import {
+  blogArticleJsonLd,
   buildPublicPageMeta,
   breadcrumbJsonLd,
   jsonLdHeadScript,
 } from "@/lib/seo";
 import { PRODUCTION_SITE_URL, SENIOR_SAFE_PLAY_STORE_URL } from "@/lib/app-url";
+import { isInternational } from "@/lib/market";
 
 const SLUG = "alarma-sos-para-adultos-mayores-que-si-responde";
 const POST = getBlogPost(SLUG)!;
@@ -65,6 +67,7 @@ export const Route = createFileRoute(
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: POST.coverAlt },
       { name: "twitter:image", content: COVER_ABS },
+      { property: "article:published_time", content: articlePublishedTime(POST.publishedAt) },
     ];
 
     return {
@@ -79,6 +82,18 @@ export const Route = createFileRoute(
           ]),
         ),
         jsonLdHeadScript(techArticleJsonLd()),
+        jsonLdHeadScript(
+          blogArticleJsonLd({
+            title: HEADLINE,
+            description: TECH_DESCRIPTION,
+            pathname: PATH,
+            publishedAt: POST.publishedAt,
+            updatedAt: POST.updatedAt,
+            imageUrl: COVER_ABS,
+            imageWidth: POST.coverWidth,
+            imageHeight: POST.coverHeight,
+          }),
+        ),
       ],
     };
   },
@@ -210,9 +225,10 @@ function BlogArticlePage() {
                 y escalar cuando nadie responde.
               </P>
               <P>
-                Imagina que tu mamá activa el SOS. Senior Safe envía la alerta por SMS, WhatsApp y
-                notificación a los guardianes definidos por la familia. Usar varios canales aumenta
-                la resiliencia: {CASCADE_MARKETING_SUMMARY}
+                Imagina que tu mamá activa el SOS. Al pulsar y confirmar el envío tienes 3
+                segundos para cancelar. Después, Senior Safe avisa por SMS a tus guardianes de
+                inmediato, por WhatsApp unos 15 segundos más tarde y, si nadie confirma, llama por
+                teléfono hacia el minuto, a un guardián por vez.
               </P>
               <P>
                 Si el aviso no recibe respuesta, el escalamiento por voz cobra especial
@@ -278,6 +294,17 @@ function BlogArticlePage() {
                 </a>{" "}
                 o instalarla en iPhone vía Safari.
               </P>
+              {isInternational ? null : (
+                <P>
+                  <a
+                    href="/blog/alarma-sos-para-adultos-mayores"
+                    className="font-semibold underline-offset-2 hover:underline"
+                    style={{ color: PETROL }}
+                  >
+                    ¿Quieres dejarlo funcionando en el celular de tu familiar? Mira cómo instalarlo paso a paso
+                  </a>
+                </P>
+              )}
 
               <SectionTitle>Cómo configurar una red de cuidado que funcione</SectionTitle>
               <P>
@@ -354,7 +381,10 @@ function BlogArticlePage() {
                   Activa una alarma SOS que sí responde
                 </h3>
                 <p className="mt-3 text-lg leading-relaxed tracking-wide text-muted-foreground">
-                  Plan Único desde ${formatPlanPrice(PLAN.monthly)}/mes, sin permanencia. {CASCADE_MARKETING_SUMMARY}
+                  Plan Único desde ${formatPlanPrice(PLAN.monthly)}/mes, sin permanencia. Al pulsar y
+                  confirmar el envío tienes 3 segundos para cancelar. Después, Senior Safe avisa
+                  por SMS a tus guardianes de inmediato, por WhatsApp unos 15 segundos más tarde y,
+                  si nadie confirma, llama por teléfono hacia el minuto, a un guardián por vez.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a
@@ -374,6 +404,7 @@ function BlogArticlePage() {
               </div>
             </div>
           </div>
+          <BlogArticleEnd slug={SLUG} />
         </article>
       </main>
       <SiteFooter />

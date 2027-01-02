@@ -2,8 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import pg from "pg";
+import { readScriptEnv } from "./script-env.mjs";
 
-const PROJECT_REF = "cgcnjnhifdmornedzpid";
+const PROJECT_REF = readScriptEnv("SUPABASE_PROJECT_REF");
 
 function loadEnvFile() {
   const envPath = path.resolve(process.cwd(), ".env");

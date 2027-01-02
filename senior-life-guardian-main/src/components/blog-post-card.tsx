@@ -1,11 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock } from "lucide-react";
-import type { BlogPost } from "@/lib/blog";
 import { blogPostPath, formatBlogDate } from "@/lib/blog";
+
+type BlogCardPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  coverImage: string;
+  coverAlt: string;
+  coverWidth?: number;
+  coverHeight?: number;
+  category?: string;
+  readingMinutes?: number;
+};
 
 const PETROL = "var(--brand-petrol)";
 
-export function BlogPostCard({ post }: { post: BlogPost }) {
+export function BlogPostCard({ post }: { post: BlogCardPost }) {
   const href = blogPostPath(post.slug);
 
   return (
@@ -23,8 +35,12 @@ export function BlogPostCard({ post }: { post: BlogPost }) {
       </Link>
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          <span style={{ color: PETROL }}>{post.category}</span>
-          <span aria-hidden>·</span>
+          {post.category ? (
+            <>
+              <span style={{ color: PETROL }}>{post.category}</span>
+              <span aria-hidden>·</span>
+            </>
+          ) : null}
           <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
         </div>
         <h2 className="text-xl font-bold leading-snug tracking-tight text-foreground md:text-2xl">
@@ -36,10 +52,14 @@ export function BlogPostCard({ post }: { post: BlogPost }) {
           {post.excerpt}
         </p>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <Clock className="h-3.5 w-3.5" aria-hidden />
-            {post.readingMinutes} min de lectura
-          </span>
+          {post.readingMinutes ? (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <Clock className="h-3.5 w-3.5" aria-hidden />
+              {post.readingMinutes} min de lectura
+            </span>
+          ) : (
+            <span />
+          )}
           <Link
             to={href}
             className="inline-flex items-center gap-1.5 text-sm font-bold transition hover:opacity-80"

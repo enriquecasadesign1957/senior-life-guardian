@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowRight,
@@ -17,6 +16,7 @@ import {
 import { DemoPhoneFrame } from "@/components/demo/demo-phone-frame";
 import { Button } from "@/components/ui/button";
 import { checkoutUrl, formatPlanPrice, PLAN } from "@/lib/plans";
+import { isInternational, paymentLabel } from "@/lib/market";
 import {
   Dialog,
   DialogContent,
@@ -66,6 +66,10 @@ type EmergencySimulatorProps = {
   showConversionTrigger?: boolean;
   /** Vista móvil compacta: S.O.S above the fold, panel cuidador tras activar. */
   priorityMobile?: boolean;
+  /** Texto bajo «¿Qué tipo de ayuda necesitas?» en la pantalla del adulto mayor. */
+  categoryHint?: string;
+  /** En /como-funciona el registro muestra SMS y después WhatsApp, con los mismos segundos comprimidos. */
+  smsFirst?: boolean;
 };
 
 export function EmergencySimulator({
@@ -73,6 +77,8 @@ export function EmergencySimulator({
   showIntro,
   showConversionTrigger = false,
   priorityMobile = false,
+  categoryHint = "Toca una opción y avisaremos a tu familia al instante.",
+  smsFirst = false,
 }: EmergencySimulatorProps) {
   const showPageIntro = showIntro ?? !embedded;
   const [phase, setPhase] = useState<Phase>("idle");
@@ -137,7 +143,7 @@ export function EmergencySimulator({
 
       schedule(() => {
         setPhase("running");
-        const entries: SimulatorLogEntry[] = buildSimulatorLogScript(category).map((row, index) => ({
+        const entries: SimulatorLogEntry[] = buildSimulatorLogScript(category, { smsFirst }).map((row, index) => ({
           ...row,
           id: `log-${index}`,
         }));
@@ -152,7 +158,7 @@ export function EmergencySimulator({
         }
       }, SIMULATOR_SENDING_MS);
     },
-    [clearTimers, phase, schedule],
+    [clearTimers, phase, schedule, smsFirst],
   );
 
   const sosDisabled = phase !== "idle";
@@ -215,7 +221,7 @@ export function EmergencySimulator({
                       ¿Qué tipo de ayuda necesitas?
                     </h3>
                     <p className="mt-1.5 text-[10px] text-slate-500 mb-3 text-center">
-                      Toca una opción y avisaremos a tu familia al instante.
+                      {categoryHint}
                     </p>
                     <div className="space-y-1.5">
                       {EMERGENCY_CATEGORIES.map((category) => {
@@ -430,15 +436,15 @@ export function EmergencySimulator({
                   ¡Alerta simulada con éxito! 🚀 Así de rápido recibirás la notificación en tu WhatsApp real.
                   Protege a tu familia hoy mismo por solo {monthlyPrice}.
                 </p>
-                <Link
-                  to={checkoutUrl()}
+                <a
+                  href={checkoutUrl()}
                   className="flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3.5 rounded-full text-white text-base font-bold shadow-xl bg-[#00845a] hover:bg-[#006b48] ring-2 ring-white/20 hover:ring-white/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white animate-pulse hover:animate-none"
                 >
                   Proteger a mi familia ahora
                   <ArrowRight className="w-5 h-5 shrink-0" aria-hidden />
-                </Link>
+                </a>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-snug">
-                  Pago seguro con Transbank · Sin permanencia · Cancela cuando quieras
+                  Pago seguro con {paymentLabel} · Sin permanencia · Cancela cuando quieras
                 </p>
               </div>
             </div>
@@ -463,7 +469,7 @@ export function EmergencySimulator({
                 <p className="text-xs font-bold uppercase tracking-widest text-teal-300/90">
                   Simulador comercial
                 </p>
-                <h1 className="text-lg font-bold leading-tight">Senior Safe Chile</h1>
+                <h1 className="text-lg font-bold leading-tight">{isInternational ? "Senior Safe" : "Senior Safe Chile"}</h1>
               </div>
             </div>
             <div className="flex items-center gap-2">

@@ -3,11 +3,6 @@
  * username y buy_order con prefijo WK para no cruzar cobros.
  */
 
-export const ONECLICK_SANDBOX_MALL_CC = "597055555541";
-export const ONECLICK_SANDBOX_STORE_CC = "597055555542";
-export const TRANSBANK_SANDBOX_API_KEY =
-  "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C";
-
 const SANDBOX_HOST = "https://webpay3gint.transbank.cl";
 const PRODUCTION_HOST = "https://webpay3g.transbank.cl";
 const ONECLICK_BASE = "/rswebpaytransaction/api/oneclick/v1.2";
@@ -60,26 +55,14 @@ export function getOneclickMallConfig(env: TransbankEnv): OneclickMallConfig {
   const raw = (env.TRANSBANK_ENVIRONMENT ?? "").trim().toLowerCase();
   const isProd = raw === "production" || raw === "prod";
 
-  if (!isProd) {
-    return {
-      environment: "sandbox",
-      apiHost: SANDBOX_HOST,
-      mallCommerceCode: ONECLICK_SANDBOX_MALL_CC,
-      storeCommerceCode: ONECLICK_SANDBOX_STORE_CC,
-      apiKey: TRANSBANK_SANDBOX_API_KEY,
-    };
-  }
-
   const mall = cleanSecret(env.TRANSBANK_ONECLICK_MALL_CC) || "";
   const store = cleanSecret(env.TRANSBANK_ONECLICK_STORE_CC) || "";
   const apiKey =
-    cleanSecret(env.TRANSBANK_ONECLICK_API_KEY) ||
-    cleanSecret(env.TRANSBANK_API_KEY) ||
-    "";
+    cleanSecret(env.TRANSBANK_ONECLICK_API_KEY) || cleanSecret(env.TRANSBANK_API_KEY) || "";
 
   return {
-    environment: "production",
-    apiHost: PRODUCTION_HOST,
+    environment: isProd ? "production" : "sandbox",
+    apiHost: isProd ? PRODUCTION_HOST : SANDBOX_HOST,
     mallCommerceCode: mall,
     storeCommerceCode: store,
     apiKey,

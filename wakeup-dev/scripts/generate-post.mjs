@@ -147,6 +147,15 @@ function isModelNotFound(status, body) {
   return /model_not_found|does not exist/i.test(body);
 }
 
+/** Groq json mode sometimes rejects gpt-oss output instead of returning it. */
+function isRetryableGroqFailure(status, body) {
+  if (status === 429 || status >= 500) return true;
+  return (
+    status === 400 &&
+    /json_validate_failed|Failed to validate JSON/i.test(body)
+  );
+}
+
 function modelQueue(preferred) {
   const queue = [];
   if (preferred) queue.push(preferred);
@@ -194,7 +203,12 @@ async function groqJson({
           console.warn(`Model unavailable, trying next: ${model}`);
           break;
         }
-        if (response.status === 429 || response.status >= 500) continue;
+        if (isRetryableGroqFailure(response.status, body)) {
+          console.warn(
+            `Groq ${model} attempt ${attempt}/3 rejected the draft (${response.status}). Retrying.`,
+          );
+          continue;
+        }
         throw lastError;
       }
 
@@ -285,6 +299,12 @@ canonical_url: ${yamlScalar(canonicalUrl)}
 `;
 }
 
+/** Groq sometimes stores \" and \n inside a fence instead of quotes and newlines. */
+function cleanCodeSample(code) {
+  if (!/\\"/.test(code) && !/\\n/.test(code) && !/\\'/.test(code)) return code;
+  return code.replace(/\\n/g, "\n").replace(/\\"/g, '"').replace(/\\'/g, "'");
+}
+
 function markdownToBlocks(markdown) {
   const lines = String(markdown ?? "")
     .replace(/\r\n/g, "\n")
@@ -303,7 +323,7 @@ function markdownToBlocks(markdown) {
         i += 1;
       }
       if (i < lines.length) i += 1;
-      const code = buf.join("\n").trim().slice(0, 4000);
+      const code = cleanCodeSample(buf.join("\n").trim().slice(0, 4000));
       if (code) blocks.push({ type: "code", code });
       continue;
     }
