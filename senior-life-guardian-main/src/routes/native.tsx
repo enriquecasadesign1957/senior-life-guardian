@@ -25,6 +25,7 @@ import { checkLastAlertAck } from "@/lib/family-portal.functions";
 import { getCurrentCoordsWithError, getCurrentCoords, ensureGeoPermission } from "@/lib/geo";
 import { FallDetectionOverlay, useFallDetection } from "@/hooks/useFallDetection";
 import { useDeviceHeartbeat } from "@/hooks/use-device-heartbeat";
+import { useLocationRequestResponder } from "@/hooks/use-location-request-responder";
 import { useLiveBatteryLevel } from "@/hooks/use-live-battery-level";
 import { PinGateDialog } from "@/components/pin-gate-dialog";
 import {
@@ -251,6 +252,7 @@ function NativeApp() {
     appVersion: "native-apk-2",
     enabled: !!userId,
   });
+  useLocationRequestResponder(userId);
 
   const liveBatteryLevel = useLiveBatteryLevel(!!userId);
 
